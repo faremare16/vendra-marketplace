@@ -1,0 +1,43 @@
+cat << 'EOF' > .gitignore
+# --- OS & Editors ---
+.DS_Store
+Thumbs.db
+*~
+*.swp
+.vscode/
+!.vscode/extensions.json
+
+# --- IntelliJ IDEA ---
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# --- Java / Maven / Spring Boot (Backend) ---
+target/
+backend/target/
+*.log
+logs/
+uploads/
+backend/uploads/
+
+# --- Secrets & Local Configuration (NEVER push to GitHub) ---
+.env
+.env.local
+.env.*.local
+application-local.properties
+application-local.yml
+backend/src/main/resources/application-local.properties
+backend/src/main/resources/application-local.yml
+*.pem
+*.key
+
+# --- Node / Angular (Frontend) ---
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+.angular/
+frontend/.angular/
+EOF
