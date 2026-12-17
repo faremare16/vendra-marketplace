@@ -29,5 +29,6 @@ public record CreateListingRequest(
         @Positive(message = "Category ID must be a positive number")
         Long categoryId,
 
+        @Size(max=10, message = "A maximum of 10 images are allowed")
         List<@NotBlank @Size(max = 1000, message = "Image URL must not exceed 1000 characters") String> imageUrls
 ) {}
