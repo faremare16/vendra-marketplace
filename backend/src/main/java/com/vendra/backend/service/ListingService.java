@@ -1,0 +1,175 @@
+package com.vendra.backend.service;
+
+import com.vendra.backend.dto.listing.CreateListingRequest;
+import com.vendra.backend.dto.listing.ListingDetailResponse;
+import com.vendra.backend.dto.listing.ListingImageResponse;
+import com.vendra.backend.dto.listing.ListingSummaryResponse;
+import com.vendra.backend.entity.Category;
+import com.vendra.backend.entity.Listing;
+import com.vendra.backend.entity.User;
+import com.vendra.backend.exception.BadRequestException;
+import com.vendra.backend.exception.ResourceNotFoundException;
+import com.vendra.backend.repository.CategoryRepository;
+import com.vendra.backend.repository.ListingImageRepository;
+import com.vendra.backend.repository.ListingRepository;
+import com.vendra.backend.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class ListingService {
+    private final ListingRepository listingRepository;
+    private final ListingImageRepository listingImageRepository;
+    private final CategoryRepository categoryRepository;
+    private final UserRepository userRepository;
+
+    @Transactional(readOnly=true)
+    public Page<ListingSummaryResponse> getActiveListings(Pageable pageable) {
+        return listingRepository.findByStatus(Listing.ListingStatus.ACTIVE, pageable)
+                .map(this::mapToListingSummaryResponse);
+    }
+
+    @Transactional(readOnly=true)
+    public ListingDetailResponse getListingById(Long id) {
+        Listing listing = listingRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Listing not found with id: " + id));
+
+        List<ListingImageResponse> images = listingImageRepository
+                .findByListing_IdOrderBySortOrderAsc(listing.getId())
+                .stream()
+                .map(image -> new ListingImageResponse(
+                        image.getId(),
+                        image.getImageUrl(),
+                        image.isPrimary(),
+                        image.getSortOrder()
+                ))
+                .toList();
+        String primaryImageUrl = images.stream()
+                .filter(ListingImageResponse::isPrimary)
+                .map(ListingImageResponse::imageUrl)
+                .findFirst()
+                .orElse(null);
+
+        return new ListingDetailResponse(
+                listing.getId(),
+                listing.getTitle(),
+                listing.getDescription(),
+                listing.getPrice(),
+                listing.getCity(),
+                listing.getCondition().name(),
+                listing.getStatus().name(),
+                listing.getCategory().getId(),
+                listing.getCategory().getName(),
+                listing.getCategory().getSlug(),
+                listing.getUser().getId(),
+                listing.getUser().getUsername(),
+                primaryImageUrl,
+                images,
+                listing.getListingCreatedAt(),
+                listing.getListingUpdatedAt()
+        );
+
+    }
+
+    @Transactional
+    public ListingDetailResponse createListing(CreateListingRequest request, Long userId) {
+        Category category = categoryRepository.findById(request.categoryId())
+                .orElseThrow(() -> new ResourceNotFoundException("Category not found with id: " + request.categoryId()));
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + userId));
+
+        Listing listing = new Listing();
+        listing.setTitle(request.title());
+        listing.setDescription(request.description());
+        listing.setPrice(request.price());
+        listing.setCity(request.city());
+        listing.setCondition(request.condition());
+        listing.setStatus(Listing.ListingStatus.ACTIVE);
+        listing.setCategory(category);
+        listing.setUser(user);
+
+        listing = listingRepository.save(listing);
+
+        return new ListingDetailResponse(
+                listing.getId(),
+                listing.getTitle(),
+                listing.getDescription(),
+                listing.getPrice(),
+                listing.getCity(),
+                listing.getCondition().name(),
+                listing.getStatus().name(),
+                listing.getCategory().getId(),
+                listing.getCategory().getName(),
+                listing.getCategory().getSlug(),
+                listing.getUser().getId(),
+                listing.getUser().getUsername(),
+                null,
+                List.of(),
+                listing.getListingCreatedAt(),
+                listing.getListingUpdatedAt()
+        );
+    }
+
+    @Transactional
+    public ListingDetailResponse updateListing(Long id, CreateListingRequest request, Long userId) {
+        Listing listing = listingRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Listing not found with id: " + id));
+
+        if(!listing.getUser().getId().equals(userId)) {
+            throw new BadRequestException("You are not authorized to update this listing.");
+        }
+
+        Category category=categoryRepository.findById(request.categoryId())
+                .orElseThrow(() -> new ResourceNotFoundException("Category not found with id: " + request.categoryId()));
+
+        listing.setTitle(request.title());
+        listing.setDescription(request.description());
+        listing.setPrice(request.price());
+        listing.setCity(request.city());
+        listing.setCondition(request.condition());
+        listing.setCategory(category);
+
+        Listing updatedListing = listingRepository.save(listing);
+
+        return getListingById(updatedListing.getId());
+    }
+
+    @Transactional
+    public void deleteListing(Long id, Long userId) {
+        Listing listing = listingRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Listing not found with id: " + id));
+
+        if(!listing.getUser().getId().equals(userId)) {
+            throw new BadRequestException("You are not authorized to delete this listing.");
+        }
+
+        listingRepository.delete(listing);
+    }
+
+    private ListingSummaryResponse mapToListingSummaryResponse(Listing listing) {
+        String primaryImageUrl = listingImageRepository
+                .findByListing_IdAndIsPrimary(listing.getId(), true)
+                .map(image -> image.getImageUrl())
+                .orElse(null);
+
+        return new ListingSummaryResponse(
+                listing.getId(),
+                listing.getTitle(),
+                listing.getDescription(),
+                listing.getPrice(),
+                listing.getCity(),
+                listing.getCondition().name(),
+                listing.getStatus().name(),
+                listing.getCategory().getName(),
+                primaryImageUrl,
+                listing.getListingCreatedAt()
+        );
+    }
+}

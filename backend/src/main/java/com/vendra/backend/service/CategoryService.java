@@ -121,7 +121,7 @@ public class CategoryService {
                 category.getDescription(),
                 category.getIconUrl(),
                 category.getParent() != null ? category.getParent().getId() : null,
-                List.of()
+                subcategories
         );
     }
 }
