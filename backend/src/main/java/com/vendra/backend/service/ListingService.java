@@ -6,6 +6,7 @@ import com.vendra.backend.dto.listing.ListingImageResponse;
 import com.vendra.backend.dto.listing.ListingSummaryResponse;
 import com.vendra.backend.entity.Category;
 import com.vendra.backend.entity.Listing;
+import com.vendra.backend.entity.ListingImage;
 import com.vendra.backend.entity.User;
 import com.vendra.backend.exception.BadRequestException;
 import com.vendra.backend.exception.ResourceNotFoundException;
@@ -152,6 +153,62 @@ public class ListingService {
 
         listingRepository.delete(listing);
     }
+
+    @Transactional
+    public ListingImageResponse addImageToListing(Long listingId, String imageUrl, boolean isPrimary, Long userId) {
+        Listing listing = listingRepository.findById(listingId)
+                .orElseThrow(() -> new ResourceNotFoundException("Listing not found with id: " + listingId));
+
+        if (!listing.getUser().getId().equals(userId)) {
+            throw new BadRequestException("You are not authorized to add images to this listing.");
+        }
+
+        List<ListingImage> existingImages = listingImageRepository.findByListing_IdOrderBySortOrderAsc(listingId);
+
+        if(isPrimary){
+            existingImages.stream()
+                    .filter(ListingImage::isPrimary)
+                    .forEach(image -> image.setPrimary(false));
+            listingImageRepository.saveAll(existingImages);
+        }
+
+        boolean shouldBePrimary = isPrimary || existingImages.isEmpty();
+
+        ListingImage image=new ListingImage();
+        image.setListing(listing);
+        image.setImageUrl(imageUrl);
+        image.setPrimary(shouldBePrimary);
+        image.setSortOrder(existingImages.size());
+
+        ListingImage savedImage= listingImageRepository.save(image);
+
+        return new ListingImageResponse(
+                savedImage.getId(),
+                savedImage.getImageUrl(),
+                savedImage.isPrimary(),
+                savedImage.getSortOrder()
+        );
+    }
+
+    @Transactional
+    public void deleteImageFromListing(Long listingId, Long imageId, Long userId) {
+        Listing listing = listingRepository.findById(listingId)
+                .orElseThrow(() -> new ResourceNotFoundException("Listing not found with id: " + listingId));
+
+        if (!listing.getUser().getId().equals(userId)) {
+            throw new BadRequestException("You are not authorized to delete images from this listing.");
+        }
+
+        ListingImage image = listingImageRepository.findById(imageId)
+                .orElseThrow(() -> new ResourceNotFoundException("Image not found with id: " + imageId));
+
+        if (!image.getListing().getId().equals(listingId)) {
+            throw new BadRequestException("This image does not belong to the specified listing.");
+        }
+
+        listingImageRepository.delete(image);
+    }
+
 
     private ListingSummaryResponse mapToListingSummaryResponse(Listing listing) {
         String primaryImageUrl = listingImageRepository
