@@ -27,6 +27,9 @@ public record UserRequest(
         @Size(max=100, message= "City must not exceed 100 characters")
         String city,
 
+        @Size(max=100, message= "Country must not exceed 100 characters")
+        String country,
+
         @Size(max=500, message= "Avatar URL must not exceed 500 characters")
         String avatarUrl
 ) {
