@@ -207,6 +207,22 @@ public class ListingService {
             throw new BadRequestException("This image does not belong to the specified listing.");
         }
 
+        boolean isPrimaty=image.isPrimary();
+
+        List<ListingImage> remainingImage=listingImageRepository
+                .findByListing_IdOrderBySortOrderAsc(listingId)
+                .stream()
+                .filter(img -> !img.getId().equals(imageId))
+                .toList();
+
+        listingImageRepository.deleteAll(remainingImage);
+
+        if(isPrimaty && !remainingImage.isEmpty()){
+            ListingImage newPrimaryImage=remainingImage.get(0);
+            newPrimaryImage.setPrimary(true);
+            listingImageRepository.save(newPrimaryImage);
+        }
+
         listingImageRepository.delete(image);
     }
 
