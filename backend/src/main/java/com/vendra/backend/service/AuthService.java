@@ -37,6 +37,10 @@ public class AuthService {
         User user = new User();
         user.setUsername(registerRequest.username());
         user.setEmail(registerRequest.email());
+        user.setFirstName(registerRequest.firstName());
+        user.setLastName(registerRequest.lastName());
+        user.setPhoneNumber(registerRequest.phoneNumber());
+        user.setCity(registerRequest.city());
         user.setPassword(passwordEncoder.encode(registerRequest.password()));
 
         Role defaultRole = roleRepository.findByName("USER")

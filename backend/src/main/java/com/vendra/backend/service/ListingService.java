@@ -98,24 +98,21 @@ public class ListingService {
 
         listing = listingRepository.save(listing);
 
-        return new ListingDetailResponse(
-                listing.getId(),
-                listing.getTitle(),
-                listing.getDescription(),
-                listing.getPrice(),
-                listing.getCity(),
-                listing.getCondition().name(),
-                listing.getStatus().name(),
-                listing.getCategory().getId(),
-                listing.getCategory().getName(),
-                listing.getCategory().getSlug(),
-                listing.getUser().getId(),
-                listing.getUser().getUsername(),
-                null,
-                List.of(),
-                listing.getListingCreatedAt(),
-                listing.getListingUpdatedAt()
-        );
+        List<String> imageUrls=request.imageUrls()==null
+                ? List.of()
+                : request.imageUrls();
+
+        for(int i=0; i<imageUrls.size(); i++){
+            ListingImage image=new ListingImage();
+            image.setListing(listing);
+            image.setImageUrl(imageUrls.get(i));
+            image.setPrimary(i==0);
+            image.setSortOrder(i);
+
+            listingImageRepository.save(image);
+        }
+
+        return getListingById(listing.getId());
     }
 
     @Transactional
@@ -150,6 +147,10 @@ public class ListingService {
         if(!listing.getUser().getId().equals(userId)) {
             throw new BadRequestException("You are not authorized to delete this listing.");
         }
+
+        listingImageRepository.deleteAll(
+                listingImageRepository.findByListing_IdOrderBySortOrderAsc(listing.getId())
+        );
 
         listingRepository.delete(listing);
     }

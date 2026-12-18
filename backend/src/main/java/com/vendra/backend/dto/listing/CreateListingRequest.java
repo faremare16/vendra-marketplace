@@ -30,5 +30,5 @@ public record CreateListingRequest(
         Long categoryId,
 
         @Size(max=10, message = "A maximum of 10 images are allowed")
-        List<@NotBlank @Size(max = 1000, message = "Image URL must not exceed 1000 characters") String> imageUrls
+        List<@NotBlank @Size(max = 255, message = "Image URL must not exceed 255 characters") String> imageUrls
 ) {}

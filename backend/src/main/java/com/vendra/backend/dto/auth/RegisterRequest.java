@@ -1,5 +1,6 @@
 package com.vendra.backend.dto.auth;
 
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
@@ -9,6 +10,7 @@ public record RegisterRequest(
         String username,
 
         @NotBlank(message = "Email is required")
+        @Email(message = "Email should be valid")
         @Size(max = 100, message = "Email must not exceed 100 characters")
         String email,
 
@@ -22,7 +24,7 @@ public record RegisterRequest(
         @Size(max = 50, message = "Last name must not exceed 50 characters")
         String lastName,
 
-        @Size(max = 100, message = "Phone number must not exceed 100 characters")
+        @Size(max = 20, message = "Phone number must not exceed 20 characters")
         String phoneNumber,
 
         @Size(max = 100, message = "City must not exceed 100 characters")
