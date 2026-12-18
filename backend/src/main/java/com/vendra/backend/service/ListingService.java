@@ -136,6 +136,23 @@ public class ListingService {
 
         Listing updatedListing = listingRepository.save(listing);
 
+        List<ListingImage> oldImages=listingImageRepository.findByListing_IdOrderBySortOrderAsc(id);
+        listingImageRepository.deleteAll(oldImages);
+
+        List<String> imageUrls=request.imageUrls()==null
+                ? List.of()
+                : request.imageUrls();
+
+        for(int i=0; i<imageUrls.size(); i++){
+            ListingImage image=new ListingImage();
+            image.setListing(updatedListing);
+            image.setImageUrl(imageUrls.get(i));
+            image.setPrimary(i==0);
+            image.setSortOrder(i);
+
+            listingImageRepository.save(image);
+        }
+
         return getListingById(updatedListing.getId());
     }
 
@@ -215,7 +232,7 @@ public class ListingService {
                 .filter(img -> !img.getId().equals(imageId))
                 .toList();
 
-        listingImageRepository.deleteAll(remainingImage);
+        listingImageRepository.delete(image);
 
         if(isPrimaty && !remainingImage.isEmpty()){
             ListingImage newPrimaryImage=remainingImage.get(0);
@@ -223,9 +240,8 @@ public class ListingService {
             listingImageRepository.save(newPrimaryImage);
         }
 
-        listingImageRepository.delete(image);
-    }
 
+    }
 
     private ListingSummaryResponse mapToListingSummaryResponse(Listing listing) {
         String primaryImageUrl = listingImageRepository

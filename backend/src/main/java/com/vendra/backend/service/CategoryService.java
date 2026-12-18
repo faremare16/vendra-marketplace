@@ -6,6 +6,7 @@ import com.vendra.backend.entity.Category;
 import com.vendra.backend.exception.BadRequestException;
 import com.vendra.backend.exception.ResourceNotFoundException;
 import com.vendra.backend.repository.CategoryRepository;
+import com.vendra.backend.repository.ListingRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,6 +18,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class CategoryService {
     private final CategoryRepository categoryRepository;
+    private final ListingRepository listingRepository;
 
     @Transactional(readOnly = true)
     public List<CategoryResponse> getCategories() {
@@ -76,14 +78,19 @@ public class CategoryService {
         }
 
         Category parent = null;
-        if (categoryRequest.parentId() != null) {
-            if (categoryRequest.parentId().equals(id)) {
-                throw new BadRequestException("Cannot set a category as its own parent.");
-            }
-
+        if(categoryRequest.parentId() != null) {
             parent = categoryRepository.findById(categoryRequest.parentId())
                     .orElseThrow(() -> new ResourceNotFoundException("Parent category not found with id: " + categoryRequest.parentId()));
         }
+
+        Category ancestor=parent;
+        while(ancestor!=null){
+            if(ancestor.getId().equals(id)){
+                throw new BadRequestException("Cannot set a category as its own parent.");
+            }
+            ancestor=ancestor.getParent();
+        }
+
 
         category.setName(categoryRequest.name());
         category.setSlug(categoryRequest.slug());
@@ -100,6 +107,14 @@ public class CategoryService {
     public void deleteCategory(Long id) {
         Category category = categoryRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Category not found with id: " + id));
+
+        if(!category.getSubcategories().isEmpty()) {
+            throw new BadRequestException("Cannot delete category that has subcategories.");
+        }
+
+        if (listingRepository.existsByCategoryId(id)) {
+            throw new BadRequestException("Cannot delete category that has listings.");
+        }
 
         categoryRepository.delete(category);
     }

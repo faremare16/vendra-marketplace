@@ -60,6 +60,10 @@ public class AuthService {
                 .or(() -> userRepository.findByEmail(identifier))
                 .orElseThrow(() -> new BadRequestException("User not found with identifier: " + identifier));
 
+        if(!user.isEnabled()) {
+            throw new BadRequestException("User account is not enabled");
+        }
+
         if(!passwordEncoder.matches(loginRequest.password(), user.getPassword())) {
             throw new BadRequestException("Invalid username/email password");
         }
