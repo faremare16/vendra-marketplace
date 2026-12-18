@@ -11,6 +11,7 @@ public record UserResponse(
         String lastName,
         String phoneNumber,
         String city,
+        String country,
         String avatarUrl,
         boolean enabled,
         Set<String> roles,

@@ -10,6 +10,7 @@ public record ListingDetailResponse(
         String description,
         BigDecimal price,
         String city,
+        String country,
         String condition,
         String status,
         Long categoryId,

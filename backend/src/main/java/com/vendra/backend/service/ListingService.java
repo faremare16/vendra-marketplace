@@ -1,9 +1,6 @@
 package com.vendra.backend.service;
 
-import com.vendra.backend.dto.listing.CreateListingRequest;
-import com.vendra.backend.dto.listing.ListingDetailResponse;
-import com.vendra.backend.dto.listing.ListingImageResponse;
-import com.vendra.backend.dto.listing.ListingSummaryResponse;
+import com.vendra.backend.dto.listing.*;
 import com.vendra.backend.entity.Category;
 import com.vendra.backend.entity.Listing;
 import com.vendra.backend.entity.ListingImage;
@@ -63,6 +60,7 @@ public class ListingService {
                 listing.getDescription(),
                 listing.getPrice(),
                 listing.getCity(),
+                listing.getCountry(),
                 listing.getCondition().name(),
                 listing.getStatus().name(),
                 listing.getCategory().getId(),
@@ -91,6 +89,7 @@ public class ListingService {
         listing.setDescription(request.description());
         listing.setPrice(request.price());
         listing.setCity(request.city());
+        listing.setCountry(request.country());
         listing.setCondition(request.condition());
         listing.setStatus(Listing.ListingStatus.ACTIVE);
         listing.setCategory(category);
@@ -116,7 +115,7 @@ public class ListingService {
     }
 
     @Transactional
-    public ListingDetailResponse updateListing(Long id, CreateListingRequest request, Long userId) {
+    public ListingDetailResponse updateListing(Long id, UpdateListingRequest request, Long userId) {
         Listing listing = listingRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Listing not found with id: " + id));
 
@@ -131,7 +130,9 @@ public class ListingService {
         listing.setDescription(request.description());
         listing.setPrice(request.price());
         listing.setCity(request.city());
+        listing.setCountry(request.country());
         listing.setCondition(request.condition());
+        listing.setStatus(request.status());
         listing.setCategory(category);
 
         Listing updatedListing = listingRepository.save(listing);
@@ -224,7 +225,7 @@ public class ListingService {
             throw new BadRequestException("This image does not belong to the specified listing.");
         }
 
-        boolean isPrimaty=image.isPrimary();
+        boolean isPrimary=image.isPrimary();
 
         List<ListingImage> remainingImage=listingImageRepository
                 .findByListing_IdOrderBySortOrderAsc(listingId)
@@ -234,7 +235,7 @@ public class ListingService {
 
         listingImageRepository.delete(image);
 
-        if(isPrimaty && !remainingImage.isEmpty()){
+        if(isPrimary && !remainingImage.isEmpty()){
             ListingImage newPrimaryImage=remainingImage.get(0);
             newPrimaryImage.setPrimary(true);
             listingImageRepository.save(newPrimaryImage);
@@ -255,6 +256,7 @@ public class ListingService {
                 listing.getDescription(),
                 listing.getPrice(),
                 listing.getCity(),
+                listing.getCountry(),
                 listing.getCondition().name(),
                 listing.getStatus().name(),
                 listing.getCategory().getName(),

@@ -9,6 +9,7 @@ public record ListingSummaryResponse(
         String description,
         BigDecimal price,
         String city,
+        String country,
         String condition,
         String status,
         String categoryName,

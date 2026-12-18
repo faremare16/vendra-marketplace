@@ -14,6 +14,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.Set;
 
 @Service
@@ -41,6 +42,7 @@ public class AuthService {
         user.setLastName(registerRequest.lastName());
         user.setPhoneNumber(registerRequest.phoneNumber());
         user.setCity(registerRequest.city());
+        user.setCountry(registerRequest.country());
         user.setPassword(passwordEncoder.encode(registerRequest.password()));
 
         Role defaultRole = roleRepository.findByName("USER")
@@ -58,7 +60,7 @@ public class AuthService {
 
         User user=userRepository.findByUsername(identifier)
                 .or(() -> userRepository.findByEmail(identifier))
-                .orElseThrow(() -> new BadRequestException("User not found with identifier: " + identifier));
+                .orElseThrow(() -> new BadRequestException("Invalid username/email password"));
 
         if(!user.isEnabled()) {
             throw new BadRequestException("User account is not enabled");
@@ -67,6 +69,9 @@ public class AuthService {
         if(!passwordEncoder.matches(loginRequest.password(), user.getPassword())) {
             throw new BadRequestException("Invalid username/email password");
         }
+
+        user.setLastLoginAt(LocalDateTime.now());
+        userRepository.save(user);
 
         return mapToUserResponse(user);
     }
@@ -87,6 +92,7 @@ public class AuthService {
                 user.getLastName(),
                 user.getPhoneNumber(),
                 user.getCity(),
+                user.getCountry(),
                 user.getImageUrl(),
                 user.isEnabled(),
                 Set.of(user.getRole().getName()),

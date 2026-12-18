@@ -25,6 +25,10 @@ public record CreateListingRequest(
         @Size(max = 100, message = "City must not exceed 100 characters")
         String city,
 
+        @NotBlank(message = "Country is required")
+        @Size(max = 100, message = "Country must not exceed 100 characters")
+        String country,
+
         @NotNull(message = "Category ID is required")
         @Positive(message = "Category ID must be a positive number")
         Long categoryId,

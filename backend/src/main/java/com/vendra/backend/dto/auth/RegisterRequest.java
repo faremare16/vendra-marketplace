@@ -28,6 +28,9 @@ public record RegisterRequest(
         String phoneNumber,
 
         @Size(max = 100, message = "City must not exceed 100 characters")
-        String city
+        String city,
+
+        @Size(max = 100, message = "Country must not exceed 100 characters")
+        String country
 ) {
 }
