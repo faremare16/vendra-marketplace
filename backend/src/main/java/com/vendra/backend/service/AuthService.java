@@ -10,6 +10,8 @@ import com.vendra.backend.exception.ResourceNotFoundException;
 import com.vendra.backend.repository.RoleRepository;
 import com.vendra.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -43,6 +45,7 @@ public class AuthService {
         user.setPhoneNumber(registerRequest.phoneNumber());
         user.setCity(registerRequest.city());
         user.setCountry(registerRequest.country());
+        user.setLastLoginAt(LocalDateTime.now());
         user.setPassword(passwordEncoder.encode(registerRequest.password()));
 
         Role defaultRole = roleRepository.findByName("USER")
@@ -54,7 +57,7 @@ public class AuthService {
         return mapToUserResponse(savedUser);
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public UserResponse login(LoginRequest loginRequest) {
         String identifier = loginRequest.identifier();
 
