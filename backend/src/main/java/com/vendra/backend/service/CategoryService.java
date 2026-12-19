@@ -21,7 +21,7 @@ public class CategoryService {
     private final ListingRepository listingRepository;
 
     @Transactional(readOnly = true)
-    public List<CategoryResponse> getCategories() {
+    public List<CategoryResponse> getAllCategories() {
         List<Category> categories = categoryRepository.findByParentIsNull();
         return categories.stream()
                 .map(this::mapToCategoryResponse)
