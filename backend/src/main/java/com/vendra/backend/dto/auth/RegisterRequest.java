@@ -31,6 +31,9 @@ public record RegisterRequest(
         String city,
 
         @Size(max = 100, message = "Country must not exceed 100 characters")
-        String country
+        String country,
+
+        @Size(max = 255, message = "Image URL must not exceed 255 characters")
+        String imageUrl
 ) {
 }

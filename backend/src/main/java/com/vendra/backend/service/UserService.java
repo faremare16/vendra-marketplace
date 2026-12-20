@@ -43,9 +43,13 @@ public class UserService {
     }
 
     @Transactional
-    public UserResponse updateUser(Long id, UserRequest userRequest){
+    public UserResponse updateUser(Long id, UserRequest userRequest, String authenticatedUsername){
         User user=userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: "+id));
+
+        if(!user.getUsername().equals(authenticatedUsername)){
+            throw new BadRequestException("Invalid username or password");
+        }
 
         if(!user.getUsername().equals(userRequest.username())){
             if(userRepository.existsByUsername(userRequest.username())){
@@ -73,9 +77,13 @@ public class UserService {
     }
 
     @Transactional
-    public void deleteUser(Long id){
+    public void deleteUser(Long id, String authenticatedUsername){
         User user=userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: "+id));
+
+        if(!user.getUsername().equals(authenticatedUsername)){
+            throw new BadRequestException("You are not authorized to delete this profile.");
+        }
         userRepository.delete(user);
     }
 

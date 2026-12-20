@@ -77,12 +77,12 @@ public class ListingService {
     }
 
     @Transactional
-    public ListingDetailResponse createListing(CreateListingRequest request, Long userId) {
+    public ListingDetailResponse createListing(CreateListingRequest request, String username) {
         Category category = categoryRepository.findById(request.categoryId())
                 .orElseThrow(() -> new ResourceNotFoundException("Category not found with id: " + request.categoryId()));
 
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + userId));
+        User user = getAuthenticatedUser(username);
+
 
         Listing listing = new Listing();
         listing.setTitle(request.title());
@@ -115,11 +115,11 @@ public class ListingService {
     }
 
     @Transactional
-    public ListingDetailResponse updateListing(Long id, UpdateListingRequest request, Long userId) {
+    public ListingDetailResponse updateListing(Long id, UpdateListingRequest request, String username) {
         Listing listing = listingRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Listing not found with id: " + id));
 
-        if(!listing.getUser().getId().equals(userId)) {
+        if(!listing.getUser().getUsername().equals(username)) {
             throw new BadRequestException("You are not authorized to update this listing.");
         }
 
@@ -158,11 +158,11 @@ public class ListingService {
     }
 
     @Transactional
-    public void deleteListing(Long id, Long userId) {
+    public void deleteListing(Long id, String username) {
         Listing listing = listingRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Listing not found with id: " + id));
 
-        if(!listing.getUser().getId().equals(userId)) {
+        if(!listing.getUser().getUsername().equals(username)) {
             throw new BadRequestException("You are not authorized to delete this listing.");
         }
 
@@ -174,11 +174,11 @@ public class ListingService {
     }
 
     @Transactional
-    public ListingImageResponse addImageToListing(Long listingId, String imageUrl, boolean isPrimary, Long userId) {
+    public ListingImageResponse addImageToListing(Long listingId, String imageUrl, boolean isPrimary, String username) {
         Listing listing = listingRepository.findById(listingId)
                 .orElseThrow(() -> new ResourceNotFoundException("Listing not found with id: " + listingId));
 
-        if (!listing.getUser().getId().equals(userId)) {
+        if (!listing.getUser().getUsername().equals(username)) {
             throw new BadRequestException("You are not authorized to add images to this listing.");
         }
 
@@ -210,11 +210,11 @@ public class ListingService {
     }
 
     @Transactional
-    public void deleteImageFromListing(Long listingId, Long imageId, Long userId) {
+    public void deleteImageFromListing(Long listingId, Long imageId, String username) {
         Listing listing = listingRepository.findById(listingId)
                 .orElseThrow(() -> new ResourceNotFoundException("Listing not found with id: " + listingId));
 
-        if (!listing.getUser().getId().equals(userId)) {
+        if (!listing.getUser().getUsername().equals(username)) {
             throw new BadRequestException("You are not authorized to delete images from this listing.");
         }
 
@@ -263,5 +263,10 @@ public class ListingService {
                 primaryImageUrl,
                 listing.getListingCreatedAt()
         );
+    }
+
+    private User getAuthenticatedUser(String username) {
+        return userRepository.findByUsername(username)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found: " + username));
     }
 }

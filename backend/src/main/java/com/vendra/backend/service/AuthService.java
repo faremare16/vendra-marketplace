@@ -1,5 +1,6 @@
 package com.vendra.backend.service;
 
+import com.vendra.backend.dto.auth.AuthResponse;
 import com.vendra.backend.dto.auth.LoginRequest;
 import com.vendra.backend.dto.auth.RegisterRequest;
 import com.vendra.backend.dto.user.UserResponse;
@@ -9,9 +10,8 @@ import com.vendra.backend.exception.BadRequestException;
 import com.vendra.backend.exception.ResourceNotFoundException;
 import com.vendra.backend.repository.RoleRepository;
 import com.vendra.backend.repository.UserRepository;
+import com.vendra.backend.security.JwtService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,9 +26,10 @@ public class AuthService {
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
     @Transactional
-    public UserResponse register(RegisterRequest registerRequest) {
+    public AuthResponse register(RegisterRequest registerRequest) {
         if(userRepository.existsByEmail(registerRequest.email())) {
             throw new BadRequestException("Email already exists");
         }
@@ -45,6 +46,7 @@ public class AuthService {
         user.setPhoneNumber(registerRequest.phoneNumber());
         user.setCity(registerRequest.city());
         user.setCountry(registerRequest.country());
+        user.setImageUrl(registerRequest.imageUrl());
         user.setLastLoginAt(LocalDateTime.now());
         user.setPassword(passwordEncoder.encode(registerRequest.password()));
 
@@ -54,11 +56,13 @@ public class AuthService {
 
         User savedUser = userRepository.save(user);
 
-        return mapToUserResponse(savedUser);
+        String token = jwtService.generateToken(savedUser.getUsername());
+
+        return new AuthResponse(token, "Bearer", mapToUserResponse(savedUser));
     }
 
     @Transactional
-    public UserResponse login(LoginRequest loginRequest) {
+    public AuthResponse login(LoginRequest loginRequest) {
         String identifier = loginRequest.identifier();
 
         User user=userRepository.findByUsername(identifier)
@@ -76,14 +80,8 @@ public class AuthService {
         user.setLastLoginAt(LocalDateTime.now());
         userRepository.save(user);
 
-        return mapToUserResponse(user);
-    }
-
-    @Transactional(readOnly = true)
-    public UserResponse getUserByEmail(String email) {
-        return userRepository.findByEmail(email)
-                .map(this::mapToUserResponse)
-                .orElseThrow(() -> new ResourceNotFoundException("User not found with email: " + email));
+        String token = jwtService.generateToken(user.getUsername());
+        return new AuthResponse(token, "Bearer", mapToUserResponse(user));
     }
 
     private UserResponse mapToUserResponse(User user) {

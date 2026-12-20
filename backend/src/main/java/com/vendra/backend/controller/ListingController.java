@@ -9,6 +9,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -32,8 +34,8 @@ public class ListingController {
     @PostMapping
     public ResponseEntity<ListingDetailResponse> createListing(
             @Valid @RequestBody CreateListingRequest createListingRequest,
-            @RequestParam Long userId){
-        ListingDetailResponse created=listingService.createListing(createListingRequest,userId);
+            @AuthenticationPrincipal UserDetails userDetails){
+        ListingDetailResponse created=listingService.createListing(createListingRequest,userDetails.getUsername());
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
@@ -41,15 +43,15 @@ public class ListingController {
     public ResponseEntity<ListingDetailResponse> updateListing(
             @PathVariable Long id,
             @Valid @RequestBody UpdateListingRequest userRequest,
-            @RequestParam Long userId){
-        return ResponseEntity.ok(listingService.updateListing(id,userRequest,userId));
+            @AuthenticationPrincipal UserDetails userDetails){
+        return ResponseEntity.ok(listingService.updateListing(id,userRequest,userDetails.getUsername()));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteListing(
             @PathVariable Long id,
-            @RequestParam Long userId){
-        listingService.deleteListing(id,userId);
+            @AuthenticationPrincipal UserDetails userDetails) {
+        listingService.deleteListing(id, userDetails.getUsername());
         return ResponseEntity.noContent().build();
     }
 
@@ -58,8 +60,8 @@ public class ListingController {
             @PathVariable Long listingId,
             @RequestParam String imageUrl,
             @RequestParam(defaultValue = "false") Boolean isPrimary,
-            @RequestParam Long userId){
-        ListingImageResponse savedImage=listingService.addImageToListing(listingId,imageUrl,isPrimary,userId);
+            @AuthenticationPrincipal UserDetails userDetails){
+        ListingImageResponse savedImage=listingService.addImageToListing(listingId,imageUrl,isPrimary,userDetails.getUsername());
         return ResponseEntity.status(HttpStatus.CREATED).body(savedImage);
     }
 
@@ -67,8 +69,8 @@ public class ListingController {
     public ResponseEntity<Void> deleteImageFromListing(
             @PathVariable Long listingId,
             @PathVariable Long imageId,
-            @RequestParam Long userId){
-        listingService.deleteImageFromListing(listingId,imageId,userId);
+            @AuthenticationPrincipal UserDetails userDetails){
+        listingService.deleteImageFromListing(listingId,imageId,userDetails.getUsername());
         return ResponseEntity.noContent().build();
     }
 }
