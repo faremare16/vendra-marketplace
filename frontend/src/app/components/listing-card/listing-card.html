@@ -1,0 +1,35 @@
+<a [routerLink]="['/listings', listing().id]"
+    class="group flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 transition duration-200 hover:-translate-y-0.5 hover:border-zinc-600">
+    <!-- Listing thumbnail & condition badge -->
+    <div class="relative aspect-[4/3] w-full overflow-hidden bg-zinc-800">
+        @if (listing().primaryImageUrl) {
+        <img [src]="listing().primaryImageUrl" [alt]="listing().title"
+            class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+        } @else {
+        <div
+            class="flex h-full w-full items-center justify-center text-xs font-medium uppercase tracking-wider text-zinc-500">
+            No image
+        </div>
+        }
+
+        <span
+            class="absolute left-3 top-3 rounded-md border border-white/10 bg-zinc-950/80 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-zinc-200 backdrop-blur">
+            {{ listing().condition }}
+        </span>
+    </div>
+
+    <!-- Listing metadata -->
+    <div class="flex flex-1 flex-col p-4">
+        <p class="text-xs font-medium text-zinc-500">{{ listing().categoryName }}</p>
+        <h3 class="mt-1 line-clamp-2 text-sm font-semibold text-zinc-100 group-hover:text-white">
+            {{ listing().title }}
+        </h3>
+
+        <div class="mt-auto flex items-end justify-between pt-3">
+            <span class="text-lg font-bold tracking-tight text-white">
+                {{ listing().price | currency:'BAM':'symbol':'1.0-2' }}
+            </span>
+            <span class="text-xs text-zinc-400">{{ listing().city }}</span>
+        </div>
+    </div>
+</a>

@@ -1,0 +1,62 @@
+import { ChangeDetectorRef, Component, inject, signal } from '@angular/core';
+import { ListingCard } from '../../components/listing-card/listing-card';
+import { CommonModule } from '@angular/common';
+import { ListingService } from '../../services/listing';
+import { ListingSummaryResponse } from '../../models/listing.model';
+import { CategoryService } from '../../services/category';
+import { CategoryResponse } from '../../models/category.model';
+
+@Component({
+  imports: [ListingCard, CommonModule],
+  selector: 'app-home',
+  styleUrl: './home.css',
+  templateUrl: './home.html',
+})
+export class Home {
+  private listingService=inject(ListingService);
+  private categoryService=inject(CategoryService);
+  private cdr=inject(ChangeDetectorRef);
+
+  listings=signal<ListingSummaryResponse[]>([]);
+  categories=signal<CategoryResponse[]>([]);
+  loading=signal<boolean>(true);
+  error=signal<string | null>(null);
+
+  ngOnInit(): void{
+    this.loadCategories();
+    this.loadListings();
+  }
+
+  private loadCategories(): void{
+    this.categoryService.getAll().subscribe({
+      next: (categories) => {
+        this.categories.set(categories);
+        this.loading.set(false);
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        this.error.set(error);
+        this.loading.set(false);
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  private loadListings(): void{
+    this.loading.set(true);
+    this.listingService.getActiveListing(0, 20).subscribe({
+      next: (page) => {
+        this.listings.set(page.content);
+        this.loading.set(false);
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        this.error.set('Not possible to load listings');
+        this.loading.set(false);
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+
+}
