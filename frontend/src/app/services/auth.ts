@@ -3,6 +3,7 @@ import { inject, Injectable, signal } from "@angular/core";
 import { UserResponse } from "../models/user.model";
 import { AuthResponse, LoginRequest, RegisterRequest } from "../models/auth.model";
 import { Observable, tap } from "rxjs";
+import { environment } from "../../environments/environment";
 
 const TOKEN_KEY='vendra_token';
 const USER_KEY='vendra_user';
@@ -12,7 +13,7 @@ const USER_KEY='vendra_user';
 })
 export class AuthService {
     private http=inject(HttpClient);
-    private apiUrl='${environment.apiUrl}/auth';
+    private apiUrl=`${environment.apiUrl}/auth`;
 
     currentUser=signal<UserResponse | null>(this.loadStoredUser());
 
