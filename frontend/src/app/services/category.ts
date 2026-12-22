@@ -1,4 +1,26 @@
-import { Service } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { environment } from '../../environments/environment';
+import { Observable } from 'rxjs';
+import { CategoryResponse } from '../models/category.model';
 
-@Service()
-export class Category {}
+@Injectable({
+  providedIn: 'root'
+})
+export class Category {
+    private http=inject(HttpClient);
+    private apiUrl=`${environment.apiUrl}/categories`;
+
+    getAll(): Observable<CategoryResponse[]>{
+        return this.http.get<CategoryResponse[]>(this.apiUrl);
+    }
+
+    getById(id: number): Observable<CategoryResponse>{
+        return this.http.get<CategoryResponse>(`${this.apiUrl}/${id}`);
+    }
+
+    getBySlug(slug: string): Observable<CategoryResponse>{
+        return this.http.get<CategoryResponse>(`${this.apiUrl}/slug/${slug}`);
+    }
+
+}
