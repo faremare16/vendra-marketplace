@@ -5,9 +5,9 @@ import { Observable } from 'rxjs';
 import { CategoryResponse } from '../models/category.model';
 
 @Injectable({
-  providedIn: 'root'
+    providedIn: 'root'
 })
-export class Category {
+export class CategoryService {
     private http=inject(HttpClient);
     private apiUrl=`${environment.apiUrl}/categories`;
 

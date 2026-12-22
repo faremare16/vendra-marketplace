@@ -1,4 +1,43 @@
-import { Service } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { environment } from '../../environments/environment';
+import { CreateListingRequest, ListingDetailResponse, ListingImageResponse, ListingSummaryResponse, PageResponse } from '../models/listing.model';
+import { Observable } from 'rxjs/internal/Observable';
 
-@Service()
-export class Listing {}
+@Injectable({
+    providedIn:'root'
+})
+export class ListingService {
+    private http=inject(HttpClient);
+    private apiUrl = `${environment.apiUrl}/listings`;
+
+    getActiveListing(page=0, size=20): Observable<PageResponse<ListingSummaryResponse>> {
+        const params=new HttpParams().set('page', size).set('size', size);
+        return this.http.get<PageResponse<ListingSummaryResponse>>(this.apiUrl, { params });
+    }
+
+    getById(id: number): Observable<ListingDetailResponse> {
+        return this.http.get<ListingDetailResponse>(`${this.apiUrl}/${id}`);
+    }
+
+    create(request: CreateListingRequest): Observable<ListingDetailResponse> {
+        return this.http.post<ListingDetailResponse>(this.apiUrl, request);
+    }
+
+    update(id: number, request: CreateListingRequest): Observable<ListingDetailResponse> {
+        return this.http.put<ListingDetailResponse>(`${this.apiUrl}/${id}`, request);
+    }
+
+    delete(id: number): Observable<void> {
+        return this.http.delete<void>(`${this.apiUrl}/${id}`);
+    }
+
+    addImage(listingId: number, imageUrl: string, isPrimary: boolean): Observable<ListingImageResponse>{
+        const params=new HttpParams().set('imageUrl', imageUrl).set('isPrimary', isPrimary.toString());
+        return this.http.post<ListingImageResponse>(`${this.apiUrl}/${listingId}/images`, { params });
+    }
+
+    deleteImage(listingId: number, imageId: number): Observable<void> {
+        return this.http.delete<void>(`${this.apiUrl}/${listingId}/images/${imageId}`);
+    }
+}
