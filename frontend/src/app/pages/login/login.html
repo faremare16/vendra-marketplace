@@ -1,0 +1,46 @@
+<main class="flex min-h-[calc(100vh-69px)] items-center justify-center bg-zinc-950 px-4 py-12">
+    <div class="w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-900 p-8 shadow-xl">
+        <!-- Header -->
+        <div class="mb-8 text-center">
+            <h1 class="text-2xl font-bold tracking-tight text-white">Welcome back</h1>
+            <p class="mt-2 text-sm text-zinc-400">Sign in to your Vendra account</p>
+        </div>
+
+        <!-- Error alert -->
+        @if (error()) {
+        <div class="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+            {{ error() }}
+        </div>
+        }
+
+        <!-- Login form -->
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-5">
+            <div>
+                <label for="identifier" class="mb-1.5 block text-sm font-medium text-zinc-300">
+                    Username or email
+                </label>
+                <input id="identifier" type="text" formControlName="identifier" placeholder="you@example.com"
+                    class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+            </div>
+
+            <div>
+                <label for="password" class="mb-1.5 block text-sm font-medium text-zinc-300">
+                    Password
+                </label>
+                <input id="password" type="password" formControlName="password" placeholder="••••••••"
+                    class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+            </div>
+
+            <button type="submit" [disabled]="loading()"
+                class="w-full cursor-pointer rounded-xl bg-white py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50">
+                {{ loading() ? 'Signing in...' : 'Sign in' }}
+            </button>
+        </form>
+
+        <!-- Footer link -->
+        <p class="mt-6 text-center text-sm text-zinc-400">
+            Don't have an account?
+            <a routerLink="/register" class="font-medium text-white hover:underline">Create one</a>
+        </p>
+    </div>
+</main>

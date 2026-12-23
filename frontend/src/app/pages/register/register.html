@@ -1,0 +1,78 @@
+<main class="flex min-h-[calc(100vh-69px)] items-center justify-center bg-zinc-950 px-4 py-12">
+    <div class="w-full max-w-lg rounded-2xl border border-zinc-800 bg-zinc-900 p-8 shadow-xl">
+        <!-- Header -->
+        <div class="mb-8 text-center">
+            <h1 class="text-2xl font-bold tracking-tight text-white">Create an account</h1>
+            <p class="mt-2 text-sm text-zinc-400">Join Vendra to buy and sell listings</p>
+        </div>
+
+        <!-- Error alert -->
+        @if (error()) {
+        <div class="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+            {{ error() }}
+        </div>
+        }
+
+        <!-- Register form -->
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-4">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                    <label for="username" class="mb-1.5 block text-sm font-medium text-zinc-300">Username *</label>
+                    <input id="username" type="text" formControlName="username" placeholder="faruk"
+                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                </div>
+
+                <div>
+                    <label for="email" class="mb-1.5 block text-sm font-medium text-zinc-300">Email *</label>
+                    <input id="email" type="email" formControlName="email" placeholder="you@example.com"
+                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                </div>
+            </div>
+
+            <div>
+                <label for="password" class="mb-1.5 block text-sm font-medium text-zinc-300">Password *</label>
+                <input id="password" type="password" formControlName="password" placeholder="Minimum 6 characters"
+                    class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                    <label for="firstName" class="mb-1.5 block text-sm font-medium text-zinc-300">First name</label>
+                    <input id="firstName" type="text" formControlName="firstName" placeholder="Muamer"
+                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                </div>
+
+                <div>
+                    <label for="lastName" class="mb-1.5 block text-sm font-medium text-zinc-300">Last name</label>
+                    <input id="lastName" type="text" formControlName="lastName" placeholder="Šuman"
+                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                    <label for="city" class="mb-1.5 block text-sm font-medium text-zinc-300">City</label>
+                    <input id="city" type="text" formControlName="city" placeholder="Sarajevo"
+                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                </div>
+
+                <div>
+                    <label for="country" class="mb-1.5 block text-sm font-medium text-zinc-300">Country</label>
+                    <input id="country" type="text" formControlName="country" placeholder="Bosnia and Herzegovina"
+                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                </div>
+            </div>
+
+            <button type="submit" [disabled]="loading()"
+                class="mt-2 w-full cursor-pointer rounded-xl bg-white py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50">
+                {{ loading() ? 'Creating account...' : 'Create account' }}
+            </button>
+        </form>
+
+        <!-- Footer link -->
+        <p class="mt-6 text-center text-sm text-zinc-400">
+            Already have an account?
+            <a routerLink="/login" class="font-medium text-white hover:underline">Sign in</a>
+        </p>
+    </div>
+</main>
