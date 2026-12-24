@@ -26,7 +26,7 @@ public class Category {
     @Column(name = "slug", nullable = false, unique = true, length = 100)
     private String slug; // frontend-friendly name for the category used in URLs and routing
 
-    @Column(name = "icon_url", length = 255)
+    @Column(name = "icon_url", nullable = true, length = 255)
     private String iconUrl;
 
     @Column(name = "description", length = 500)
