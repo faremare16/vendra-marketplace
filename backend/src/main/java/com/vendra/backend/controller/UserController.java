@@ -2,6 +2,7 @@ package com.vendra.backend.controller;
 
 import com.vendra.backend.dto.user.UserRequest;
 import com.vendra.backend.dto.user.UserResponse;
+import com.vendra.backend.security.JwtService;
 import com.vendra.backend.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 public class UserController {
 
     private final UserService userService;
+    private final JwtService jwtService;
 
     @GetMapping("/{id}")
     public ResponseEntity<UserResponse> getUserById(@PathVariable Long id){
@@ -42,7 +44,15 @@ public class UserController {
             @PathVariable Long id,
             @AuthenticationPrincipal UserDetails userDetails,
             @Valid @RequestBody UserRequest userRequest){
-        return ResponseEntity.ok(userService.updateUser(id, userRequest, userDetails.getUsername()));
+
+            String authenticatedUsername = userDetails.getUsername();
+            UserResponse updatedUser = userService.updateUser(id, userRequest, authenticatedUsername);
+
+            if (!authenticatedUsername.equals(updatedUser.username())) {
+                updatedUser = updatedUser.withToken(jwtService.generateToken(updatedUser.username()));
+        }
+
+            return ResponseEntity.ok(updatedUser);
     }
 
     @DeleteMapping("/{id}")

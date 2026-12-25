@@ -2,9 +2,9 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { UserResponse } from '../../models/user.model';
 import { AuthService } from '../../services/auth';
 import { UserService } from '../../services/user';
-import { UserResponse } from '../../models/user.model';
 
 @Component({
   imports: [CommonModule, ReactiveFormsModule],
@@ -13,32 +13,32 @@ import { UserResponse } from '../../models/user.model';
   templateUrl: './profile.html',
 })
 export class Profile implements OnInit {
-  private fb=inject(FormBuilder);
-  private authService=inject(AuthService);
-  private userService=inject(UserService);
-  private router=inject(Router);
+  private fb = inject(FormBuilder);
+  private authService = inject(AuthService);
+  private userService = inject(UserService);
+  private router = inject(Router);
 
-  user=signal<UserResponse | null>(null);
-  loading=signal(true);
-  saving=signal(false);
-  success=signal<string | null>(null);
-  error=signal<string | null>(null);
+  user = signal<UserResponse | null>(null);
+  loading = signal(true);
+  saving = signal(false);
+  success = signal<string | null>(null);
+  error = signal<string | null>(null);
 
-  form=this.fb.nonNullable.group({
+  form = this.fb.nonNullable.group({
     username: [''],
     email: [''],
     firstName: [''],
     lastName: [''],
     city: [''],
     country: [''],
-    avatarUrl: ['']
-  })
+    avatarUrl: [''],
+  });
 
-  ngOnInit(): void{
+  ngOnInit(): void {
     this.loadProfile();
   }
 
-  private loadProfile(): void{
+  private loadProfile(): void {
     this.loading.set(true);
     this.error.set(null);
 
@@ -52,25 +52,25 @@ export class Profile implements OnInit {
           lastName: data.lastName ?? '',
           city: data.city ?? '',
           country: data.country ?? '',
-          avatarUrl: data.avatarUrl ?? ''
+          avatarUrl: data.avatarUrl ?? '',
         });
         this.loading.set(false);
       },
       error: (err) => {
         this.error.set(err.error?.message ?? 'An error occurred while loading the profile.');
         this.loading.set(false);
-      }
+      },
     });
   }
 
-  onSave(): void{
-    if(this.form.invalid){
+  onSave(): void {
+    if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
 
-    const current=this.user();
-    if(!current){
+    const current = this.user();
+    if (!current) {
       this.error.set('User data is not loaded yet.');
       return;
     }
@@ -82,19 +82,23 @@ export class Profile implements OnInit {
     this.userService.update(current.id, this.form.getRawValue()).subscribe({
       next: (data) => {
         this.user.set(data);
+        localStorage.setItem('vendra_user', JSON.stringify(data));
+        if(data.token){
+          localStorage.setItem('vendra_token', data.token);
+        }
+        this.authService.currentUser.set(data);
         this.success.set('Profile updated successfully.');
         this.saving.set(false);
       },
       error: (err) => {
         this.error.set(err.error?.message ?? 'An error occurred while updating the profile.');
         this.saving.set(false);
-      }
+      },
     });
   }
 
-  logout(): void{
+  logout(): void {
     this.authService.logout();
     this.router.navigate(['/']);
   }
-
 }

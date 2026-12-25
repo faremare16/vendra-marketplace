@@ -15,5 +15,24 @@ public record UserResponse(
         String avatarUrl,
         boolean enabled,
         Set<String> roles,
-        LocalDateTime createdAt
-) {}
+        LocalDateTime createdAt,
+        String token
+) {
+    public UserResponse withToken(String token) {
+        return new UserResponse(
+                id,
+                username,
+                email,
+                firstName,
+                lastName,
+                phoneNumber,
+                city,
+                country,
+                avatarUrl,
+                enabled,
+                roles,
+                createdAt,
+                token
+        );
+    }
+}

@@ -97,7 +97,8 @@ public class AuthService {
                 user.getImageUrl(),
                 user.isEnabled(),
                 Set.of(user.getRole().getName()),
-                user.getUserCreatedAt()
+                user.getUserCreatedAt(),
+                null
         );
     }
 }

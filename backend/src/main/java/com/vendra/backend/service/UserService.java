@@ -101,7 +101,8 @@ public class UserService {
                 user.getImageUrl(),
                 user.isEnabled(),
                 user.getRole() != null ? Set.of(user.getRole().getName()) : Set.of(),
-                user.getUserCreatedAt()
+                user.getUserCreatedAt(),
+                null
         );
     }
 }

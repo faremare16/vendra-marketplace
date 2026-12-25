@@ -11,6 +11,7 @@ export interface UserResponse{
     enabled: boolean;
     roles: string[];
     createdAt: string;
+    token?: string;
 }
 
 export interface UserRequest{
