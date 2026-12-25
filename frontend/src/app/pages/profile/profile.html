@@ -1,0 +1,122 @@
+<main class="min-h-screen bg-zinc-950 pb-16 pt-10">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        @if (loading()) {
+        <div class="h-64 animate-pulse rounded-2xl border border-zinc-800 bg-zinc-900"></div>
+        } @else if (user(); as profile) {
+        <!-- Top profile header card -->
+        <div
+            class="flex flex-col gap-6 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex items-center gap-4">
+                @if (profile.avatarUrl) {
+                <img [src]="profile.avatarUrl" [alt]="profile.username"
+                    class="h-16 w-16 rounded-full border border-zinc-700 object-cover" />
+                } @else {
+                <div
+                    class="flex h-16 w-16 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 text-2xl font-bold text-white">
+                    {{ profile.username.charAt(0).toUpperCase() }}
+                </div>
+                }
+
+                <div>
+                    <h1 class="text-xl font-bold text-white">{{ profile.username }}</h1>
+                    <p class="text-sm text-zinc-400">{{ profile.email }}</p>
+                    @if (profile.city || profile.country) {
+                    <p class="mt-0.5 text-xs text-zinc-500">
+                        {{ profile.city }}{{ profile.city && profile.country ? ', ' : '' }}{{ profile.country }}
+                    </p>
+                    }
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+                <a routerLink="/listings/new"
+                    class="rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200">
+                    + Post Listing
+                </a>
+                <button type="button" (click)="logout()"
+                    class="cursor-pointer rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm font-medium text-zinc-300 transition hover:border-zinc-500 hover:text-white">
+                    Log out
+                </button>
+            </div>
+        </div>
+
+        <!-- Alerts -->
+        @if (success()) {
+        <div class="mt-5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">
+            {{ success() }}
+        </div>
+        }
+        @if (error()) {
+        <div class="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+            {{ error() }}
+        </div>
+        }
+
+        <!-- Edit profile form -->
+        <div class="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 sm:p-8">
+            <h2 class="mb-5 text-lg font-semibold text-white">Profile settings</h2>
+
+            <form [formGroup]="form" (ngSubmit)="onSave()" class="space-y-4">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label for="username" class="mb-1.5 block text-sm font-medium text-zinc-300">Username</label>
+                        <input id="username" type="text" formControlName="username" placeholder="john_doe"
+                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                    </div>
+
+                    <div>
+                        <label for="email" class="mb-1.5 block text-sm font-medium text-zinc-300">Email</label>
+                        <input id="email" type="email" formControlName="email" placeholder="john@example.com"
+                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label for="firstName" class="mb-1.5 block text-sm font-medium text-zinc-300">First name</label>
+                        <input id="firstName" type="text" formControlName="firstName" placeholder="John"
+                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                    </div>
+
+                    <div>
+                        <label for="lastName" class="mb-1.5 block text-sm font-medium text-zinc-300">Last name</label>
+                        <input id="lastName" type="text" formControlName="lastName" placeholder="Doe"
+                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label for="city" class="mb-1.5 block text-sm font-medium text-zinc-300">City</label>
+                        <input id="city" type="text" formControlName="city" placeholder="Sarajevo"
+                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                    </div>
+
+                    <div>
+                        <label for="country" class="mb-1.5 block text-sm font-medium text-zinc-300">Country</label>
+                        <input id="country" type="text" formControlName="country" placeholder="Bosnia and Herzegovina"
+                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                    </div>
+                </div>
+
+                <div>
+                    <label for="avatarUrl" class="mb-1.5 block text-sm font-medium text-zinc-300">Avatar URL</label>
+                    <input id="avatarUrl" type="url" formControlName="avatarUrl" placeholder="https://..."
+                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" [disabled]="saving()"
+                        class="cursor-pointer rounded-xl bg-white px-6 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50">
+                        {{ saving() ? 'Saving...' : 'Save changes' }}
+                    </button>
+                </div>
+            </form>
+        </div>
+        } @else {
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900 p-8 text-center">
+            <p class="text-sm text-zinc-300">{{ error() || 'Could not load profile.' }}</p>
+        </div>
+        }
+    </div>
+</main>

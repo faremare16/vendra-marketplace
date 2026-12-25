@@ -1,0 +1,100 @@
+import { CommonModule } from '@angular/common';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { AuthService } from '../../services/auth';
+import { UserService } from '../../services/user';
+import { UserResponse } from '../../models/user.model';
+
+@Component({
+  imports: [CommonModule, ReactiveFormsModule],
+  selector: 'app-profile',
+  styleUrl: './profile.css',
+  templateUrl: './profile.html',
+})
+export class Profile implements OnInit {
+  private fb=inject(FormBuilder);
+  private authService=inject(AuthService);
+  private userService=inject(UserService);
+  private router=inject(Router);
+
+  user=signal<UserResponse | null>(null);
+  loading=signal(true);
+  saving=signal(false);
+  success=signal<string | null>(null);
+  error=signal<string | null>(null);
+
+  form=this.fb.nonNullable.group({
+    username: [''],
+    email: [''],
+    firstName: [''],
+    lastName: [''],
+    city: [''],
+    country: [''],
+    avatarUrl: ['']
+  })
+
+  ngOnInit(): void{
+    this.loadProfile();
+  }
+
+  private loadProfile(): void{
+    this.loading.set(true);
+    this.error.set(null);
+
+    this.userService.getMe().subscribe({
+      next: (data) => {
+        this.user.set(data);
+        this.form.patchValue({
+          username: data.username ?? '',
+          email: data.email ?? '',
+          firstName: data.firstName ?? '',
+          lastName: data.lastName ?? '',
+          city: data.city ?? '',
+          country: data.country ?? '',
+          avatarUrl: data.avatarUrl ?? ''
+        });
+        this.loading.set(false);
+      },
+      error: (err) => {
+        this.error.set(err.error?.message ?? 'An error occurred while loading the profile.');
+        this.loading.set(false);
+      }
+    });
+  }
+
+  onSave(): void{
+    if(this.form.invalid){
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    const current=this.user();
+    if(!current){
+      this.error.set('User data is not loaded yet.');
+      return;
+    }
+
+    this.saving.set(true);
+    this.error.set(null);
+    this.success.set(null);
+
+    this.userService.update(current.id, this.form.getRawValue()).subscribe({
+      next: (data) => {
+        this.user.set(data);
+        this.success.set('Profile updated successfully.');
+        this.saving.set(false);
+      },
+      error: (err) => {
+        this.error.set(err.error?.message ?? 'An error occurred while updating the profile.');
+        this.saving.set(false);
+      }
+    });
+  }
+
+  logout(): void{
+    this.authService.logout();
+    this.router.navigate(['/']);
+  }
+
+}

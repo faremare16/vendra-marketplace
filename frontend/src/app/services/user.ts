@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { HttpClient } from '@angular/common/http';
-import { UserResponse } from '../models/user.model';
+import { UserRequest, UserResponse } from '../models/user.model';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -19,7 +19,7 @@ export class UserService {
         return this.http.get<UserResponse>(`${this.apiUrl}/${id}`);
     }
 
-    update(id: number, user: UserResponse): Observable<UserResponse> {
+    update(id: number, user: UserRequest): Observable<UserResponse> {
         return this.http.put<UserResponse>(`${this.apiUrl}/${id}`, user);
     }
 
