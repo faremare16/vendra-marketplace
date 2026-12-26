@@ -109,9 +109,30 @@
                 </div>
 
                 <div>
-                    <label for="avatarUrl" class="mb-1.5 block text-sm font-medium text-zinc-300">Avatar URL</label>
-                    <input id="avatarUrl" type="url" formControlName="avatarUrl" placeholder="https://..."
-                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                    <label class="mb-1.5 block text-sm font-medium text-zinc-300">Profile photo</label>
+
+                    <div class="flex items-center gap-4">
+                        @if (avatarPreview || form.get('avatarUrl')?.value) {
+                        <img [src]="avatarPreview || form.get('avatarUrl')?.value" alt="Avatar preview"
+                            class="h-16 w-16 rounded-full border border-zinc-700 object-cover" />
+                        } @else {
+                        <div
+                            class="flex h-16 w-16 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 text-xl font-bold text-white">
+                            {{ profile.username.charAt(0).toUpperCase() }}
+                        </div>
+                        }
+
+                        <label
+                            class="cursor-pointer rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-zinc-500 hover:text-white">
+                            {{ uploadingAvatar ? 'Uploading...' : 'Change photo' }}
+                            <input type="file" accept="image/*" class="hidden" (change)="onAvatarSelected($event)"
+                                [disabled]="uploadingAvatar" />
+                        </label>
+                    </div>
+
+                    @if (uploadError) {
+                    <p class="mt-2 text-sm text-red-400">{{ uploadError }}</p>
+                    }
                 </div>
 
                 <div class="pt-2">

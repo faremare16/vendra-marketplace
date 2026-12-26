@@ -6,6 +6,7 @@ import { CategoryService } from '../../services/category';
 import { ListingService } from '../../services/listing';
 import { CategoryResponse } from '../../models/category.model';
 import { City, Country, ICity, ICountry } from 'country-state-city';
+import { UploadService } from '../../services/upload';
 
 @Component({
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
@@ -14,19 +15,24 @@ import { City, Country, ICity, ICountry } from 'country-state-city';
   templateUrl: './create-listing.html',
 })
 export class CreateListing implements OnInit {
-  private fb=inject(FormBuilder);
-  private categoryService=inject(CategoryService);
-  private listingService=inject(ListingService);
-  private router=inject(Router);
+  private fb = inject(FormBuilder);
+  private categoryService = inject(CategoryService);
+  private listingService = inject(ListingService);
+  private uploadService = inject(UploadService);
+  private router = inject(Router);
 
-  categories=signal<CategoryResponse[]>([]);
-  loadingCategories=signal(true);
-  submitting=signal(false);
-  error=signal<string | null>(null);
+  categories = signal<CategoryResponse[]>([]);
+  loadingCategories = signal(true);
+  submitting = signal(false);
+  error = signal<string | null>(null);
   countries: ICountry[] = Country.getAllCountries();
-  availableCities=signal<ICity[]>([]);
+  availableCities = signal<ICity[]>([]);
 
-  form=this.fb.nonNullable.group({
+  uploadingImage = false;
+  uploadingImageUrls: string[] = [];
+  uploadError = '';
+
+  form = this.fb.nonNullable.group({
     title: ['', [Validators.required, Validators.minLength(3)]],
     description: [''],
     price: [0, [Validators.required, Validators.min(1)]],
@@ -34,14 +40,14 @@ export class CreateListing implements OnInit {
     city: ['', Validators.required],
     country: ['Bosnia and Herzegovina', Validators.required],
     categoryId: [0, [Validators.required, Validators.min(1)]],
-    imageUrl: [''],
+    imageUrl: ['']
   })
 
-  ngOnInit(): void{
+  ngOnInit(): void {
     this.categoryService.getAll().subscribe({
       next: (data) => {
         this.categories.set(data);
-        if(data.length > 0) {
+        if (data.length > 0) {
           this.form.patchValue({ categoryId: data[0].id });
         }
         this.loadingCategories.set(false);
@@ -59,6 +65,35 @@ export class CreateListing implements OnInit {
     });
   }
 
+  onListingImageSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const files = input.files;
+    if (!files || files.length === 0) return;
+
+    this.uploadError = '';
+    this.uploadingImage = true;
+
+    Array.from(files).forEach((file) => {
+      this.uploadService.uploadImage(file, 'listing').subscribe({
+        next: (res) => {
+          this.uploadingImageUrls.push(res.url);
+          this.uploadingImage = false;
+        },
+        error: (err) => {
+          this.uploadError = 'Failed to upload image.';
+          this.uploadingImage = false;
+          console.error(err);
+        }
+      });
+    });
+
+    input.value='';
+  }
+
+  removeImage(index: number){
+    this.uploadingImageUrls.splice(index, 1);
+  }
+
   private updateCities(countryName: string): void {
     const match = this.countries.find((c) => c.name === countryName);
     const cities = match ? City.getCitiesOfCountry(match.isoCode) ?? [] : [];
@@ -72,8 +107,8 @@ export class CreateListing implements OnInit {
     }
   }
 
-  onSubmit(): void{
-    if(this.form.invalid){
+  onSubmit(): void {
+    if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
@@ -81,21 +116,22 @@ export class CreateListing implements OnInit {
     this.submitting.set(true);
     this.error.set(null);
 
-    const { imageUrl, ...payload }=this.form.getRawValue();
+    const { imageUrl, ...payload } = this.form.getRawValue();
 
     this.listingService.create({
       ...payload,
       categoryId: Number(payload.categoryId),
       price: Number(payload.price),
+      imageUrls: this.uploadingImageUrls,
     }).subscribe({
-      next: (created)=>{
-        const trimmedImage=imageUrl.trim();
-        if(trimmedImage){
+      next: (created) => {
+        const trimmedImage = imageUrl.trim();
+        if (trimmedImage) {
           this.listingService.addImage(created.id, trimmedImage, true).subscribe({
             next: () => this.router.navigate(['/listings', created.id]),
             error: () => this.router.navigate(['/listings', created.id]),
           });
-        }else{
+        } else {
           this.router.navigate(['/listings', created.id]);
         }
       },

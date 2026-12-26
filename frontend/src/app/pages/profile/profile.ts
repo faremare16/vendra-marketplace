@@ -8,6 +8,7 @@ import { AuthService } from '../../services/auth';
 import { UserService } from '../../services/user';
 import { ListingService } from '../../services/listing';
 import { City, Country, ICity, ICountry } from 'country-state-city';
+import { UploadService } from '../../services/upload';
 
 @Component({
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
@@ -20,6 +21,7 @@ export class Profile implements OnInit {
   private authService = inject(AuthService);
   private userService = inject(UserService);
   private listingService = inject(ListingService);
+  private uploadService=inject(UploadService);
   private router = inject(Router);
 
   user = signal<UserResponse | null>(null);
@@ -29,8 +31,13 @@ export class Profile implements OnInit {
   error = signal<string | null>(null);
   listings = signal<ListingSummaryResponse[]>([]);
   loadingListings = signal(true);
+
   countries: ICountry[] = Country.getAllCountries();
   availableCities = signal<ICity[]>([]);
+
+  uploadingAvatar=false;
+  avatarPreview: string | null=null;
+  uploadError='';
 
   form = this.fb.nonNullable.group({
     username: [''],
@@ -108,6 +115,35 @@ export class Profile implements OnInit {
         this.error.set(err.error?.message ?? 'An error occurred while loading your listings.');
         this.loadingListings.set(false);
       },
+    });
+  }
+
+  onAvatarSelected(event: Event): void{
+    const input=event.target as HTMLInputElement;
+    const file=input.files?.[0];
+    if(!file) return;
+    this.uploadError='';
+
+    // fast local preview before upload finishess
+    const reader=new FileReader();
+    reader.onload=()=>{
+      this.avatarPreview=reader.result as string;
+    };
+    reader.readAsDataURL(file);
+
+    this.uploadingAvatar=true;
+    this.uploadError='';
+
+    this.uploadService.uploadImage(file, 'avatar').subscribe({
+      next: (res) => {
+        this.form.patchValue({ avatarUrl: res.url });
+        this.uploadingAvatar=false;
+      },
+      error: (err) => {
+        this.uploadingAvatar=false;
+        this.uploadError='Failed to upload avatar.';
+        console.error(err);
+      }
     });
   }
 

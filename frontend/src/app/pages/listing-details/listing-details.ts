@@ -24,6 +24,8 @@ export class ListingDetails implements OnInit{
   deleting=signal(false);
   error=signal<string | null>(null);
 
+  activeImagIndex=signal(0);
+
   isOwner=computed(() => {
     const currentUser=this.authService.currentUser();
     const currentListing=this.listing();
@@ -65,7 +67,16 @@ export class ListingDetails implements OnInit{
   }
   
   selectImage(url: string): void{
-    const current=this.listing();
+    this.selectedImage.set(url);
+    this.activeImagIndex.set(this.listing()?.images?.findIndex((img) => img.imageUrl === url) ?? 0);
+  }
+
+  prevImage(total: number): void{
+    this.activeImagIndex.update((index) => (index - 1 + total) % total);
+  }
+
+  nextImage(total: number): void{
+    this.activeImagIndex.update((index) => (index + 1) % total);
   }
 
   deleteListing(): void{
