@@ -113,6 +113,74 @@
                 </div>
             </form>
         </div>
+
+        <!-- My Listings section (OLX style) -->
+        <section class="mt-8">
+            <div class="mb-4 flex items-center justify-between">
+                <div>
+                    <h2 class="text-lg font-semibold text-white">My listings</h2>
+                    <p class="text-xs text-zinc-400">
+                        {{ listings().length }} {{ listings().length === 1 ? 'listing' : 'listings' }} published
+                    </p>
+                </div>
+                <a routerLink="/listings/new"
+                    class="rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2 text-xs font-medium text-zinc-200 transition hover:border-zinc-500 hover:text-white">
+                    + New listing
+                </a>
+            </div>
+
+            @if (loadingListings()) {
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                @for (i of [1, 2, 3]; track i) {
+                <div class="h-64 animate-pulse rounded-2xl border border-zinc-800 bg-zinc-900"></div>
+                }
+            </div>
+            } @else if (listings().length === 0) {
+            <div class="rounded-2xl border border-dashed border-zinc-800 bg-zinc-900/50 p-10 text-center">
+                <p class="text-sm text-zinc-400">You haven't posted any listings yet.</p>
+                <a routerLink="/listings/new"
+                    class="mt-4 inline-block rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200">
+                    + Post your first listing
+                </a>
+            </div>
+            } @else {
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                @for (item of listings(); track item.id) {
+                <a [routerLink]="['/listings', item.id]"
+                    class="group flex flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 transition hover:-translate-y-0.5 hover:border-zinc-600">
+                    <div class="relative aspect-[4/3] w-full overflow-hidden bg-zinc-800">
+                        @if (item.primaryImageUrl) {
+                        <img [src]="item.primaryImageUrl" [alt]="item.title"
+                            class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                        } @else {
+                        <div
+                            class="flex h-full w-full items-center justify-center text-xs font-medium uppercase tracking-wider text-zinc-500">
+                            No image
+                        </div>
+                        }
+                        <span
+                            class="absolute left-3 top-3 rounded-md border border-white/10 bg-zinc-950/80 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-zinc-200 backdrop-blur">
+                            {{ item.condition }}
+                        </span>
+                    </div>
+
+                    <div class="flex flex-1 flex-col p-4">
+                        <p class="text-xs font-medium text-zinc-500">{{ item.categoryName }}</p>
+                        <h3 class="mt-1 line-clamp-2 text-sm font-semibold text-zinc-100 group-hover:text-white">
+                            {{ item.title }}
+                        </h3>
+                        <div class="mt-auto flex items-end justify-between pt-3">
+                            <span class="text-base font-bold tracking-tight text-white">
+                                {{ item.price | currency:'BAM':'symbol':'1.0-2' }}
+                            </span>
+                            <span class="text-xs text-zinc-400">{{ item.city }}</span>
+                        </div>
+                    </div>
+                </a>
+                }
+            </div>
+            }
+        </section>
         } @else {
         <div class="rounded-2xl border border-zinc-800 bg-zinc-900 p-8 text-center">
             <p class="text-sm text-zinc-300">{{ error() || 'Could not load profile.' }}</p>

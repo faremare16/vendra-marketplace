@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, inject, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit, signal } from '@angular/core';
 import { ListingCard } from '../../components/listing-card/listing-card';
 import { CommonModule } from '@angular/common';
 import { ListingService } from '../../services/listing';
@@ -12,7 +12,7 @@ import { CategoryResponse } from '../../models/category.model';
   styleUrl: './home.css',
   templateUrl: './home.html',
 })
-export class Home {
+export class Home implements OnInit{
   private listingService=inject(ListingService);
   private categoryService=inject(CategoryService);
   private cdr=inject(ChangeDetectorRef);

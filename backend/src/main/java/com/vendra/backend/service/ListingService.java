@@ -34,6 +34,12 @@ public class ListingService {
     }
 
     @Transactional(readOnly=true)
+    public Page<ListingSummaryResponse> getListingsByUser(Long userId, Pageable pageable) {
+        return listingRepository.findByUserId(userId, pageable)
+                .map(this::mapToListingSummaryResponse);
+    }
+
+    @Transactional(readOnly=true)
     public ListingDetailResponse getListingById(Long id) {
         Listing listing = listingRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Listing not found with id: " + id));

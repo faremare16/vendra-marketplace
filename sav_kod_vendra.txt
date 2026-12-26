@@ -1,0 +1,4120 @@
+===== </annotationProcessorPaths> =====
+
+===== </annotationProcessorPaths> =====
+
+===== <annotationProcessorPaths> =====
+
+===== <annotationProcessorPaths> =====
+
+===== <artifactId>backend</artifactId> =====
+
+===== <artifactId>jjwt-api</artifactId> =====
+
+===== <artifactId>jjwt-impl</artifactId> =====
+
+===== <artifactId>jjwt-jackson</artifactId> =====
+
+===== <artifactId>lombok</artifactId> =====
+
+===== <artifactId>lombok</artifactId> =====
+
+===== <artifactId>lombok</artifactId> =====
+
+===== <artifactId>maven-compiler-plugin</artifactId> =====
+
+===== <artifactId>postgresql</artifactId> =====
+
+===== <artifactId>spring-boot-devtools</artifactId> =====
+
+===== <artifactId>spring-boot-maven-plugin</artifactId> =====
+
+===== <artifactId>spring-boot-starter-data-jpa</artifactId> =====
+
+===== <artifactId>spring-boot-starter-data-jpa-test</artifactId> =====
+
+===== <artifactId>spring-boot-starter-parent</artifactId> =====
+
+===== <artifactId>spring-boot-starter-security</artifactId> =====
+
+===== <artifactId>spring-boot-starter-security-test</artifactId> =====
+
+===== <artifactId>spring-boot-starter-validation</artifactId> =====
+
+===== <artifactId>spring-boot-starter-validation-test</artifactId> =====
+
+===== <artifactId>spring-boot-starter-webmvc</artifactId> =====
+
+===== <artifactId>spring-boot-starter-webmvc-test</artifactId> =====
+
+===== </build> =====
+
+===== <build> =====
+
+===== </configuration> =====
+
+===== </configuration> =====
+
+===== <configuration> =====
+
+===== <configuration> =====
+
+===== <connection/> =====
+
+===== </dependencies> =====
+
+===== <dependencies> =====
+
+===== </dependency> =====
+
+===== </dependency> =====
+
+===== </dependency> =====
+
+===== </dependency> =====
+
+===== </dependency> =====
+
+===== </dependency> =====
+
+===== </dependency> =====
+
+===== </dependency> =====
+
+===== </dependency> =====
+
+===== </dependency> =====
+
+===== </dependency> =====
+
+===== </dependency> =====
+
+===== </dependency> =====
+
+===== </dependency> =====
+
+===== <dependency> =====
+
+===== <dependency> =====
+
+===== <dependency> =====
+
+===== <dependency> =====
+
+===== <dependency> =====
+
+===== <dependency> =====
+
+===== <dependency> =====
+
+===== <dependency> =====
+
+===== <dependency> =====
+
+===== <dependency> =====
+
+===== <dependency> =====
+
+===== <dependency> =====
+
+===== <dependency> =====
+
+===== <dependency> =====
+
+===== <description>backend</description> =====
+
+===== <developer/> =====
+
+===== <developerConnection/> =====
+
+===== </developers> =====
+
+===== <developers> =====
+
+===== </execution> =====
+
+===== </execution> =====
+
+===== <execution> =====
+
+===== <execution> =====
+
+===== </executions> =====
+
+===== <executions> =====
+
+===== <goal>compile</goal> =====
+
+===== <goal>testCompile</goal> =====
+
+===== </goals> =====
+
+===== </goals> =====
+
+===== <goals> =====
+
+===== <goals> =====
+
+===== <groupId>com.vendra</groupId> =====
+
+===== <groupId>io.jsonwebtoken</groupId> =====
+
+===== <groupId>io.jsonwebtoken</groupId> =====
+
+===== <groupId>io.jsonwebtoken</groupId> =====
+
+===== <groupId>org.apache.maven.plugins</groupId> =====
+
+===== <groupId>org.postgresql</groupId> =====
+
+===== <groupId>org.projectlombok</groupId> =====
+
+===== <groupId>org.projectlombok</groupId> =====
+
+===== <groupId>org.projectlombok</groupId> =====
+
+===== <groupId>org.springframework.boot</groupId> =====
+
+===== <groupId>org.springframework.boot</groupId> =====
+
+===== <groupId>org.springframework.boot</groupId> =====
+
+===== <groupId>org.springframework.boot</groupId> =====
+
+===== <groupId>org.springframework.boot</groupId> =====
+
+===== <groupId>org.springframework.boot</groupId> =====
+
+===== <groupId>org.springframework.boot</groupId> =====
+
+===== <groupId>org.springframework.boot</groupId> =====
+
+===== <groupId>org.springframework.boot</groupId> =====
+
+===== <groupId>org.springframework.boot</groupId> =====
+
+===== <groupId>org.springframework.boot</groupId> =====
+
+===== <id>default-compile</id> =====
+
+===== <id>default-testCompile</id> =====
+
+===== <java.version>21</java.version> =====
+
+===== <license/> =====
+
+===== </licenses> =====
+
+===== <licenses> =====
+
+===== <modelVersion>4.0.0</modelVersion> =====
+
+===== <name>backend</name> =====
+
+===== <optional>true</optional> =====
+
+===== <optional>true</optional> =====
+
+===== </parent> =====
+
+===== <parent> =====
+
+===== </path> =====
+
+===== </path> =====
+
+===== <path> =====
+
+===== <path> =====
+
+===== <phase>compile</phase> =====
+
+===== <phase>test-compile</phase> =====
+
+===== </plugin> =====
+
+===== </plugin> =====
+
+===== <plugin> =====
+
+===== <plugin> =====
+
+===== </plugins> =====
+
+===== <plugins> =====
+
+===== </project> =====
+
+===== <project xmlns=http://maven.apache.org/POM/4.0.0 xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance =====
+
+===== </properties> =====
+
+===== <properties> =====
+
+===== <relativePath/> <!-- lookup parent from repository --> =====
+
+===== </scm> =====
+
+===== <scm> =====
+
+===== <scope>runtime</scope> =====
+
+===== <scope>runtime</scope> =====
+
+===== <scope>runtime</scope> =====
+
+===== <scope>runtime</scope> =====
+
+===== <scope>test</scope> =====
+
+===== <scope>test</scope> =====
+
+===== <scope>test</scope> =====
+
+===== <scope>test</scope> =====
+
+===== <tag/> =====
+
+===== <url/> =====
+
+===== <url/> =====
+
+===== <version>0.0.1-SNAPSHOT</version> =====
+
+===== <version>0.12.6</version> =====
+
+===== <version>0.12.6</version> =====
+
+===== <version>0.12.6</version> =====
+
+===== <version>4.2.0</version> =====
+
+===== <?xml version=1.0 encoding=UTF-8?> =====
+
+===== ===== backend/pom.xml ===== =====
+
+===== backend/src/main/java/com/vendra/backend/BackendApplication.java =====
+package com.vendra.backend;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class BackendApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(BackendApplication.class, args);
+    }
+}
+
+===== backend/src/main/java/com/vendra/backend/config/RoleInitializer.java =====
+package com.vendra.backend.config;
+
+import com.vendra.backend.entity.Role;
+import com.vendra.backend.repository.RoleRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.boot.ApplicationArguments;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.stereotype.Component;
+
+@Component
+@RequiredArgsConstructor
+public class RoleInitializer implements ApplicationRunner {
+
+    private final RoleRepository roleRepository;
+
+    @Override
+    public void run(ApplicationArguments args) throws Exception {
+        if (roleRepository.findByName("USER").isEmpty()) {
+            Role userRole = new Role();
+            userRole.setName("USER");
+            roleRepository.save(userRole);
+        }
+        if (roleRepository.findByName("ADMIN").isEmpty()) {
+            Role adminRole = new Role();
+            adminRole.setName("ADMIN");
+            roleRepository.save(adminRole);
+        }
+    }
+}
+
+===== backend/src/main/java/com/vendra/backend/config/SecurityConfig.java =====
+package com.vendra.backend.config;
+
+import com.vendra.backend.security.JwtAuthenticationFilter;
+import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import java.util.List;
+
+@Configuration
+@EnableWebSecurity
+@RequiredArgsConstructor
+public class SecurityConfig {
+
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http
+                .csrf(csrf -> csrf.disable()) // we dont need beacuse we dont use cookies
+                .cors(cors-> cors.configurationSource(corsConfigurationSource())) // allows cross-origin requests from the frontend
+                .sessionManagement(session->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(auth->auth
+                        // public routes
+                        .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers(HttpMethod.GET,"/api/listings/**").permitAll()
+                        .requestMatchers(HttpMethod.GET,"/api/categories/**").permitAll()
+                        // all others need authentication
+                        .anyRequest().authenticated()
+                )
+                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+        return http.build();
+    }
+
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource(){
+        CorsConfiguration config = new CorsConfiguration();
+        config.setAllowedOrigins(List.of("http://localhost:4200"));
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
+        config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        config.setAllowCredentials(true);
+
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", config);
+        return source;
+    }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+}
+
+===== backend/src/main/java/com/vendra/backend/controller/AuthController.java =====
+package com.vendra.backend.controller;
+
+import com.vendra.backend.dto.auth.LoginRequest;
+import com.vendra.backend.dto.auth.RegisterRequest;
+import com.vendra.backend.dto.auth.AuthResponse;
+import com.vendra.backend.service.AuthService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/auth")
+@RequiredArgsConstructor
+public class AuthController {
+
+    private final AuthService authService;
+
+    @PostMapping("/register")
+    public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest registerRequest) {
+        AuthResponse authResponse = authService.register(registerRequest);
+        return ResponseEntity.status(HttpStatus.CREATED).body(authResponse);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest loginRequest) {
+        return ResponseEntity.ok(authService.login(loginRequest));
+    }
+}
+
+===== backend/src/main/java/com/vendra/backend/controller/CategoryController.java =====
+package com.vendra.backend.controller;
+
+import com.vendra.backend.dto.category.CategoryRequest;
+import com.vendra.backend.dto.category.CategoryResponse;
+import com.vendra.backend.service.CategoryService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/categories")
+@RequiredArgsConstructor
+public class CategoryController {
+
+    private final CategoryService categoryService;
+
+    @GetMapping
+    public ResponseEntity<List<CategoryResponse>> getAllCategories(){
+        return ResponseEntity.ok(categoryService.getAllCategories());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<CategoryResponse> getCategoryById(@PathVariable Long id){
+        return ResponseEntity.ok(categoryService.getCategoryById(id));
+    }
+
+    @GetMapping("/slug/{slug}")
+    public ResponseEntity<CategoryResponse> getCategoryBySlug(@PathVariable String slug){
+        return ResponseEntity.ok(categoryService.getCategoryBySlug(slug));
+    }
+
+    @PostMapping
+    public ResponseEntity<CategoryResponse> createCategory(@Valid @RequestBody CategoryRequest categoryRequest){
+        CategoryResponse createdCategory=categoryService.createCategory(categoryRequest);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdCategory);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<CategoryResponse> updateCategory(
+            @PathVariable Long id,
+            @Valid @RequestBody CategoryRequest categoryRequest){
+        return ResponseEntity.ok(categoryService.updateCategory(id, categoryRequest));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteCategory(@PathVariable Long id){
+        categoryService.deleteCategory(id);
+        return ResponseEntity.noContent().build();
+    }
+}
+
+
+===== backend/src/main/java/com/vendra/backend/controller/ListingController.java =====
+package com.vendra.backend.controller;
+
+import com.vendra.backend.dto.listing.*;
+import com.vendra.backend.service.ListingService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/listings")
+@RequiredArgsConstructor
+public class ListingController {
+
+    private final ListingService listingService;
+
+    @GetMapping
+    public ResponseEntity<Page<ListingSummaryResponse>> getActiveListings(
+            @PageableDefault(size=20) Pageable pageable){
+        return ResponseEntity.ok(listingService.getActiveListings(pageable));
+    }
+
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<Page<ListingSummaryResponse>> getListingsByUser(
+            @PathVariable Long userId,
+            @PageableDefault(size=20) Pageable pageable) {
+        return ResponseEntity.ok(listingService.getListingsByUser(userId, pageable));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ListingDetailResponse> getListingById(@PathVariable Long id){
+        return ResponseEntity.ok(listingService.getListingById(id));
+    }
+
+    @PostMapping
+    public ResponseEntity<ListingDetailResponse> createListing(
+            @Valid @RequestBody CreateListingRequest createListingRequest,
+            @AuthenticationPrincipal UserDetails userDetails){
+        ListingDetailResponse created=listingService.createListing(createListingRequest,userDetails.getUsername());
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ListingDetailResponse> updateListing(
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateListingRequest userRequest,
+            @AuthenticationPrincipal UserDetails userDetails){
+        return ResponseEntity.ok(listingService.updateListing(id,userRequest,userDetails.getUsername()));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteListing(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserDetails userDetails) {
+        listingService.deleteListing(id, userDetails.getUsername());
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/{listingId}/images")
+    public ResponseEntity<ListingImageResponse> addListingImage(
+            @PathVariable Long listingId,
+            @RequestParam String imageUrl,
+            @RequestParam(defaultValue = "false") Boolean isPrimary,
+            @AuthenticationPrincipal UserDetails userDetails){
+        ListingImageResponse savedImage=listingService.addImageToListing(listingId,imageUrl,isPrimary,userDetails.getUsername());
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedImage);
+    }
+
+    @DeleteMapping("/{listingId}/images/{imageId}")
+    public ResponseEntity<Void> deleteImageFromListing(
+            @PathVariable Long listingId,
+            @PathVariable Long imageId,
+            @AuthenticationPrincipal UserDetails userDetails){
+        listingService.deleteImageFromListing(listingId,imageId,userDetails.getUsername());
+        return ResponseEntity.noContent().build();
+    }
+}
+
+===== backend/src/main/java/com/vendra/backend/controller/UserController.java =====
+package com.vendra.backend.controller;
+
+import com.vendra.backend.dto.user.UserRequest;
+import com.vendra.backend.dto.user.UserResponse;
+import com.vendra.backend.security.JwtService;
+import com.vendra.backend.service.UserService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/users")
+@RequiredArgsConstructor
+public class UserController {
+
+    private final UserService userService;
+    private final JwtService jwtService;
+
+    @GetMapping("/{id}")
+    public ResponseEntity<UserResponse> getUserById(@PathVariable Long id){
+        return ResponseEntity.ok(userService.getUserById(id));
+    }
+
+    @GetMapping("/username/{username}")
+    public ResponseEntity<UserResponse> getUserByUsername(@PathVariable String username){
+        return ResponseEntity.ok(userService.getUserByUsername(username));
+    }
+
+    @GetMapping("/email/{email}")
+    public ResponseEntity<UserResponse> getUserByEmail(@PathVariable String email){
+        return ResponseEntity.ok(userService.getUserByEmail(email));
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<UserResponse> getCurrentUser(@AuthenticationPrincipal UserDetails userDetails) {
+        return ResponseEntity.ok(userService.getUserByUsername(userDetails.getUsername()));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<UserResponse> updateUser(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserDetails userDetails,
+            @Valid @RequestBody UserRequest userRequest){
+
+            String authenticatedUsername = userDetails.getUsername();
+            UserResponse updatedUser = userService.updateUser(id, userRequest, authenticatedUsername);
+
+            if (!authenticatedUsername.equals(updatedUser.username())) {
+                updatedUser = updatedUser.withToken(jwtService.generateToken(updatedUser.username()));
+        }
+
+            return ResponseEntity.ok(updatedUser);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteUser(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserDetails userDetails) {
+        userService.deleteUser(id, userDetails.getUsername());
+        return ResponseEntity.noContent().build();
+    }
+}
+
+===== backend/src/main/java/com/vendra/backend/dto/auth/AuthResponse.java =====
+package com.vendra.backend.dto.auth;
+
+import com.vendra.backend.dto.user.UserResponse;
+
+public record AuthResponse (
+        String token,
+        String tokenType,
+        UserResponse user
+){ }
+
+===== backend/src/main/java/com/vendra/backend/dto/auth/LoginRequest.java =====
+package com.vendra.backend.dto.auth;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public record LoginRequest(
+        @NotBlank(message = "Username or email is required")
+        String identifier,
+
+        @NotBlank(message = "Password is required")
+        String password
+) {
+}
+
+===== backend/src/main/java/com/vendra/backend/dto/auth/RegisterRequest.java =====
+package com.vendra.backend.dto.auth;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public record RegisterRequest(
+        @NotBlank(message = "Username is required")
+        @Size(min = 3, max = 50, message = "Username must be between 3 and 50 characters")
+        String username,
+
+        @NotBlank(message = "Email is required")
+        @Email(message = "Email should be valid")
+        @Size(max = 100, message = "Email must not exceed 100 characters")
+        String email,
+
+        @NotBlank(message = "Password is required")
+        @Size(min = 6, max = 100, message = "Password must be between 6 and 100 characters")
+        String password,
+
+        @Size(max = 50, message = "First name must not exceed 50 characters")
+        String firstName,
+
+        @Size(max = 50, message = "Last name must not exceed 50 characters")
+        String lastName,
+
+        @Size(max = 20, message = "Phone number must not exceed 20 characters")
+        String phoneNumber,
+
+        @Size(max = 100, message = "City must not exceed 100 characters")
+        String city,
+
+        @Size(max = 100, message = "Country must not exceed 100 characters")
+        String country,
+
+        @Size(max = 255, message = "Image URL must not exceed 255 characters")
+        String imageUrl
+) {
+}
+
+===== backend/src/main/java/com/vendra/backend/dto/category/CategoryRequest.java =====
+package com.vendra.backend.dto.category;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public record CategoryRequest(
+        @NotBlank(message = "Name is required")
+        @Size(max = 100, message = "Name must not exceed 100 characters")
+        String name,
+
+        @NotBlank(message = "Slug is required")
+        @Size(max = 100, message = "Slug must not exceed 100 characters")
+        String slug,
+
+        @Size(max = 500, message = "Description must not exceed 500 characters")
+        String description,
+
+        @Size(max = 255, message = "Icon URL must not exceed 255 characters")
+        String iconUrl,
+
+        Long parentId
+) {
+}
+
+===== backend/src/main/java/com/vendra/backend/dto/category/CategoryResponse.java =====
+package com.vendra.backend.dto.category;
+
+import java.util.List;
+
+public record CategoryResponse(
+    Long id,
+    String name,
+    String slug,
+    String description,
+    String iconUrl,
+    Long parentId,
+    List<CategoryResponse> subcategories
+){}
+
+===== backend/src/main/java/com/vendra/backend/dto/listing/CreateListingRequest.java =====
+package com.vendra.backend.dto.listing;
+
+import com.vendra.backend.entity.Listing;
+import jakarta.validation.constraints.*;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+public record CreateListingRequest(
+        @NotBlank(message = "Title is required")
+        @Size(max = 100, message = "Title must not exceed 100 characters")
+        String title,
+
+        @Size(max = 1000, message = "Description must not exceed 1000 characters")
+        String description,
+
+        @NotNull(message = "Price is required")
+        @DecimalMin(value = "0.0", inclusive = false, message = "Price must be greater than 0")
+        BigDecimal price,
+
+        @NotNull(message = "Condition is required")
+        Listing.ListingCondition condition,
+
+        @NotBlank(message = "City is required")
+        @Size(max = 100, message = "City must not exceed 100 characters")
+        String city,
+
+        @NotBlank(message = "Country is required")
+        @Size(max = 100, message = "Country must not exceed 100 characters")
+        String country,
+
+        @NotNull(message = "Category ID is required")
+        @Positive(message = "Category ID must be a positive number")
+        Long categoryId,
+
+        @Size(max=10, message = "A maximum of 10 images are allowed")
+        List<@NotBlank @Size(max = 255, message = "Image URL must not exceed 255 characters") String> imageUrls
+) {}
+
+===== backend/src/main/java/com/vendra/backend/dto/listing/ListingDetailResponse.java =====
+package com.vendra.backend.dto.listing;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
+
+public record ListingDetailResponse(
+        Long id,
+        String title,
+        String description,
+        BigDecimal price,
+        String city,
+        String country,
+        String condition,
+        String status,
+        Long categoryId,
+        String categoryName,
+        String categorySlug,
+        Long sellerId,
+        String sellerUsername,
+        String primaryImageUrl,
+        List<ListingImageResponse> images,
+        LocalDateTime createdAt,
+        LocalDateTime updatedAt
+) {
+}
+
+===== backend/src/main/java/com/vendra/backend/dto/listing/ListingImageResponse.java =====
+package com.vendra.backend.dto.listing;
+
+public record ListingImageResponse(
+        Long id,
+        String imageUrl,
+        boolean isPrimary,
+        Integer sortOrder
+) {}
+
+
+===== backend/src/main/java/com/vendra/backend/dto/listing/ListingSummaryResponse.java =====
+package com.vendra.backend.dto.listing;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+public record ListingSummaryResponse(
+        Long id,
+        String title,
+        String description,
+        BigDecimal price,
+        String city,
+        String country,
+        String condition,
+        String status,
+        String categoryName,
+        String primaryImageUrl,
+        LocalDateTime createdAt
+) {}
+
+===== backend/src/main/java/com/vendra/backend/dto/listing/UpdateListingRequest.java =====
+package com.vendra.backend.dto.listing;
+
+import com.vendra.backend.entity.Listing;
+import jakarta.validation.constraints.*;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+public record UpdateListingRequest(
+        @NotBlank(message = "Title is required")
+        @Size(max = 100, message = "Title must not exceed 100 characters")
+        String title,
+
+        @Size(max = 1000, message = "Description must not exceed 1000 characters")
+        String description,
+
+        @NotNull(message = "Price is required")
+        @DecimalMin(value = "0.0", inclusive = false, message = "Price must be greater than 0")
+        BigDecimal price,
+
+        @NotNull(message = "Condition is required")
+        Listing.ListingCondition condition,
+
+        @NotNull(message = "Status is required")
+        Listing.ListingStatus status,
+
+        @NotBlank(message = "City is required")
+        @Size(max = 100, message = "City must not exceed 100 characters")
+        String city,
+
+        @NotBlank(message = "Country is required")
+        @Size(max = 100, message = "Country must not exceed 100 characters")
+        String country,
+
+        @NotNull(message = "Category ID is required")
+        @Positive(message = "Category ID must be a positive number")
+        Long categoryId,
+
+        @Size(max=10, message = "Maximum of 10 images are allowed")
+        List<@NotBlank @Size(max = 255, message = "Image URL must not exceed 255 characters") String> imageUrls
+) {}
+
+===== backend/src/main/java/com/vendra/backend/dto/user/UserRequest.java =====
+package com.vendra.backend.dto.user;
+
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public record UserRequest(
+        @NotBlank(message= "Username is required")
+        @Size(min=3, max = 50, message = "Username must be between 3 and 50 characters")
+        String username,
+
+        @Size(max = 50, message = "First name must not exceed 50 characters")
+        String firstName,
+
+        @Size(max = 50, message = "Last name must not exceed 50 characters")
+        String lastName,
+
+        @Size(max = 100, message = "Phone number must not exceed 100 characters")
+        String phoneNumber,
+
+        @NotBlank(message= "Email is required")
+        @Email(message = "Email should be valid")
+        @Size(max = 100, message = "Email must not exceed 100 characters")
+        String email,
+
+        @Size(max=100, message= "City must not exceed 100 characters")
+        String city,
+
+        @Size(max=100, message= "Country must not exceed 100 characters")
+        String country,
+
+        @Size(max=500, message= "Avatar URL must not exceed 500 characters")
+        String avatarUrl
+) {
+}
+
+===== backend/src/main/java/com/vendra/backend/dto/user/UserResponse.java =====
+package com.vendra.backend.dto.user;
+
+import java.time.LocalDateTime;
+import java.util.Set;
+
+public record UserResponse(
+        Long id,
+        String username,
+        String email,
+        String firstName,
+        String lastName,
+        String phoneNumber,
+        String city,
+        String country,
+        String avatarUrl,
+        boolean enabled,
+        Set<String> roles,
+        LocalDateTime createdAt,
+        String token
+) {
+    public UserResponse withToken(String token) {
+        return new UserResponse(
+                id,
+                username,
+                email,
+                firstName,
+                lastName,
+                phoneNumber,
+                city,
+                country,
+                avatarUrl,
+                enabled,
+                roles,
+                createdAt,
+                token
+        );
+    }
+}
+
+===== backend/src/main/java/com/vendra/backend/entity/Category.java =====
+package com.vendra.backend.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+@Table(name = "categories")
+public class Category {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name="id", nullable = false)
+    private Long id;
+
+    @Column(name = "name", nullable = false, length = 100)
+    private String name;
+
+    @Column(name = "slug", nullable = false, unique = true, length = 100)
+    private String slug; // frontend-friendly name for the category used in URLs and routing
+
+    @Column(name = "icon_url", nullable = true, length = 255)
+    private String iconUrl;
+
+    @Column(name = "description", length = 500)
+    private String description;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "parent_id")
+    private Category parent;
+
+    @OneToMany(mappedBy = "parent", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private List<Category> subcategories=new ArrayList<>();
+}
+
+===== backend/src/main/java/com/vendra/backend/entity/ListingImage.java =====
+package com.vendra.backend.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+@Table(name = "listing_images")
+public class ListingImage {
+
+    @Id
+    @GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
+    @Column(name="id", nullable = false)
+    private Long id;
+
+    @Column(name="image_url", nullable = false)
+    private String imageUrl;
+
+    @Builder.Default
+    @Column(name="is_primary", nullable = false)
+    private boolean isPrimary=true;
+
+    @Builder.Default
+    @Column(name="sort_order", nullable = false)
+    private int sortOrder=0;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "listing_id", nullable = false)
+    private Listing listing;
+}
+
+===== backend/src/main/java/com/vendra/backend/entity/Listing.java =====
+package com.vendra.backend.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+@Entity
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+@Table(name = "listings")
+public class Listing {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name="id", nullable = false)
+    private Long id;
+
+    @Column(name = "title", nullable = false, length = 100)
+    private String title;
+
+    @Column(name = "description", columnDefinition = "TEXT")
+    private String description;
+
+    @Column(name = "price", nullable = false, precision = 10, scale = 2)
+    private BigDecimal price;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "condition", nullable = false, length = 30)
+    private ListingCondition condition;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false, length = 30)
+    private ListingStatus status;
+
+    @Column(name = "city", length = 100)
+    private String city;
+
+    @Column(name = "country", length = 100)
+    private String country;
+
+    @CreationTimestamp
+    @Column(name="listing_created", nullable = false, updatable = false)
+    private LocalDateTime listingCreatedAt;
+
+    @UpdateTimestamp
+    @Column(name="listing_updated", nullable = false)
+    private LocalDateTime listingUpdatedAt;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id", nullable = false)
+    private Category category;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+    public enum ListingCondition {
+        NEW,
+        USED,
+        REFURBISHED
+    }
+    public enum ListingStatus {
+        ACTIVE,
+        INACTIVE,
+        SOLD
+    }
+}
+
+===== backend/src/main/java/com/vendra/backend/entity/Role.java =====
+package com.vendra.backend.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+@Table(name = "roles")
+public class Role {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name="id", nullable = false)
+    private Long id;
+
+    @Column(name="name", nullable = false, unique = true, length = 50)
+    private String name;
+}
+
+===== backend/src/main/java/com/vendra/backend/entity/User.java =====
+package com.vendra.backend.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
+import java.time.LocalDateTime;
+
+@Entity
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+@Table(name = "users")
+public class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+    private Long id;
+
+    @Column(name="username", nullable = false, unique = true, length = 50)
+    private String username;
+
+    @Column(name = "first_name", length = 50)
+    private String firstName;
+
+    @Column(name = "last_name", length = 50)
+    private String lastName;
+
+    @Column(name = "email", nullable = false, unique = true, length = 100)
+    private String email;
+
+    @Column(name = "password", nullable = false, length = 255)
+    private String password;
+
+    @Column(name= "image_url", length = 255)
+    private String imageUrl;
+
+    @Column(name="city", length = 100)
+    private String city;
+
+    @Column(name="country", length = 100)
+    private String country;
+
+    @Column(name="phone_number", length = 20)
+    private String phoneNumber;
+
+    @Builder.Default // i put this here beacuse sometimes Lombok sets enabled to false when user is created
+    @Column(name="enabled", nullable = false)
+    private boolean enabled=true;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "role_id", nullable = false)
+    private Role role;
+
+    @CreationTimestamp
+    @Column(name="user_created_at", nullable = false, updatable = false)
+    private LocalDateTime userCreatedAt;
+
+    @UpdateTimestamp
+    @Column(name="user_updated_at", nullable = false)
+    private LocalDateTime userUpdatedAt;
+
+    @Column(name="last_login_at")
+    private LocalDateTime lastLoginAt;
+}
+
+===== backend/src/main/java/com/vendra/backend/exception/BadRequestException.java =====
+package com.vendra.backend.exception;
+
+public class BadRequestException extends RuntimeException {
+    public BadRequestException(String message) {
+        super(message);
+    }
+}
+
+===== backend/src/main/java/com/vendra/backend/exception/GlobalExceptionHandler.java =====
+package com.vendra.backend.exception;
+
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.time.Instant;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<Map<String, Object>> handleNotFound(ResourceNotFoundException ex){
+        return buildError(HttpStatus.NOT_FOUND, ex.getMessage());
+    }
+
+    @ExceptionHandler(BadRequestException.class)
+    public ResponseEntity<Map<String, Object>> handleBadRequest(BadRequestException ex){
+        return buildError(HttpStatus.BAD_REQUEST, ex.getMessage());
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, Object>> handleMethodArgumentNotValid(MethodArgumentNotValidException ex){
+        Map<String, String> fields = new LinkedHashMap<>();
+        for(FieldError fieldError:ex.getBindingResult().getFieldErrors()){
+            fields.putIfAbsent(fieldError.getField(), fieldError.getDefaultMessage());
+        }
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("timestamp", Instant.now().toString());
+        body.put("status", HttpStatus.BAD_REQUEST.value());
+        body.put("message", "Validation failed");
+        body.put("fields", fields);
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<Map<String, Object>> handleDataIntegrityViolation(DataIntegrityViolationException ex){
+        return buildError(HttpStatus.CONFLICT, "Database constraint violation or duplicate value");
+    }
+
+
+    private ResponseEntity<Map<String, Object>> buildError(HttpStatus status, String message){
+        Map<String, Object> body=new LinkedHashMap<>();
+        body.put("timestamp", Instant.now().toString());
+        body.put("status", status.value());
+        body.put("message", message);
+        return ResponseEntity.status(status).body(body);
+    }
+}
+
+===== backend/src/main/java/com/vendra/backend/exception/ResourceNotFoundException.java =====
+package com.vendra.backend.exception;
+
+public class ResourceNotFoundException extends RuntimeException {
+    public ResourceNotFoundException(String message) {
+        super(message);
+    }
+}
+
+===== backend/src/main/java/com/vendra/backend/repository/CategoryRepository.java =====
+package com.vendra.backend.repository;
+
+import com.vendra.backend.entity.Category;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface CategoryRepository extends JpaRepository<Category, Long> {
+
+    Optional<Category> findBySlug(String slug);
+    boolean existsBySlug(String slug);
+    List<Category> findByParentIsNull();
+    List<Category> findByParentId(Long parentId);
+    List<Category> findByNameContainingIgnoreCase(String name);
+}
+
+===== backend/src/main/java/com/vendra/backend/repository/ListingImageRepository.java =====
+package com.vendra.backend.repository;
+
+import com.vendra.backend.entity.ListingImage;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface ListingImageRepository extends JpaRepository<ListingImage, Long> {
+    List<ListingImage> findByListing_IdOrderBySortOrderAsc(Long listingId);
+    Optional<ListingImage> findByListing_IdAndIsPrimary(Long listingId, boolean isPrimary);
+}
+
+===== backend/src/main/java/com/vendra/backend/repository/ListingRepository.java =====
+package com.vendra.backend.repository;
+
+import com.vendra.backend.entity.Listing;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ListingRepository extends JpaRepository<Listing, Long> {
+    Page<Listing> findByStatus(Listing.ListingStatus status, Pageable pageable);
+    Page<Listing> findByCategoryId(Long categoryId, Pageable pageable);
+    Page<Listing> findByUserId(Long userId, Pageable pageable);
+    Page<Listing> findByTitleContainingIgnoreCase(String title, Pageable pageable);
+    Page<Listing> findByCategoryIdAndStatus(Long categoryId, Listing.ListingStatus status, Pageable pageable);
+    Page<Listing> findByTitleContainingIgnoreCaseAndStatus(String title, Listing.ListingStatus status, Pageable pageable);
+    boolean existsByCategoryId(Long categoryId);
+}
+
+===== backend/src/main/java/com/vendra/backend/repository/RoleRepository.java =====
+package com.vendra.backend.repository;
+
+import com.vendra.backend.entity.Role;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+
+public interface RoleRepository extends JpaRepository<Role, Long> {
+    Optional<Role> findByName(String name);
+    boolean existsByName(String name);
+}
+
+===== backend/src/main/java/com/vendra/backend/repository/UserRepository.java =====
+package com.vendra.backend.repository;
+
+import com.vendra.backend.entity.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+
+public interface UserRepository extends JpaRepository<User, Long> {
+    Optional<User> findByEmail(String email);
+    boolean existsByEmail(String email);
+    Optional<User> findByUsername(String username);
+    boolean existsByUsername(String username);
+}
+
+===== backend/src/main/java/com/vendra/backend/security/CustomUserDetailsService.java =====
+package com.vendra.backend.security;
+
+import com.vendra.backend.entity.User;
+import com.vendra.backend.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class CustomUserDetailsService implements UserDetailsService {
+
+    private final UserRepository userRepository;
+
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException{
+        User user=userRepository.findByUsername(username)
+                .or(() -> userRepository.findByEmail(username))
+                .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
+
+        String roleName=user.getRole()!=null?"ROLE_"+user.getRole().getName():"ROLE_USER";
+
+        return new org.springframework.security.core.userdetails.User(
+                user.getUsername(),
+                user.getPassword(),
+                user.isEnabled(),
+                true,
+                true,
+                true,
+                List.of(new SimpleGrantedAuthority(roleName))
+        );
+    }
+}
+
+===== backend/src/main/java/com/vendra/backend/security/JwtAuthenticationFilter.java =====
+package com.vendra.backend.security;
+
+import io.jsonwebtoken.JwtException;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.lang.NonNull;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import java.io.IOException;
+
+@Component
+@RequiredArgsConstructor
+public class JwtAuthenticationFilter extends OncePerRequestFilter {
+
+    private final JwtService jwtService;
+    private final CustomUserDetailsService customUserDetailsService;
+
+    @Override
+    protected void doFilterInternal(
+            @NonNull HttpServletRequest request,
+            @NonNull HttpServletResponse response,
+            @NonNull FilterChain filterChain
+    ) throws ServletException, IOException{
+        final String authHeader=request.getHeader("Authorization");
+
+        if(authHeader==null || !authHeader.startsWith("Bearer ")){
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        final String jwt=authHeader.substring(7);
+        try{
+            final String username=jwtService.extractUsername(jwt);
+
+            if(username!=null && SecurityContextHolder.getContext().getAuthentication()==null){
+                UserDetails userDetails=customUserDetailsService.loadUserByUsername(username);
+
+                if(jwtService.isTokenValid(jwt, userDetails)){
+                    UsernamePasswordAuthenticationToken authToken=new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+                    authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                    SecurityContextHolder.getContext().setAuthentication(authToken);
+                }
+            }
+        }catch(JwtException | UsernameNotFoundException e){
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        filterChain.doFilter(request, response);
+    }
+}
+
+===== backend/src/main/java/com/vendra/backend/security/JwtService.java =====
+package com.vendra.backend.security;
+
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.io.Decoders;
+import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Service;
+
+import javax.crypto.SecretKey;
+import java.util.Date;
+import java.util.function.Function;
+
+@Service
+public class JwtService {
+    @Value("${jwt.secret}")
+    private String jwtSecret;
+
+    @Value("${jwt.expiration}")
+    private long jwtExpiration;
+
+    public String generateToken(String username){
+        return Jwts.builder()
+                .subject(username)
+                .issuedAt(new Date())
+                .expiration(new Date(System.currentTimeMillis() + jwtExpiration))
+                .signWith(getSigningKey())
+                .compact();
+    }
+
+    public String extractUsername(String token){
+        return extractClaim(token, Claims::getSubject);
+    }
+
+    public boolean isTokenValid(String token, UserDetails userDetails){
+        final String username=extractUsername(token);
+        return username.equals(userDetails.getUsername()) && !isTokenExpired(token);
+    }
+
+    public boolean isTokenExpired(String token){
+        return extractClaim(token, Claims::getExpiration).before(new Date());
+    }
+
+    private <T> T extractClaim(String token, Function<Claims, T> claimsResolver){
+        final Claims claims=Jwts.parser()
+                .verifyWith(getSigningKey())
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
+        return claimsResolver.apply(claims);
+    }
+
+    private SecretKey getSigningKey(){
+        byte[] keyBytes= Decoders.BASE64.decode(jwtSecret);
+        return Keys.hmacShaKeyFor(keyBytes);
+    }
+}
+
+===== backend/src/main/java/com/vendra/backend/service/AuthService.java =====
+package com.vendra.backend.service;
+
+import com.vendra.backend.dto.auth.AuthResponse;
+import com.vendra.backend.dto.auth.LoginRequest;
+import com.vendra.backend.dto.auth.RegisterRequest;
+import com.vendra.backend.dto.user.UserResponse;
+import com.vendra.backend.entity.Role;
+import com.vendra.backend.entity.User;
+import com.vendra.backend.exception.BadRequestException;
+import com.vendra.backend.exception.ResourceNotFoundException;
+import com.vendra.backend.repository.RoleRepository;
+import com.vendra.backend.repository.UserRepository;
+import com.vendra.backend.security.JwtService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
+import java.util.Set;
+
+@Service
+@RequiredArgsConstructor
+public class AuthService {
+
+    private final UserRepository userRepository;
+    private final RoleRepository roleRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
+
+    @Transactional
+    public AuthResponse register(RegisterRequest registerRequest) {
+        if(userRepository.existsByEmail(registerRequest.email())) {
+            throw new BadRequestException("Email already exists");
+        }
+
+        if(userRepository.existsByUsername(registerRequest.username())) {
+            throw new BadRequestException("Username already exists");
+        }
+
+        User user = new User();
+        user.setUsername(registerRequest.username());
+        user.setEmail(registerRequest.email());
+        user.setFirstName(registerRequest.firstName());
+        user.setLastName(registerRequest.lastName());
+        user.setPhoneNumber(registerRequest.phoneNumber());
+        user.setCity(registerRequest.city());
+        user.setCountry(registerRequest.country());
+        user.setImageUrl(registerRequest.imageUrl());
+        user.setLastLoginAt(LocalDateTime.now());
+        user.setPassword(passwordEncoder.encode(registerRequest.password()));
+
+        Role defaultRole = roleRepository.findByName("USER")
+                .orElseThrow(() -> new ResourceNotFoundException("Default role not found"));
+        user.setRole(defaultRole);
+
+        User savedUser = userRepository.save(user);
+
+        String token = jwtService.generateToken(savedUser.getUsername());
+
+        return new AuthResponse(token, "Bearer", mapToUserResponse(savedUser));
+    }
+
+    @Transactional
+    public AuthResponse login(LoginRequest loginRequest) {
+        String identifier = loginRequest.identifier();
+
+        User user=userRepository.findByUsername(identifier)
+                .or(() -> userRepository.findByEmail(identifier))
+                .orElseThrow(() -> new BadRequestException("Invalid username/email password"));
+
+        if(!user.isEnabled()) {
+            throw new BadRequestException("User account is not enabled");
+        }
+
+        if(!passwordEncoder.matches(loginRequest.password(), user.getPassword())) {
+            throw new BadRequestException("Invalid username/email password");
+        }
+
+        user.setLastLoginAt(LocalDateTime.now());
+        userRepository.save(user);
+
+        String token = jwtService.generateToken(user.getUsername());
+        return new AuthResponse(token, "Bearer", mapToUserResponse(user));
+    }
+
+    private UserResponse mapToUserResponse(User user) {
+        return new UserResponse(
+                user.getId(),
+                user.getUsername(),
+                user.getEmail(),
+                user.getFirstName(),
+                user.getLastName(),
+                user.getPhoneNumber(),
+                user.getCity(),
+                user.getCountry(),
+                user.getImageUrl(),
+                user.isEnabled(),
+                Set.of(user.getRole().getName()),
+                user.getUserCreatedAt(),
+                null
+        );
+    }
+}
+
+===== backend/src/main/java/com/vendra/backend/service/CategoryService.java =====
+package com.vendra.backend.service;
+
+import com.vendra.backend.dto.category.CategoryRequest;
+import com.vendra.backend.dto.category.CategoryResponse;
+import com.vendra.backend.entity.Category;
+import com.vendra.backend.exception.BadRequestException;
+import com.vendra.backend.exception.ResourceNotFoundException;
+import com.vendra.backend.repository.CategoryRepository;
+import com.vendra.backend.repository.ListingRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+@RequiredArgsConstructor
+public class CategoryService {
+    private final CategoryRepository categoryRepository;
+    private final ListingRepository listingRepository;
+
+    @Transactional(readOnly = true)
+    public List<CategoryResponse> getAllCategories() {
+        List<Category> categories = categoryRepository.findByParentIsNull();
+        return categories.stream()
+                .map(this::mapToCategoryResponse)
+                .collect(Collectors.toList());
+    }
+
+    @Transactional(readOnly = true)
+    public CategoryResponse getCategoryById(Long id) {
+        Category category = categoryRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Category not found with id: " + id));
+
+        return mapToCategoryResponse(category);
+    }
+
+    @Transactional(readOnly = true)
+    public CategoryResponse getCategoryBySlug(String slug) {
+        Category category = categoryRepository.findBySlug(slug)
+                .orElseThrow(() -> new ResourceNotFoundException("Category not found with slug: " + slug));
+        return mapToCategoryResponse(category);
+    }
+
+    @Transactional
+    public CategoryResponse createCategory(CategoryRequest categoryRequest) {
+        if (categoryRepository.existsBySlug(categoryRequest.slug())) {
+            throw new BadRequestException("Category with slug '" + categoryRequest.slug() + "' already exists.");
+        }
+
+        Category parent = null;
+        if (categoryRequest.parentId() != null) {
+            parent = categoryRepository.findById(categoryRequest.parentId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Parent category not found with id: " + categoryRequest.parentId()));
+        }
+
+        Category category = new Category();
+        category.setName(categoryRequest.name());
+        category.setSlug(categoryRequest.slug());
+        category.setDescription(categoryRequest.description());
+        category.setIconUrl(categoryRequest.iconUrl());
+        category.setParent(parent);
+
+        Category savedCategory = categoryRepository.save(category);
+
+        return mapToCategoryResponse(savedCategory);
+    }
+
+    @Transactional
+    public CategoryResponse updateCategory(Long id, CategoryRequest categoryRequest) {
+        Category category = categoryRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Category not found with id: " + id));
+
+        if (!category.getSlug().equals(categoryRequest.slug())
+                && categoryRepository.existsBySlug(categoryRequest.slug())) {
+            throw new BadRequestException("Category with slug '" + categoryRequest.slug() + "' already exists.");
+        }
+
+        Category parent = null;
+        if(categoryRequest.parentId() != null) {
+            parent = categoryRepository.findById(categoryRequest.parentId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Parent category not found with id: " + categoryRequest.parentId()));
+        }
+
+        Category ancestor=parent;
+        while(ancestor!=null){
+            if(ancestor.getId().equals(id)){
+                throw new BadRequestException("Cannot set a category as its own parent.");
+            }
+            ancestor=ancestor.getParent();
+        }
+
+
+        category.setName(categoryRequest.name());
+        category.setSlug(categoryRequest.slug());
+        category.setDescription(categoryRequest.description());
+        category.setIconUrl(categoryRequest.iconUrl());
+        category.setParent(parent);
+
+        Category updatedCategory = categoryRepository.save(category);
+
+        return mapToCategoryResponse(updatedCategory);
+    }
+
+    @Transactional
+    public void deleteCategory(Long id) {
+        Category category = categoryRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Category not found with id: " + id));
+
+        if(!category.getSubcategories().isEmpty()) {
+            throw new BadRequestException("Cannot delete category that has subcategories.");
+        }
+
+        if (listingRepository.existsByCategoryId(id)) {
+            throw new BadRequestException("Cannot delete category that has listings.");
+        }
+
+        categoryRepository.delete(category);
+    }
+
+
+    private CategoryResponse mapToCategoryResponse(Category category) {
+        List<CategoryResponse> subcategories = (category.getSubcategories() == null)
+                ? List.of()
+                : category.getSubcategories().stream()
+                .map(this::mapToCategoryResponse)
+                .collect(Collectors.toList());
+
+        return new CategoryResponse(
+                category.getId(),
+                category.getName(),
+                category.getSlug(),
+                category.getDescription(),
+                category.getIconUrl(),
+                category.getParent() != null ? category.getParent().getId() : null,
+                subcategories
+        );
+    }
+}
+===== backend/src/main/java/com/vendra/backend/service/ListingService.java =====
+package com.vendra.backend.service;
+
+import com.vendra.backend.dto.listing.*;
+import com.vendra.backend.entity.Category;
+import com.vendra.backend.entity.Listing;
+import com.vendra.backend.entity.ListingImage;
+import com.vendra.backend.entity.User;
+import com.vendra.backend.exception.BadRequestException;
+import com.vendra.backend.exception.ResourceNotFoundException;
+import com.vendra.backend.repository.CategoryRepository;
+import com.vendra.backend.repository.ListingImageRepository;
+import com.vendra.backend.repository.ListingRepository;
+import com.vendra.backend.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class ListingService {
+    private final ListingRepository listingRepository;
+    private final ListingImageRepository listingImageRepository;
+    private final CategoryRepository categoryRepository;
+    private final UserRepository userRepository;
+
+    @Transactional(readOnly=true)
+    public Page<ListingSummaryResponse> getActiveListings(Pageable pageable) {
+        return listingRepository.findByStatus(Listing.ListingStatus.ACTIVE, pageable)
+                .map(this::mapToListingSummaryResponse);
+    }
+
+    @Transactional(readOnly=true)
+    public Page<ListingSummaryResponse> getListingsByUser(Long userId, Pageable pageable) {
+        return listingRepository.findByUserId(userId, pageable)
+                .map(this::mapToListingSummaryResponse);
+    }
+
+    @Transactional(readOnly=true)
+    public ListingDetailResponse getListingById(Long id) {
+        Listing listing = listingRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Listing not found with id: " + id));
+
+        List<ListingImageResponse> images = listingImageRepository
+                .findByListing_IdOrderBySortOrderAsc(listing.getId())
+                .stream()
+                .map(image -> new ListingImageResponse(
+                        image.getId(),
+                        image.getImageUrl(),
+                        image.isPrimary(),
+                        image.getSortOrder()
+                ))
+                .toList();
+        String primaryImageUrl = images.stream()
+                .filter(ListingImageResponse::isPrimary)
+                .map(ListingImageResponse::imageUrl)
+                .findFirst()
+                .orElse(null);
+
+        return new ListingDetailResponse(
+                listing.getId(),
+                listing.getTitle(),
+                listing.getDescription(),
+                listing.getPrice(),
+                listing.getCity(),
+                listing.getCountry(),
+                listing.getCondition().name(),
+                listing.getStatus().name(),
+                listing.getCategory().getId(),
+                listing.getCategory().getName(),
+                listing.getCategory().getSlug(),
+                listing.getUser().getId(),
+                listing.getUser().getUsername(),
+                primaryImageUrl,
+                images,
+                listing.getListingCreatedAt(),
+                listing.getListingUpdatedAt()
+        );
+
+    }
+
+    @Transactional
+    public ListingDetailResponse createListing(CreateListingRequest request, String username) {
+        Category category = categoryRepository.findById(request.categoryId())
+                .orElseThrow(() -> new ResourceNotFoundException("Category not found with id: " + request.categoryId()));
+
+        User user = getAuthenticatedUser(username);
+
+
+        Listing listing = new Listing();
+        listing.setTitle(request.title());
+        listing.setDescription(request.description());
+        listing.setPrice(request.price());
+        listing.setCity(request.city());
+        listing.setCountry(request.country());
+        listing.setCondition(request.condition());
+        listing.setStatus(Listing.ListingStatus.ACTIVE);
+        listing.setCategory(category);
+        listing.setUser(user);
+
+        listing = listingRepository.save(listing);
+
+        List<String> imageUrls=request.imageUrls()==null
+                ? List.of()
+                : request.imageUrls();
+
+        for(int i=0; i<imageUrls.size(); i++){
+            ListingImage image=new ListingImage();
+            image.setListing(listing);
+            image.setImageUrl(imageUrls.get(i));
+            image.setPrimary(i==0);
+            image.setSortOrder(i);
+
+            listingImageRepository.save(image);
+        }
+
+        return getListingById(listing.getId());
+    }
+
+    @Transactional
+    public ListingDetailResponse updateListing(Long id, UpdateListingRequest request, String username) {
+        Listing listing = listingRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Listing not found with id: " + id));
+
+        if(!listing.getUser().getUsername().equals(username)) {
+            throw new BadRequestException("You are not authorized to update this listing.");
+        }
+
+        Category category=categoryRepository.findById(request.categoryId())
+                .orElseThrow(() -> new ResourceNotFoundException("Category not found with id: " + request.categoryId()));
+
+        listing.setTitle(request.title());
+        listing.setDescription(request.description());
+        listing.setPrice(request.price());
+        listing.setCity(request.city());
+        listing.setCountry(request.country());
+        listing.setCondition(request.condition());
+        listing.setStatus(request.status());
+        listing.setCategory(category);
+
+        Listing updatedListing = listingRepository.save(listing);
+
+        List<ListingImage> oldImages=listingImageRepository.findByListing_IdOrderBySortOrderAsc(id);
+        listingImageRepository.deleteAll(oldImages);
+
+        List<String> imageUrls=request.imageUrls()==null
+                ? List.of()
+                : request.imageUrls();
+
+        for(int i=0; i<imageUrls.size(); i++){
+            ListingImage image=new ListingImage();
+            image.setListing(updatedListing);
+            image.setImageUrl(imageUrls.get(i));
+            image.setPrimary(i==0);
+            image.setSortOrder(i);
+
+            listingImageRepository.save(image);
+        }
+
+        return getListingById(updatedListing.getId());
+    }
+
+    @Transactional
+    public void deleteListing(Long id, String username) {
+        Listing listing = listingRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Listing not found with id: " + id));
+
+        if(!listing.getUser().getUsername().equals(username)) {
+            throw new BadRequestException("You are not authorized to delete this listing.");
+        }
+
+        listingImageRepository.deleteAll(
+                listingImageRepository.findByListing_IdOrderBySortOrderAsc(listing.getId())
+        );
+
+        listingRepository.delete(listing);
+    }
+
+    @Transactional
+    public ListingImageResponse addImageToListing(Long listingId, String imageUrl, boolean isPrimary, String username) {
+        Listing listing = listingRepository.findById(listingId)
+                .orElseThrow(() -> new ResourceNotFoundException("Listing not found with id: " + listingId));
+
+        if (!listing.getUser().getUsername().equals(username)) {
+            throw new BadRequestException("You are not authorized to add images to this listing.");
+        }
+
+        List<ListingImage> existingImages = listingImageRepository.findByListing_IdOrderBySortOrderAsc(listingId);
+
+        if(isPrimary){
+            existingImages.stream()
+                    .filter(ListingImage::isPrimary)
+                    .forEach(image -> image.setPrimary(false));
+            listingImageRepository.saveAll(existingImages);
+        }
+
+        boolean shouldBePrimary = isPrimary || existingImages.isEmpty();
+
+        ListingImage image=new ListingImage();
+        image.setListing(listing);
+        image.setImageUrl(imageUrl);
+        image.setPrimary(shouldBePrimary);
+        image.setSortOrder(existingImages.size());
+
+        ListingImage savedImage= listingImageRepository.save(image);
+
+        return new ListingImageResponse(
+                savedImage.getId(),
+                savedImage.getImageUrl(),
+                savedImage.isPrimary(),
+                savedImage.getSortOrder()
+        );
+    }
+
+    @Transactional
+    public void deleteImageFromListing(Long listingId, Long imageId, String username) {
+        Listing listing = listingRepository.findById(listingId)
+                .orElseThrow(() -> new ResourceNotFoundException("Listing not found with id: " + listingId));
+
+        if (!listing.getUser().getUsername().equals(username)) {
+            throw new BadRequestException("You are not authorized to delete images from this listing.");
+        }
+
+        ListingImage image = listingImageRepository.findById(imageId)
+                .orElseThrow(() -> new ResourceNotFoundException("Image not found with id: " + imageId));
+
+        if (!image.getListing().getId().equals(listingId)) {
+            throw new BadRequestException("This image does not belong to the specified listing.");
+        }
+
+        boolean isPrimary=image.isPrimary();
+
+        List<ListingImage> remainingImage=listingImageRepository
+                .findByListing_IdOrderBySortOrderAsc(listingId)
+                .stream()
+                .filter(img -> !img.getId().equals(imageId))
+                .toList();
+
+        listingImageRepository.delete(image);
+
+        if(isPrimary && !remainingImage.isEmpty()){
+            ListingImage newPrimaryImage=remainingImage.get(0);
+            newPrimaryImage.setPrimary(true);
+            listingImageRepository.save(newPrimaryImage);
+        }
+
+
+    }
+
+    private ListingSummaryResponse mapToListingSummaryResponse(Listing listing) {
+        String primaryImageUrl = listingImageRepository
+                .findByListing_IdAndIsPrimary(listing.getId(), true)
+                .map(image -> image.getImageUrl())
+                .orElse(null);
+
+        return new ListingSummaryResponse(
+                listing.getId(),
+                listing.getTitle(),
+                listing.getDescription(),
+                listing.getPrice(),
+                listing.getCity(),
+                listing.getCountry(),
+                listing.getCondition().name(),
+                listing.getStatus().name(),
+                listing.getCategory().getName(),
+                primaryImageUrl,
+                listing.getListingCreatedAt()
+        );
+    }
+
+    private User getAuthenticatedUser(String username) {
+        return userRepository.findByUsername(username)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found: " + username));
+    }
+}
+
+===== backend/src/main/java/com/vendra/backend/service/UserService.java =====
+package com.vendra.backend.service;
+
+import com.vendra.backend.dto.user.UserRequest;
+import com.vendra.backend.dto.user.UserResponse;
+import com.vendra.backend.entity.User;
+import com.vendra.backend.exception.BadRequestException;
+import com.vendra.backend.exception.ResourceNotFoundException;
+import com.vendra.backend.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Set;
+
+@Service
+@RequiredArgsConstructor
+public class UserService {
+
+    private final UserRepository userRepository;
+
+    @Transactional(readOnly = true)
+    public UserResponse getUserById(long id){
+        User user=userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: "+id));
+
+        return mapToUserResponse(user);
+    }
+
+    @Transactional(readOnly = true)
+    public UserResponse getUserByUsername(String username){
+        User user=userRepository.findByUsername(username)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with username: "+username));
+
+        return mapToUserResponse(user);
+    }
+
+    @Transactional(readOnly = true)
+    public UserResponse getUserByEmail(String email){
+        User user=userRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with email: "+email));
+
+        return mapToUserResponse(user);
+    }
+
+    @Transactional
+    public UserResponse updateUser(Long id, UserRequest userRequest, String authenticatedUsername){
+        User user=userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: "+id));
+
+        if(!user.getUsername().equals(authenticatedUsername)){
+            throw new BadRequestException("Invalid username or password");
+        }
+
+        if(!user.getUsername().equals(userRequest.username())){
+            if(userRepository.existsByUsername(userRequest.username())){
+                throw new BadRequestException("Username is already taken");
+            }
+        }
+
+        if(!user.getEmail().equals(userRequest.email())){
+            if(userRepository.existsByEmail(userRequest.email())){
+                throw new BadRequestException("Email is already taken");
+            }
+        }
+
+        user.setUsername(userRequest.username());
+        user.setEmail(userRequest.email());
+        user.setFirstName(userRequest.firstName());
+        user.setLastName(userRequest.lastName());
+        user.setPhoneNumber(userRequest.phoneNumber());
+        user.setCity(userRequest.city());
+        user.setCountry(userRequest.country());
+        user.setImageUrl(userRequest.avatarUrl());
+
+        User updatedUser=userRepository.save(user);
+        return mapToUserResponse(updatedUser);
+    }
+
+    @Transactional
+    public void deleteUser(Long id, String authenticatedUsername){
+        User user=userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: "+id));
+
+        if(!user.getUsername().equals(authenticatedUsername)){
+            throw new BadRequestException("You are not authorized to delete this profile.");
+        }
+        userRepository.delete(user);
+    }
+
+
+    private UserResponse mapToUserResponse(User user){
+        return new UserResponse(
+                user.getId(),
+                user.getUsername(),
+                user.getEmail(),
+                user.getFirstName(),
+                user.getLastName(),
+                user.getPhoneNumber(),
+                user.getCity(),
+                user.getCountry(),
+                user.getImageUrl(),
+                user.isEnabled(),
+                user.getRole() != null ? Set.of(user.getRole().getName()) : Set.of(),
+                user.getUserCreatedAt(),
+                null
+        );
+    }
+}
+
+===== backend/src/main/resources/application.properties =====
+spring.application.name=backend
+
+spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/vendra_db}
+spring.datasource.username=${DB_USERNAME:vendra_user}
+spring.datasource.password=${DB_PASSWORD:}
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+jwt.secret=${JWT_SECRET:}
+# 1 day in milliseconds
+jwt.expiration=${JWT_EXPIRATION:86400000}
+
+===== backend/src/test/java/com/vendra/backend/BackendApplicationTests.java =====
+package com.vendra.backend;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class BackendApplicationTests {
+
+    @Test
+    void contextLoads() {
+    }
+
+}
+
+===== frontend/src/app/app.config.ts =====
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideRouter } from '@angular/router';
+
+import { routes } from './app.routes';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { jwtInterceptor } from './interceptors/jwt-interceptor';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes),
+    provideHttpClient(withInterceptors([jwtInterceptor]))
+  ]
+};
+
+===== frontend/src/app/app.css =====
+
+===== frontend/src/app/app.html =====
+<app-navbar/>
+<router-outlet/>
+===== frontend/src/app/app.routes.ts =====
+import { Routes } from '@angular/router';
+import { Home } from './pages/home/home';
+import { Register } from './pages/register/register';
+import { Login } from './pages/login/login';
+import { ListingDetails } from './pages/listing-details/listing-details';
+import { Profile } from './pages/profile/profile';
+import { CreateListing } from './pages/create-listing/create-listing';
+import { authGuard } from './guards/auth-guard';
+
+export const routes: Routes = [
+    { path: '', component: Home },
+    { path: 'login', component: Login },
+    { path: 'register', component: Register },
+    { path: 'listings/new', component: CreateListing, canActivate: [authGuard] },
+    { path: 'listings/:id', component: ListingDetails },
+    { path: 'profile', component: Profile }
+
+];
+
+===== frontend/src/app/app.spec.ts =====
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
+    expect(app).toBeTruthy();
+  });
+
+  it('should render title', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, frontend');
+  });
+});
+
+===== frontend/src/app/app.ts =====
+import { Component, signal } from '@angular/core';
+import { Navbar } from './components/navbar/navbar';
+import { RouterOutlet } from '@angular/router';
+
+@Component({
+  selector: 'app-root',
+  imports: [Navbar, RouterOutlet],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  protected readonly title = signal('frontend');
+}
+
+===== frontend/src/app/components/listing-card/listing-card.css =====
+
+===== frontend/src/app/components/listing-card/listing-card.html =====
+<a [routerLink]="['/listings', listing().id]"
+    class="group flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 transition duration-200 hover:-translate-y-0.5 hover:border-zinc-600">
+    <!-- Listing thumbnail & condition badge -->
+    <div class="relative aspect-[4/3] w-full overflow-hidden bg-zinc-800">
+        @if (listing().primaryImageUrl) {
+        <img [src]="listing().primaryImageUrl" [alt]="listing().title"
+            class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+        } @else {
+        <div
+            class="flex h-full w-full items-center justify-center text-xs font-medium uppercase tracking-wider text-zinc-500">
+            No image
+        </div>
+        }
+
+        <span
+            class="absolute left-3 top-3 rounded-md border border-white/10 bg-zinc-950/80 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-zinc-200 backdrop-blur">
+            {{ listing().condition }}
+        </span>
+    </div>
+
+    <!-- Listing metadata -->
+    <div class="flex flex-1 flex-col p-4">
+        <p class="text-xs font-medium text-zinc-500">{{ listing().categoryName }}</p>
+        <h3 class="mt-1 line-clamp-2 text-sm font-semibold text-zinc-100 group-hover:text-white">
+            {{ listing().title }}
+        </h3>
+
+        <div class="mt-auto flex items-end justify-between pt-3">
+            <span class="text-lg font-bold tracking-tight text-white">
+                {{ listing().price | currency:'BAM':'symbol':'1.0-2' }}
+            </span>
+            <span class="text-xs text-zinc-400">{{ listing().city }}</span>
+        </div>
+    </div>
+</a>
+===== frontend/src/app/components/listing-card/listing-card.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ListingCard } from './listing-card';
+
+describe('ListingCard', () => {
+  let component: ListingCard;
+  let fixture: ComponentFixture<ListingCard>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ListingCard],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(ListingCard);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== frontend/src/app/components/listing-card/listing-card.ts =====
+import { CommonModule, CurrencyPipe } from '@angular/common';
+import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { ListingSummaryResponse } from '../../models/listing.model';
+
+@Component({
+  imports: [RouterLink, CurrencyPipe, CommonModule],
+  selector: 'app-listing-card',
+  styleUrl: './listing-card.css',
+  templateUrl: './listing-card.html',
+})
+export class ListingCard {
+  listing=input.required<ListingSummaryResponse>();
+}
+
+===== frontend/src/app/components/navbar/navbar.css =====
+
+===== frontend/src/app/components/navbar/navbar.html =====
+<header class="sticky top-0 z-50 border-b border-zinc-800 bg-zinc-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+        <!-- Brand logo -->
+        <a routerLink="/" class="flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-white">
+            <span
+                class="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-base font-black text-zinc-950">V</span>
+            <span>Vendra</span>
+        </a>
+
+        <!-- Search bar (UI ready for future backend search integration) -->
+        <div
+            class="hidden max-w-xl flex-1 items-center rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2 focus-within:border-zinc-500 md:flex">
+            <svg class="h-4 w-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="m21 21-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0Z" />
+            </svg>
+            <input type="text" placeholder="Search listings..."
+                class="w-full bg-transparent px-3 text-sm text-zinc-100 outline-none placeholder:text-zinc-500" />
+        </div>
+
+        <!-- Navigation & auth actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+            <a routerLink="/listings/new"
+                class="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200">
+                <span>+</span>
+                <span class="hidden sm:inline">Post Listing</span>
+            </a>
+
+            @if (authService.currentUser(); as user) {
+            <a routerLink="/profile"
+                class="rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm font-medium text-zinc-200 transition hover:border-zinc-700 hover:bg-zinc-800">
+                {{ user.username }}
+            </a>
+            <button (click)="logout()"
+                class="cursor-pointer rounded-xl px-3 py-2 text-sm font-medium text-zinc-400 transition hover:bg-zinc-900 hover:text-white">
+                Log out
+            </button>
+            } @else {
+            <a routerLink="/login"
+                class="rounded-xl border border-zinc-800 px-3.5 py-2 text-sm font-medium text-zinc-200 transition hover:border-zinc-700 hover:bg-zinc-900">
+                Sign in
+            </a>
+            }
+        </div>
+    </div>
+</header>
+===== frontend/src/app/components/navbar/navbar.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Navbar } from './navbar';
+
+describe('Navbar', () => {
+  let component: Navbar;
+  let fixture: ComponentFixture<Navbar>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Navbar],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Navbar);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== frontend/src/app/components/navbar/navbar.ts =====
+import { CommonModule } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth';
+
+@Component({
+  imports: [RouterLink, CommonModule],
+  selector: 'app-navbar',
+  styleUrl: './navbar.css',
+  templateUrl: './navbar.html',
+})
+export class Navbar {
+  authService=inject(AuthService);
+  private router=inject(Router);
+
+  logout(): void{
+    this.authService.logout();
+    this.router.navigate(['/login']);
+  }
+}
+
+===== frontend/src/app/guards/auth-guard.spec.ts =====
+import { TestBed } from '@angular/core/testing';
+import { CanActivateFn } from '@angular/router';
+import { authGuard } from './auth-guard';
+
+describe('authGuard', () => {
+  const executeGuard: CanActivateFn = (...guardParameters) =>
+    TestBed.runInInjectionContext(() => authGuard(...guardParameters));
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+  });
+
+  it('should be created', () => {
+    expect(executeGuard).toBeTruthy();
+  });
+});
+
+===== frontend/src/app/guards/auth-guard.ts =====
+import { CanActivateFn, Router } from '@angular/router';
+import { AuthService } from '../services/auth';
+import { inject } from '@angular/core/primitives/di';
+
+export const authGuard: CanActivateFn = () => {
+  const authService=inject(AuthService);
+  const router=inject(Router);
+
+  if(authService.isLoggedIn()){
+    return true;
+  } else {
+    router.navigate(['/login']);
+    return false;
+  }
+};
+
+===== frontend/src/app/interceptors/jwt-interceptor.spec.ts =====
+import { TestBed } from '@angular/core/testing';
+import { HttpInterceptorFn } from '@angular/common/http';
+import { jwtInterceptor } from './jwt-interceptor';
+
+describe('jwtInterceptor', () => {
+  const interceptor: HttpInterceptorFn = (req, next) =>
+    TestBed.runInInjectionContext(() => jwtInterceptor(req, next));
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+  });
+
+  it('should be created', () => {
+    expect(interceptor).toBeTruthy();
+  });
+});
+
+===== frontend/src/app/interceptors/jwt-interceptor.ts =====
+import { HttpInterceptorFn } from '@angular/common/http';
+
+export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
+  const token=localStorage.getItem('vendra_token');
+
+  if(token){
+    const authReq=req.clone({
+      setHeaders:{
+        Authorization:`Bearer ${token}`
+      }
+    });
+    return next(authReq);
+  }
+
+  return next(req);
+};
+
+===== frontend/src/app/models/auth.model.ts =====
+import { UserResponse } from "./user.model";
+
+export interface LoginRequest{
+    identifier: string;
+    password: string;
+}
+
+export interface RegisterRequest{
+    username: string;
+    email: string;
+    password: string;
+    firstName?: string;
+    lastName?: string;
+    phoneNumber?: string;
+    city?: string;
+    country?: string;
+    imageUrl?: string;
+}
+
+export interface AuthResponse{
+    token: string;
+    tokenType: string;
+    user: UserResponse;
+}
+===== frontend/src/app/models/category.model.ts =====
+export interface CategoryResponse{
+    id: number;
+    name: string;
+    description: string | null;
+    iconUrl: string | null;
+    parentId: string | null;
+    subCategories: CategoryResponse[];
+}
+===== frontend/src/app/models/listing.model.ts =====
+export type ListingCondition='NEW' | 'USED' | 'REFURBISHED';
+export type ListingStatus='ACTIVE' | 'INACTIVE' | 'SOLD';
+
+export interface ListingImageResponse{
+    id: number;
+    imageUrl: string;
+    isPrimary: boolean;
+    sortOrder: number;
+}
+
+export interface ListingSummaryResponse{
+    id: number;
+    title: string;
+    description: string | null;
+    price: number;
+    city: string;
+    country: string;
+    condition: ListingCondition;
+    status: ListingStatus;
+    categoryName: string;
+    primaryImageUrl: string | null;
+    createdAt: string;
+}
+
+export interface ListingDetailResponse{
+    id: number;
+    title: string;
+    description: string | null;
+    price: number;
+    city: string;
+    country: string;
+    condition: ListingCondition;
+    status: ListingStatus;
+    categoryId: number;
+    categoryName: string;
+    categorySlug: string;
+    sellerId: number;
+    sellerUsername: string;
+    primaryImageUrl: string | null;
+    images: ListingImageResponse[];
+    createdAt: string;
+    updatedAt: string;
+}
+
+export interface CreateListingRequest{
+    title: string;
+    description?: string;
+    price: number;
+    condition: ListingCondition;
+    city: string;
+    country: string;
+    categoryId: number;
+    imageUrls?: string[];
+}
+
+export interface UpdateListingRequest extends CreateListingRequest {
+    status: ListingStatus;
+}
+
+export interface PageResponse<T> {
+    content: T[];
+    totalElements: number;
+    totalPages: number;
+    size: number;
+    number: number;
+}
+===== frontend/src/app/models/user.model.ts =====
+export interface UserResponse{
+    id: number;
+    username: string;
+    email: string;
+    firstName: string | null;
+    lastName: string | null;
+    phoneNumber: string | null;
+    city: string | null;
+    country: string | null;
+    avatarUrl: string | null;
+    enabled: boolean;
+    roles: string[];
+    createdAt: string;
+    token?: string;
+}
+
+export interface UserRequest{
+    username?: string;
+    email: string;
+    firstName?: string | null;
+    lastName?: string | null;
+    phoneNumber?: string | null;
+    city?: string | null;
+    country?: string | null;
+    avatarUrl?: string | null;
+}
+===== frontend/src/app/pages/create-listing/create-listing.css =====
+
+===== frontend/src/app/pages/create-listing/create-listing.html =====
+<main class="min-h-screen bg-zinc-950 pb-16 pt-10">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <div class="mb-6 flex items-center justify-between">
+            <div>
+                <h1 class="text-2xl font-bold text-white">Post a new listing</h1>
+                <p class="mt-1 text-sm text-zinc-400">Fill in the details below to publish your item.</p>
+            </div>
+            <a routerLink="/"
+                class="rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-2 text-sm text-zinc-300 transition hover:border-zinc-600 hover:text-white">
+                Cancel
+            </a>
+        </div>
+
+        @if (error()) {
+        <div class="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+            {{ error() }}
+        </div>
+        }
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()"
+            class="space-y-5 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 sm:p-8">
+            <!-- Title -->
+            <div>
+                <label for="title" class="mb-1.5 block text-sm font-medium text-zinc-300">Title *</label>
+                <input id="title" type="text" formControlName="title" placeholder="e.g. iPhone 14 Pro 256GB"
+                    class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                @if (form.controls.title.touched && form.controls.title.invalid) {
+                <p class="mt-1 text-xs text-red-400">Title must be at least 3 characters.</p>
+                }
+            </div>
+
+            <!-- Category & Condition -->
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                    <label for="categoryId" class="mb-1.5 block text-sm font-medium text-zinc-300">Category *</label>
+                    <select id="categoryId" formControlName="categoryId"
+                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition focus:border-zinc-500">
+                        @if (loadingCategories()) {
+                        <option [value]="0">Loading categories...</option>
+                        } @else {
+                        @for (cat of categories(); track cat.id) {
+                        <option [value]="cat.id">{{ cat.name }}</option>
+                        }
+                        }
+                    </select>
+                </div>
+
+                <div>
+                    <label for="condition" class="mb-1.5 block text-sm font-medium text-zinc-300">Condition *</label>
+                    <select id="condition" formControlName="condition"
+                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition focus:border-zinc-500">
+                        <option value="NEW">New</option>
+                        <option value="USED">Used</option>
+                        <option value="REFURBISHED">Refurbished</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Price -->
+            <div>
+                <label for="price" class="mb-1.5 block text-sm font-medium text-zinc-300">Price (BAM) *</label>
+                <input id="price" type="number" min="1" step="any" formControlName="price" placeholder="0"
+                    class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                @if (form.controls.price.touched && form.controls.price.invalid) {
+                <p class="mt-1 text-xs text-red-400">Enter a valid price greater than 0.</p>
+                }
+            </div>
+
+            <!-- Description -->
+            <div>
+                <label for="description" class="mb-1.5 block text-sm font-medium text-zinc-300">Description</label>
+                <textarea id="description" rows="4" formControlName="description"
+                    placeholder="Describe condition, accessories, warranty..."
+                    class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500"></textarea>
+            </div>
+
+            <!-- Location -->
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                    <label for="city" class="mb-1.5 block text-sm font-medium text-zinc-300">City *</label>
+                    <input id="city" type="text" formControlName="city" placeholder="Sarajevo"
+                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                </div>
+
+                <div>
+                    <label for="country" class="mb-1.5 block text-sm font-medium text-zinc-300">Country *</label>
+                    <input id="country" type="text" formControlName="country" placeholder="Bosnia and Herzegovina"
+                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                </div>
+            </div>
+
+            <!-- Image URL (optional) -->
+            <div>
+                <label for="imageUrl" class="mb-1.5 block text-sm font-medium text-zinc-300">Image URL
+                    (optional)</label>
+                <input id="imageUrl" type="url" formControlName="imageUrl" placeholder="https://..."
+                    class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+            </div>
+
+            <!-- Submit -->
+            <div class="pt-2">
+                <button type="submit" [disabled]="submitting()"
+                    class="w-full cursor-pointer rounded-xl bg-white px-6 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50">
+                    {{ submitting() ? 'Publishing...' : 'Publish listing' }}
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+===== frontend/src/app/pages/create-listing/create-listing.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { CreateListing } from './create-listing';
+
+describe('CreateListing', () => {
+  let component: CreateListing;
+  let fixture: ComponentFixture<CreateListing>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [CreateListing],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(CreateListing);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== frontend/src/app/pages/create-listing/create-listing.ts =====
+import { CommonModule } from '@angular/common';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { CategoryService } from '../../services/category';
+import { ListingService } from '../../services/listing';
+import { CategoryResponse } from '../../models/category.model';
+
+@Component({
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  selector: 'app-create-listing',
+  styleUrl: './create-listing.css',
+  templateUrl: './create-listing.html',
+})
+export class CreateListing implements OnInit {
+  private fb=inject(FormBuilder);
+  private categoryService=inject(CategoryService);
+  private listingService=inject(ListingService);
+  private router=inject(Router);
+
+  categories=signal<CategoryResponse[]>([]);
+  loadingCategories=signal(true);
+  submitting=signal(false);
+  error=signal<string | null>(null);
+
+  form=this.fb.nonNullable.group({
+    title: ['', [Validators.required, Validators.minLength(3)]],
+    description: [''],
+    price: [0, [Validators.required, Validators.min(1)]],
+    condition: ['USED' as 'NEW' | 'USED' | 'REFURBISHED', Validators.required],
+    city: ['', Validators.required],
+    country: ['Bosnia and Herzegovina', Validators.required],
+    categoryId: [0, [Validators.required, Validators.min(1)]],
+    imageUrl: [''],
+  })
+
+  ngOnInit(): void{
+    this.categoryService.getAll().subscribe({
+      next: (data) => {
+        this.categories.set(data);
+        if(data.length > 0) {
+          this.form.patchValue({ categoryId: data[0].id });
+        }
+        this.loadingCategories.set(false);
+      },
+      error: (err) => {
+        this.error.set(err.error?.message || 'Failed to load categories');
+        this.loadingCategories.set(false);
+      }
+    });
+  }
+
+  onSubmit(): void{
+    if(this.form.invalid){
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    this.submitting.set(true);
+    this.error.set(null);
+
+    const { imageUrl, ...payload }=this.form.getRawValue();
+
+    this.listingService.create({
+      ...payload,
+      categoryId: Number(payload.categoryId),
+      price: Number(payload.price),
+    }).subscribe({
+      next: (created)=>{
+        const trimmedImage=imageUrl.trim();
+        if(trimmedImage){
+          this.listingService.addImage(created.id, trimmedImage, true).subscribe({
+            next: () => this.router.navigate(['/listings', created.id]),
+            error: () => this.router.navigate(['/listings', created.id]),
+          });
+        }else{
+          this.router.navigate(['/listings', created.id]);
+        }
+      },
+      error: (err) => {
+        this.error.set(err.error?.message || 'Failed to create listing');
+        this.submitting.set(false);
+      }
+    })
+  }
+}
+
+===== frontend/src/app/pages/home/home.css =====
+
+===== frontend/src/app/pages/home/home.html =====
+<main class="min-h-screen bg-zinc-950 pb-16">
+    <!-- Horizontal category filter bar -->
+    <section class="border-b border-zinc-800 bg-zinc-950">
+        <div class="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 py-3 sm:px-6">
+            <button class="shrink-0 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-zinc-950">
+                All categories
+            </button>
+            @for (cat of categories(); track cat.id) {
+            <button
+                class="shrink-0 cursor-pointer rounded-full border border-zinc-800 bg-zinc-900 px-4 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-zinc-600 hover:text-white">
+                {{ cat.name }}
+            </button>
+            }
+        </div>
+    </section>
+
+    <!-- Active listings grid -->
+    <section class="mx-auto max-w-7xl px-4 pt-8 sm:px-6">
+        <div class="mb-6 flex items-center justify-between">
+            <h1 class="text-2xl font-bold tracking-tight text-white">Latest listings</h1>
+            <span class="text-xs font-medium text-zinc-500">{{ listings().length }} results</span>
+        </div>
+
+        <!-- Loading skeleton state -->
+        @if (loading()) {
+        <div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+            @for (item of [1, 2, 3, 4]; track item) {
+            <div class="h-72 animate-pulse rounded-2xl border border-zinc-800 bg-zinc-900"></div>
+            }
+        </div>
+        } @else if (error()) {
+        <!-- Error state -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900 p-6 text-center text-sm font-medium text-zinc-300">
+            {{ error() }}
+        </div>
+        } @else if (listings().length === 0) {
+        <!-- Empty state -->
+        <div class="rounded-2xl border border-dashed border-zinc-800 bg-zinc-900/50 p-12 text-center">
+            <p class="text-base font-semibold text-zinc-200">No active listings yet.</p>
+            <p class="mt-1 text-sm text-zinc-500">Be the first to post something on Vendra.</p>
+        </div>
+        } @else {
+        <!-- Listings grid -->
+        <div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+            @for (listing of listings(); track listing.id) {
+            <app-listing-card [listing]="listing" />
+            }
+        </div>
+        }
+    </section>
+</main>
+===== frontend/src/app/pages/home/home.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Home } from './home';
+
+describe('Home', () => {
+  let component: Home;
+  let fixture: ComponentFixture<Home>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Home],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Home);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== frontend/src/app/pages/home/home.ts =====
+import { ChangeDetectorRef, Component, inject, OnInit, signal } from '@angular/core';
+import { ListingCard } from '../../components/listing-card/listing-card';
+import { CommonModule } from '@angular/common';
+import { ListingService } from '../../services/listing';
+import { ListingSummaryResponse } from '../../models/listing.model';
+import { CategoryService } from '../../services/category';
+import { CategoryResponse } from '../../models/category.model';
+
+@Component({
+  imports: [ListingCard, CommonModule],
+  selector: 'app-home',
+  styleUrl: './home.css',
+  templateUrl: './home.html',
+})
+export class Home implements OnInit{
+  private listingService=inject(ListingService);
+  private categoryService=inject(CategoryService);
+  private cdr=inject(ChangeDetectorRef);
+
+  listings=signal<ListingSummaryResponse[]>([]);
+  categories=signal<CategoryResponse[]>([]);
+  loading=signal<boolean>(true);
+  error=signal<string | null>(null);
+
+  ngOnInit(): void{
+    this.loadCategories();
+    this.loadListings();
+  }
+
+  private loadCategories(): void{
+    this.categoryService.getAll().subscribe({
+      next: (categories) => {
+        this.categories.set(categories);
+        this.loading.set(false);
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        this.error.set(error);
+        this.loading.set(false);
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  private loadListings(): void{
+    this.loading.set(true);
+    this.listingService.getActiveListing(0, 20).subscribe({
+      next: (page) => {
+        this.listings.set(page.content);
+        this.loading.set(false);
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        this.error.set('Not possible to load listings');
+        this.loading.set(false);
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+
+}
+
+===== frontend/src/app/pages/listing-details/listing-details.css =====
+
+===== frontend/src/app/pages/listing-details/listing-details.html =====
+<main class="min-h-screen bg-zinc-950 pb-16 pt-8">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <!-- Back navigation -->
+        <a routerLink="/"
+            class="mb-6 inline-flex items-center gap-2 text-sm font-medium text-zinc-400 transition hover:text-white">
+            <span>&larr;</span>
+            <span>Back to listings</span>
+        </a>
+
+        <!-- Loading skeleton -->
+        @if (loading()) {
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <div class="h-96 animate-pulse rounded-2xl border border-zinc-800 bg-zinc-900 lg:col-span-7"></div>
+            <div class="h-80 animate-pulse rounded-2xl border border-zinc-800 bg-zinc-900 lg:col-span-5"></div>
+        </div>
+        } @else if (error()) {
+        <!-- Error state -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900 p-8 text-center">
+            <p class="text-base font-semibold text-zinc-200">{{ error() }}</p>
+            <a routerLink="/"
+                class="mt-4 inline-block rounded-xl bg-white px-5 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200">
+                Go home
+            </a>
+        </div>
+        } @else if (listing(); as item) {
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <!-- Left column: image gallery & description -->
+            <div class="space-y-6 lg:col-span-7">
+                <!-- Primary image viewer -->
+                <div class="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900">
+                    <div class="relative aspect-[4/3] w-full bg-zinc-800">
+                        @if (selectedImage()) {
+                        <img [src]="selectedImage()" [alt]="item.title" class="h-full w-full object-cover" />
+                        } @else {
+                        <div
+                            class="flex h-full w-full items-center justify-center text-sm font-medium uppercase tracking-wider text-zinc-500">
+                            No images available
+                        </div>
+                        }
+
+                        <span
+                            class="absolute left-4 top-4 rounded-md border border-white/10 bg-zinc-950/80 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-zinc-200 backdrop-blur">
+                            {{ item.condition }}
+                        </span>
+                    </div>
+
+                    <!-- Thumbnail strip -->
+                    @if (item.images && item.images.length > 1) {
+                    <div class="flex gap-2 overflow-x-auto border-t border-zinc-800 p-3">
+                        @for (img of item.images; track img.id) {
+                        <button type="button" (click)="selectImage(img.imageUrl)"
+                            class="h-16 w-20 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 transition"
+                            [class.border-white]="selectedImage() === img.imageUrl"
+                            [class.border-transparent]="selectedImage() !== img.imageUrl">
+                            <img [src]="img.imageUrl" [alt]="item.title" class="h-full w-full object-cover" />
+                        </button>
+                        }
+                    </div>
+                    }
+                </div>
+
+                <!-- Listing description -->
+                <div class="rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
+                    <h2 class="mb-3 text-lg font-semibold text-white">Description</h2>
+                    <p class="whitespace-pre-line text-sm leading-relaxed text-zinc-300">
+                        {{ item.description || 'No description provided.' }}
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right column: price, metadata & seller card -->
+            <div class="space-y-6 lg:col-span-5">
+                <!-- Price & title card -->
+                <div class="rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-medium uppercase tracking-wider text-zinc-400">
+                            {{ item.categoryName }}
+                        </span>
+                        <span class="text-xs text-zinc-500">
+                            {{ item.createdAt | date:'mediumDate' }}
+                        </span>
+                    </div>
+
+                    <h1 class="mt-2 text-2xl font-bold tracking-tight text-white">
+                        {{ item.title }}
+                    </h1>
+
+                    <p class="mt-4 text-3xl font-extrabold tracking-tight text-white">
+                        {{ item.price | currency:'BAM':'symbol':'1.0-2' }}
+                    </p>
+
+                    <div class="mt-5 flex flex-wrap gap-2 border-t border-zinc-800 pt-5 text-xs text-zinc-400">
+                        <span class="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-1.5">
+                            Location: <strong class="text-zinc-200">{{ item.city }}{{ item.country ? ', ' + item.country
+                                : '' }}</strong>
+                        </span>
+                        <span class="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-1.5">
+                            Condition: <strong class="text-zinc-200">{{ item.condition }}</strong>
+                        </span>
+                    </div>
+
+                    <!-- Owner actions (shown only to listing author) -->
+                    @if (isOwner()) {
+                    <div class="mt-6 flex gap-3 border-t border-zinc-800 pt-5">
+                        <a [routerLink]="['/listings', item.id, 'edit']"
+                            class="flex-1 rounded-xl bg-white py-2.5 text-center text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200">
+                            Edit listing
+                        </a>
+                        <button type="button" (click)="deleteListing()" [disabled]="deleting()"
+                            class="flex-1 cursor-pointer rounded-xl border border-red-500/30 bg-red-500/10 py-2.5 text-sm font-semibold text-red-300 transition hover:bg-red-500/20 disabled:opacity-50">
+                            {{ deleting() ? 'Deleting...' : 'Delete' }}
+                        </button>
+                    </div>
+                    }
+                </div>
+
+                <!-- Seller info card -->
+                <div class="rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
+                    <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-zinc-400">
+                        Seller
+                    </h2>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="flex h-11 w-11 items-center justify-center rounded-full bg-zinc-800 text-base font-bold text-white">
+                            {{ item.sellerUsername.charAt(0).toUpperCase() }}
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-white">{{ item.sellerUsername }}</p>
+                            <p class="text-xs text-zinc-400">{{ item.city }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+</main>
+===== frontend/src/app/pages/listing-details/listing-details.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ListingDetails } from './listing-details';
+
+describe('ListingDetails', () => {
+  let component: ListingDetails;
+  let fixture: ComponentFixture<ListingDetails>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ListingDetails],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(ListingDetails);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== frontend/src/app/pages/listing-details/listing-details.ts =====
+import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
+import { ChangeDetectorRef, Component, computed, inject, OnInit, signal } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth';
+import { ListingService } from '../../services/listing';
+import { ListingDetailResponse } from '../../models/listing.model';
+
+@Component({
+  imports: [RouterLink, CurrencyPipe, DatePipe, CommonModule],
+  selector: 'app-listing-details',
+  styleUrl: './listing-details.css',
+  templateUrl: './listing-details.html',
+})
+export class ListingDetails implements OnInit{
+  private route=inject(ActivatedRoute);
+  private router=inject(Router);
+  private authService=inject(AuthService);
+  private listingService=inject(ListingService);
+  private cdr=inject(ChangeDetectorRef);
+
+  listing=signal<ListingDetailResponse | null>(null);
+  selectedImage=signal<string | null>(null);
+  loading=signal(false);
+  deleting=signal(false);
+  error=signal<string | null>(null);
+
+  isOwner=computed(() => {
+    const currentUser=this.authService.currentUser();
+    const currentListing=this.listing();
+    
+    if (!currentUser || !currentListing) {
+      return false;
+    }
+
+    return currentUser.id === currentListing.sellerId;
+  });
+
+  ngOnInit(): void{
+    const idParam=this.route.snapshot.paramMap.get('id');
+    const id=Number(idParam);
+
+    if(!idParam || Number.isNaN(id)){
+      this.error.set('Invalid listing ID');
+      this.loading.set(false);
+      return;
+    }
+
+    this.loadListing(id);
+  }
+
+  private loadListing(id: number): void{
+    this.loading.set(true);
+    this.listingService.getById(id).subscribe({
+      next: (data) => {
+        this.listing.set(data);
+        const primary=data.images?.find((img) => img.isPrimary) ?? data.images?.[0];
+        this.selectedImage.set(primary?.imageUrl || null);
+        this.loading.set(false);
+      },
+      error: (err)=>{
+        this.loading.set(false);
+        this.error.set(err.error?.message || 'Failed to load listing');
+      }
+    });
+  }
+  
+  selectImage(url: string): void{
+    const current=this.listing();
+  }
+
+  deleteListing(): void{
+    const current=this.listing();
+    if(!current) return;
+
+    const confirmed=confirm('Are you sure you want to delete this listing?');
+    if(!confirmed) return;
+
+    this.deleting.set(true);
+    this.listingService.delete(current.id).subscribe({
+      next: () => {
+        this.deleting.set(false);
+        this.router.navigate(['/']);
+      },
+      error: (err) => {
+        this.deleting.set(false);
+        this.error.set(err.error?.message || 'Failed to delete listing');
+      }
+    });
+  }
+
+}
+===== frontend/src/app/pages/login/login.css =====
+
+===== frontend/src/app/pages/login/login.html =====
+<main class="flex min-h-[calc(100vh-69px)] items-center justify-center bg-zinc-950 px-4 py-12">
+    <div class="w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-900 p-8 shadow-xl">
+        <!-- Header -->
+        <div class="mb-8 text-center">
+            <h1 class="text-2xl font-bold tracking-tight text-white">Welcome back</h1>
+            <p class="mt-2 text-sm text-zinc-400">Sign in to your Vendra account</p>
+        </div>
+
+        <!-- Error alert -->
+        @if (error()) {
+        <div class="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+            {{ error() }}
+        </div>
+        }
+
+        <!-- Login form -->
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-5">
+            <div>
+                <label for="identifier" class="mb-1.5 block text-sm font-medium text-zinc-300">
+                    Username or email
+                </label>
+                <input id="identifier" type="text" formControlName="identifier" placeholder="you@example.com"
+                    class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+            </div>
+
+            <div>
+                <label for="password" class="mb-1.5 block text-sm font-medium text-zinc-300">
+                    Password
+                </label>
+                <input id="password" type="password" formControlName="password" placeholder="••••••••"
+                    class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+            </div>
+
+            <button type="submit" [disabled]="loading()"
+                class="w-full cursor-pointer rounded-xl bg-white py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50">
+                {{ loading() ? 'Signing in...' : 'Sign in' }}
+            </button>
+        </form>
+
+        <!-- Footer link -->
+        <p class="mt-6 text-center text-sm text-zinc-400">
+            Don't have an account?
+            <a routerLink="/register" class="font-medium text-white hover:underline">Create one</a>
+        </p>
+    </div>
+</main>
+===== frontend/src/app/pages/login/login.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Login } from './login';
+
+describe('Login', () => {
+  let component: Login;
+  let fixture: ComponentFixture<Login>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Login],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Login);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== frontend/src/app/pages/login/login.ts =====
+import { CommonModule } from '@angular/common';
+import { ChangeDetectorRef, Component, inject, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth';
+
+@Component({
+  imports: [ReactiveFormsModule, RouterLink, CommonModule],
+  selector: 'app-login',
+  styleUrl: './login.css',
+  templateUrl: './login.html',
+})
+export class Login {
+  private fb = inject(FormBuilder);
+  private authService = inject(AuthService);
+  private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
+
+  loading = signal(false);
+  error = signal<string | null>(null);
+
+  form = this.fb.nonNullable.group({
+    identifier: ['', Validators.required],
+    password: ['', Validators.required]
+  });
+
+  onSubmit(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    this.loading.set(true);
+    this.error.set(null);
+
+    this.authService.login(this.form.getRawValue()).subscribe({
+      next: () => {
+        this.loading.set(false);
+        this.router.navigate(['/']);
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        this.loading.set(false);
+
+        if (err.status === 0) {
+          this.error.set('Cannot reach the server. Please try again later.');
+          return;
+        }
+
+        if (err.error?.fields) {
+          const firstFieldError = Object.values(err.error.fields)[0] as string;
+          this.error.set(firstFieldError || err.error.message);
+          return;
+        }
+
+        this.error.set(err.error?.message || 'Something went wrong. Please try again.');
+        this.cdr.detectChanges();
+      }
+    });
+  }
+}
+
+===== frontend/src/app/pages/profile/profile.css =====
+
+===== frontend/src/app/pages/profile/profile.html =====
+<main class="min-h-screen bg-zinc-950 pb-16 pt-10">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        @if (loading()) {
+        <div class="h-64 animate-pulse rounded-2xl border border-zinc-800 bg-zinc-900"></div>
+        } @else if (user(); as profile) {
+        <!-- Top profile header card -->
+        <div
+            class="flex flex-col gap-6 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex items-center gap-4">
+                @if (profile.avatarUrl) {
+                <img [src]="profile.avatarUrl" [alt]="profile.username"
+                    class="h-16 w-16 rounded-full border border-zinc-700 object-cover" />
+                } @else {
+                <div
+                    class="flex h-16 w-16 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 text-2xl font-bold text-white">
+                    {{ profile.username.charAt(0).toUpperCase() }}
+                </div>
+                }
+
+                <div>
+                    <h1 class="text-xl font-bold text-white">{{ profile.username }}</h1>
+                    <p class="text-sm text-zinc-400">{{ profile.email }}</p>
+                    @if (profile.city || profile.country) {
+                    <p class="mt-0.5 text-xs text-zinc-500">
+                        {{ profile.city }}{{ profile.city && profile.country ? ', ' : '' }}{{ profile.country }}
+                    </p>
+                    }
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+                <a routerLink="/listings/new"
+                    class="rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200">
+                    + Post Listing
+                </a>
+                <button type="button" (click)="logout()"
+                    class="cursor-pointer rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm font-medium text-zinc-300 transition hover:border-zinc-500 hover:text-white">
+                    Log out
+                </button>
+            </div>
+        </div>
+
+        <!-- Alerts -->
+        @if (success()) {
+        <div class="mt-5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">
+            {{ success() }}
+        </div>
+        }
+        @if (error()) {
+        <div class="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+            {{ error() }}
+        </div>
+        }
+
+        <!-- Edit profile form -->
+        <div class="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 sm:p-8">
+            <h2 class="mb-5 text-lg font-semibold text-white">Profile settings</h2>
+
+            <form [formGroup]="form" (ngSubmit)="onSave()" class="space-y-4">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label for="username" class="mb-1.5 block text-sm font-medium text-zinc-300">Username</label>
+                        <input id="username" type="text" formControlName="username" placeholder="john_doe"
+                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                    </div>
+
+                    <div>
+                        <label for="email" class="mb-1.5 block text-sm font-medium text-zinc-300">Email</label>
+                        <input id="email" type="email" formControlName="email" placeholder="john@example.com"
+                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label for="firstName" class="mb-1.5 block text-sm font-medium text-zinc-300">First name</label>
+                        <input id="firstName" type="text" formControlName="firstName" placeholder="John"
+                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                    </div>
+
+                    <div>
+                        <label for="lastName" class="mb-1.5 block text-sm font-medium text-zinc-300">Last name</label>
+                        <input id="lastName" type="text" formControlName="lastName" placeholder="Doe"
+                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label for="city" class="mb-1.5 block text-sm font-medium text-zinc-300">City</label>
+                        <input id="city" type="text" formControlName="city" placeholder="Sarajevo"
+                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                    </div>
+
+                    <div>
+                        <label for="country" class="mb-1.5 block text-sm font-medium text-zinc-300">Country</label>
+                        <input id="country" type="text" formControlName="country" placeholder="Bosnia and Herzegovina"
+                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                    </div>
+                </div>
+
+                <div>
+                    <label for="avatarUrl" class="mb-1.5 block text-sm font-medium text-zinc-300">Avatar URL</label>
+                    <input id="avatarUrl" type="url" formControlName="avatarUrl" placeholder="https://..."
+                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" [disabled]="saving()"
+                        class="cursor-pointer rounded-xl bg-white px-6 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50">
+                        {{ saving() ? 'Saving...' : 'Save changes' }}
+                    </button>
+                </div>
+            </form>
+        </div>
+        } @else {
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900 p-8 text-center">
+            <p class="text-sm text-zinc-300">{{ error() || 'Could not load profile.' }}</p>
+        </div>
+        }
+    </div>
+</main>
+===== frontend/src/app/pages/profile/profile.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Profile } from './profile';
+
+describe('Profile', () => {
+  let component: Profile;
+  let fixture: ComponentFixture<Profile>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Profile],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Profile);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== frontend/src/app/pages/profile/profile.ts =====
+import { CommonModule } from '@angular/common';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { UserResponse } from '../../models/user.model';
+import { ListingSummaryResponse } from '../../models/listing.model';
+import { AuthService } from '../../services/auth';
+import { UserService } from '../../services/user';
+import { ListingService } from '../../services/listing';
+
+@Component({
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  selector: 'app-profile',
+  styleUrl: './profile.css',
+  templateUrl: './profile.html',
+})
+export class Profile implements OnInit {
+  private fb = inject(FormBuilder);
+  private authService = inject(AuthService);
+  private userService = inject(UserService);
+  private listingService = inject(ListingService);
+  private router = inject(Router);
+
+  user = signal<UserResponse | null>(null);
+  loading = signal(true);
+  saving = signal(false);
+  success = signal<string | null>(null);
+  error = signal<string | null>(null);
+  listings = signal<ListingSummaryResponse[]>([]);
+  loadingListings = signal(true);
+
+  form = this.fb.nonNullable.group({
+    username: [''],
+    email: [''],
+    firstName: [''],
+    lastName: [''],
+    city: [''],
+    country: [''],
+    avatarUrl: [''],
+  });
+
+  ngOnInit(): void {
+    this.loadProfile();
+  }
+
+  private loadProfile(): void {
+    this.loading.set(true);
+    this.error.set(null);
+
+    this.userService.getMe().subscribe({
+      next: (data) => {
+        this.user.set(data);
+        this.form.patchValue({
+          username: data.username ?? '',
+          email: data.email ?? '',
+          firstName: data.firstName ?? '',
+          lastName: data.lastName ?? '',
+          city: data.city ?? '',
+          country: data.country ?? '',
+          avatarUrl: data.avatarUrl ?? ''
+        });
+        this.loading.set(false);
+        this.loadMyListings(data.id);
+      },
+      error: (err) => {
+        this.error.set(err.error?.message ?? 'An error occurred while loading the profile.');
+        this.loading.set(false);
+      },
+    });
+  }
+
+  private loadMyListings(userId: number): void {
+    this.loadingListings.set(true);
+    this.listingService.getByUser(userId).subscribe({
+      next: (page) => {
+        this.listings.set(page.content);
+        this.loadingListings.set(false);
+      },
+      error: (err) => {
+        this.error.set(err.error?.message ?? 'An error occurred while loading your listings.');
+        this.loadingListings.set(false);
+      },
+    });
+  }
+
+  onSave(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    const current = this.user();
+    if (!current) {
+      this.error.set('User data is not loaded yet.');
+      return;
+    }
+
+    this.saving.set(true);
+    this.error.set(null);
+    this.success.set(null);
+
+    this.userService.update(current.id, this.form.getRawValue()).subscribe({
+      next: (data) => {
+        this.user.set(data);
+        localStorage.setItem('vendra_user', JSON.stringify(data));
+        if(data.token){
+          localStorage.setItem('vendra_token', data.token);
+        }
+        this.authService.currentUser.set(data);
+        this.success.set('Profile updated successfully.');
+        this.saving.set(false);
+      },
+      error: (err) => {
+        this.error.set(err.error?.message ?? 'An error occurred while updating the profile.');
+        this.saving.set(false);
+      },
+    });
+  }
+
+
+  logout(): void {
+    this.authService.logout();
+    this.router.navigate(['/']);
+  }
+}
+
+===== frontend/src/app/pages/register/register.css =====
+
+===== frontend/src/app/pages/register/register.html =====
+<main class="flex min-h-[calc(100vh-69px)] items-center justify-center bg-zinc-950 px-4 py-12">
+    <div class="w-full max-w-lg rounded-2xl border border-zinc-800 bg-zinc-900 p-8 shadow-xl">
+        <!-- Header -->
+        <div class="mb-8 text-center">
+            <h1 class="text-2xl font-bold tracking-tight text-white">Create an account</h1>
+            <p class="mt-2 text-sm text-zinc-400">Join Vendra to buy and sell listings</p>
+        </div>
+
+        <!-- Error alert -->
+        @if (error()) {
+        <div class="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+            {{ error() }}
+        </div>
+        }
+
+        <!-- Register form -->
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-4">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                    <label for="username" class="mb-1.5 block text-sm font-medium text-zinc-300">Username *</label>
+                    <input id="username" type="text" formControlName="username" placeholder="faruk"
+                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                </div>
+
+                <div>
+                    <label for="email" class="mb-1.5 block text-sm font-medium text-zinc-300">Email *</label>
+                    <input id="email" type="email" formControlName="email" placeholder="you@example.com"
+                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                </div>
+            </div>
+
+            <div>
+                <label for="password" class="mb-1.5 block text-sm font-medium text-zinc-300">Password *</label>
+                <input id="password" type="password" formControlName="password" placeholder="Minimum 6 characters"
+                    class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                    <label for="firstName" class="mb-1.5 block text-sm font-medium text-zinc-300">First name</label>
+                    <input id="firstName" type="text" formControlName="firstName" placeholder="Muamer"
+                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                </div>
+
+                <div>
+                    <label for="lastName" class="mb-1.5 block text-sm font-medium text-zinc-300">Last name</label>
+                    <input id="lastName" type="text" formControlName="lastName" placeholder="Šuman"
+                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                    <label for="city" class="mb-1.5 block text-sm font-medium text-zinc-300">City</label>
+                    <input id="city" type="text" formControlName="city" placeholder="Sarajevo"
+                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                </div>
+
+                <div>
+                    <label for="country" class="mb-1.5 block text-sm font-medium text-zinc-300">Country</label>
+                    <input id="country" type="text" formControlName="country" placeholder="Bosnia and Herzegovina"
+                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                </div>
+            </div>
+
+            <button type="submit" [disabled]="loading()"
+                class="mt-2 w-full cursor-pointer rounded-xl bg-white py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50">
+                {{ loading() ? 'Creating account...' : 'Create account' }}
+            </button>
+        </form>
+
+        <!-- Footer link -->
+        <p class="mt-6 text-center text-sm text-zinc-400">
+            Already have an account?
+            <a routerLink="/login" class="font-medium text-white hover:underline">Sign in</a>
+        </p>
+    </div>
+</main>
+===== frontend/src/app/pages/register/register.spec.ts =====
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Register } from './register';
+
+describe('Register', () => {
+  let component: Register;
+  let fixture: ComponentFixture<Register>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Register],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Register);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+===== frontend/src/app/pages/register/register.ts =====
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, inject, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { AuthService } from '../../services/auth';
+
+@Component({
+  imports: [ReactiveFormsModule],
+  selector: 'app-register',
+  styleUrl: './register.css',
+  templateUrl: './register.html',
+})
+export class Register {
+  private fb=inject(FormBuilder);
+  private authService=inject(AuthService);
+  private router=inject(Router);
+
+  loading=signal(false);
+  error=signal<string | null>(null);
+
+  form=this.fb.nonNullable.group({
+    username: ['', [Validators.required, Validators.minLength(3)]],
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required, Validators.minLength(6)]],
+    firstName: [''],
+    lastName: [''],
+    city: [''],
+    country: ['']
+  })
+
+  onSubmit(): void{
+    if(this.form.invalid){
+      this.form.markAllAsTouched();
+      return
+    }
+
+    this.loading.set(true);
+    this.error.set(null);
+
+    this.authService.register(this.form.getRawValue()).subscribe({
+      next: () => {
+        this.loading.set(false);
+        this.router.navigate(['/']);
+      },
+      error: (err: HttpErrorResponse) => {
+        this.loading.set(false);
+        this.error.set(err.error?.message ?? 'An error occurred while registering.');
+      }
+    });
+  }
+}
+
+===== frontend/src/app/services/auth.spec.ts =====
+import { TestBed } from '@angular/core/testing';
+import { AuthService } from './auth';
+
+describe('AuthService', () => {
+  let service: AuthService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(AuthService);
+  });
+
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+});
+
+===== frontend/src/app/services/auth.ts =====
+import { HttpClient } from "@angular/common/http";
+import { inject, Injectable, signal } from "@angular/core";
+import { UserResponse } from "../models/user.model";
+import { AuthResponse, LoginRequest, RegisterRequest } from "../models/auth.model";
+import { Observable, tap } from "rxjs";
+import { environment } from "../../environments/environment";
+
+const TOKEN_KEY='vendra_token';
+const USER_KEY='vendra_user';
+
+@Injectable({
+    providedIn:'root'
+})
+export class AuthService {
+    private http=inject(HttpClient);
+    private apiUrl=`${environment.apiUrl}/auth`;
+
+    currentUser=signal<UserResponse | null>(this.loadStoredUser());
+
+    login(request: LoginRequest): Observable<AuthResponse> {
+        return this.http.post<AuthResponse>(`${this.apiUrl}/login`, request).pipe(
+            tap(res=>this.saveAuth(res))
+        );
+    }
+
+    register(request: RegisterRequest): Observable<AuthResponse> {
+        return this.http.post<AuthResponse>(`${this.apiUrl}/register`, request).pipe(
+            tap(res=>this.saveAuth(res))
+        );
+    }
+
+    logout(): void{
+        localStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(USER_KEY);
+        this.currentUser.set(null);
+    }
+
+    getToken(): string | null{
+        return localStorage.getItem(TOKEN_KEY);
+    }
+
+    isLoggedIn(): boolean{
+        return !!this.getToken();
+    }
+
+    private saveAuth(res: AuthResponse): void {
+        localStorage.setItem(TOKEN_KEY, res.token);
+        localStorage.setItem(USER_KEY, JSON.stringify(res.user));
+        this.currentUser.set(res.user);
+    }
+
+    private loadStoredUser(): UserResponse | null {
+        const user = localStorage.getItem(USER_KEY);
+        return user ? JSON.parse(user) : null;
+    }
+}
+
+===== frontend/src/app/services/category.spec.ts =====
+import { TestBed } from '@angular/core/testing';
+import { CategoryService } from './category';
+
+describe('CategoryService', () => {
+  let service: CategoryService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(CategoryService);
+  });
+
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+});
+
+===== frontend/src/app/services/category.ts =====
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { environment } from '../../environments/environment';
+import { Observable } from 'rxjs';
+import { CategoryResponse } from '../models/category.model';
+
+@Injectable({
+    providedIn: 'root'
+})
+export class CategoryService {
+    private http=inject(HttpClient);
+    private apiUrl=`${environment.apiUrl}/categories`;
+
+    getAll(): Observable<CategoryResponse[]>{
+        return this.http.get<CategoryResponse[]>(this.apiUrl);
+    }
+
+    getById(id: number): Observable<CategoryResponse>{
+        return this.http.get<CategoryResponse>(`${this.apiUrl}/${id}`);
+    }
+
+    getBySlug(slug: string): Observable<CategoryResponse>{
+        return this.http.get<CategoryResponse>(`${this.apiUrl}/slug/${slug}`);
+    }
+
+}
+===== frontend/src/app/services/listing.spec.ts =====
+import { TestBed } from '@angular/core/testing';
+import { ListingService } from './listing';
+
+describe('ListingService', () => {
+  let service: ListingService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(ListingService);
+  });
+
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+});
+
+===== frontend/src/app/services/listing.ts =====
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { environment } from '../../environments/environment';
+import { CreateListingRequest, ListingDetailResponse, ListingImageResponse, ListingSummaryResponse, PageResponse, UpdateListingRequest } from '../models/listing.model';
+import { Observable } from 'rxjs';
+
+@Injectable({
+    providedIn:'root'
+})
+export class ListingService {
+    private http=inject(HttpClient);
+    private apiUrl = `${environment.apiUrl}/listings`;
+
+    getActiveListing(page=0, size=20): Observable<PageResponse<ListingSummaryResponse>> {
+        const params=new HttpParams().set('page', page).set('size', size);
+        return this.http.get<PageResponse<ListingSummaryResponse>>(this.apiUrl, { params });
+    }
+
+    getByUser(userId: number, page=0, size=20): Observable<PageResponse<ListingSummaryResponse>> {
+        const params=new HttpParams().set('page', page).set('size', size);
+        return this.http.get<PageResponse<ListingSummaryResponse>>(`${this.apiUrl}/user/${userId}`, { params });
+    }
+
+    getById(id: number): Observable<ListingDetailResponse> {
+        return this.http.get<ListingDetailResponse>(`${this.apiUrl}/${id}`);
+    }
+
+    create(request: CreateListingRequest): Observable<ListingDetailResponse> {
+        return this.http.post<ListingDetailResponse>(this.apiUrl, request);
+    }
+
+    update(id: number, request: UpdateListingRequest): Observable<ListingDetailResponse> {
+        return this.http.put<ListingDetailResponse>(`${this.apiUrl}/${id}`, request);
+    }
+
+    delete(id: number): Observable<void> {
+        return this.http.delete<void>(`${this.apiUrl}/${id}`);
+    }
+
+    addImage(listingId: number, imageUrl: string, isPrimary: boolean): Observable<ListingImageResponse>{
+        const params=new HttpParams().set('imageUrl', imageUrl).set('isPrimary', isPrimary.toString());
+        return this.http.post<ListingImageResponse>(`${this.apiUrl}/${listingId}/images`, null, { params });
+    }
+
+    deleteImage(listingId: number, imageId: number): Observable<void> {
+        return this.http.delete<void>(`${this.apiUrl}/${listingId}/images/${imageId}`);
+    }
+}
+
+===== frontend/src/app/services/user.spec.ts =====
+import { TestBed } from '@angular/core/testing';
+import { UserService } from './user';
+
+describe('UserService', () => {
+  let service: UserService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(UserService);
+  });
+
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+});
+
+===== frontend/src/app/services/user.ts =====
+import { inject, Injectable } from '@angular/core';
+import { environment } from '../../environments/environment';
+import { HttpClient } from '@angular/common/http';
+import { UserRequest, UserResponse } from '../models/user.model';
+import { Observable } from 'rxjs';
+
+@Injectable({
+    providedIn: 'root'
+})
+export class UserService {
+    private http=inject(HttpClient);
+    private apiUrl = `${environment.apiUrl}/users`;
+
+    getMe(): Observable<UserResponse>{
+        return this.http.get<UserResponse>(`${this.apiUrl}/me`);
+    }
+
+    getById(id: number): Observable<UserResponse> {
+        return this.http.get<UserResponse>(`${this.apiUrl}/${id}`);
+    }
+
+    update(id: number, user: UserRequest): Observable<UserResponse> {
+        return this.http.put<UserResponse>(`${this.apiUrl}/${id}`, user);
+    }
+
+    delete(id: number): Observable<void> {
+        return this.http.delete<void>(`${this.apiUrl}/${id}`);
+    }
+}
+
+===== frontend/src/environments/environment.development.ts =====
+export const environment = {
+    production: false,
+    apiUrl: 'http://localhost:8080/api'
+};
+
+===== frontend/src/environments/environment.ts =====
+export const environment = {
+    production: true,
+    apiUrl: 'http://localhost:8080/api'
+};
+
+===== frontend/src/index.html =====
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Frontend</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>
+
+===== frontend/src/main.ts =====
+import { bootstrapApplication } from '@angular/platform-browser';
+import { appConfig } from './app/app.config';
+import { App } from './app/app';
+
+bootstrapApplication(App, appConfig)
+  .catch((err) => console.error(err));
+
+===== frontend/src/styles.css =====
+@import "tailwindcss";
+
+@layer base{
+    body{
+        @apply bg-zinc-950 text-zinc-100 antialiased;
+    }
+}
+
+===== xsi:schemaLocation=http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd> =====
+

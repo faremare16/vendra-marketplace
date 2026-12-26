@@ -1,5 +1,5 @@
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
-import { ChangeDetectorRef, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth';
 import { ListingService } from '../../services/listing';
@@ -11,7 +11,7 @@ import { ListingDetailResponse } from '../../models/listing.model';
   styleUrl: './listing-details.css',
   templateUrl: './listing-details.html',
 })
-export class ListingDetails {
+export class ListingDetails implements OnInit{
   private route=inject(ActivatedRoute);
   private router=inject(Router);
   private authService=inject(AuthService);

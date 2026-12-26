@@ -1,13 +1,15 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { UserResponse } from '../../models/user.model';
+import { ListingSummaryResponse } from '../../models/listing.model';
 import { AuthService } from '../../services/auth';
 import { UserService } from '../../services/user';
+import { ListingService } from '../../services/listing';
 
 @Component({
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
   selector: 'app-profile',
   styleUrl: './profile.css',
   templateUrl: './profile.html',
@@ -16,6 +18,7 @@ export class Profile implements OnInit {
   private fb = inject(FormBuilder);
   private authService = inject(AuthService);
   private userService = inject(UserService);
+  private listingService = inject(ListingService);
   private router = inject(Router);
 
   user = signal<UserResponse | null>(null);
@@ -23,6 +26,8 @@ export class Profile implements OnInit {
   saving = signal(false);
   success = signal<string | null>(null);
   error = signal<string | null>(null);
+  listings = signal<ListingSummaryResponse[]>([]);
+  loadingListings = signal(true);
 
   form = this.fb.nonNullable.group({
     username: [''],
@@ -52,13 +57,28 @@ export class Profile implements OnInit {
           lastName: data.lastName ?? '',
           city: data.city ?? '',
           country: data.country ?? '',
-          avatarUrl: data.avatarUrl ?? '',
+          avatarUrl: data.avatarUrl ?? ''
         });
         this.loading.set(false);
+        this.loadMyListings(data.id);
       },
       error: (err) => {
         this.error.set(err.error?.message ?? 'An error occurred while loading the profile.');
         this.loading.set(false);
+      },
+    });
+  }
+
+  private loadMyListings(userId: number): void {
+    this.loadingListings.set(true);
+    this.listingService.getByUser(userId).subscribe({
+      next: (page) => {
+        this.listings.set(page.content);
+        this.loadingListings.set(false);
+      },
+      error: (err) => {
+        this.error.set(err.error?.message ?? 'An error occurred while loading your listings.');
+        this.loadingListings.set(false);
       },
     });
   }
@@ -96,6 +116,7 @@ export class Profile implements OnInit {
       },
     });
   }
+
 
   logout(): void {
     this.authService.logout();

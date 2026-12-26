@@ -26,6 +26,13 @@ public class ListingController {
         return ResponseEntity.ok(listingService.getActiveListings(pageable));
     }
 
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<Page<ListingSummaryResponse>> getListingsByUser(
+            @PathVariable Long userId,
+            @PageableDefault(size=20) Pageable pageable) {
+        return ResponseEntity.ok(listingService.getListingsByUser(userId, pageable));
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<ListingDetailResponse> getListingById(@PathVariable Long id){
         return ResponseEntity.ok(listingService.getListingById(id));
