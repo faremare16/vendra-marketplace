@@ -7,6 +7,7 @@ import { ListingSummaryResponse } from '../../models/listing.model';
 import { AuthService } from '../../services/auth';
 import { UserService } from '../../services/user';
 import { ListingService } from '../../services/listing';
+import { City, Country, ICity, ICountry } from 'country-state-city';
 
 @Component({
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
@@ -28,6 +29,8 @@ export class Profile implements OnInit {
   error = signal<string | null>(null);
   listings = signal<ListingSummaryResponse[]>([]);
   loadingListings = signal(true);
+  countries: ICountry[] = Country.getAllCountries();
+  availableCities = signal<ICity[]>([]);
 
   form = this.fb.nonNullable.group({
     username: [''],
@@ -35,12 +38,31 @@ export class Profile implements OnInit {
     firstName: [''],
     lastName: [''],
     city: [''],
-    country: [''],
+    country: ['Bosnia and Herzegovina'],
     avatarUrl: [''],
   });
 
   ngOnInit(): void {
     this.loadProfile();
+
+    this.updateCities('Bosnia and Herzegovina');
+
+    this.form.controls.country.valueChanges.subscribe((selectedCountry) => {
+      this.updateCities(selectedCountry);
+    });
+  }
+
+  private updateCities(countryName: string, keepCity?: string | null): void {
+    const match = this.countries.find((c) => c.name === countryName);
+    const cities = match ? City.getCitiesOfCountry(match.isoCode) ?? [] : [];
+    this.availableCities.set(cities);
+
+    const currentCity = this.form.controls.city.value;
+    if (cities.length > 0 && !cities.some((city) => city.name === currentCity)) {
+      this.form.patchValue({ city: cities[0].name });
+    } else if (cities.length === 0) {
+      this.form.patchValue({ city: '' });
+    }
   }
 
   private loadProfile(): void {
@@ -50,15 +72,21 @@ export class Profile implements OnInit {
     this.userService.getMe().subscribe({
       next: (data) => {
         this.user.set(data);
-        this.form.patchValue({
-          username: data.username ?? '',
-          email: data.email ?? '',
-          firstName: data.firstName ?? '',
-          lastName: data.lastName ?? '',
-          city: data.city ?? '',
-          country: data.country ?? '',
-          avatarUrl: data.avatarUrl ?? ''
-        });
+        const userCountry = data.country || 'Bosnia and Herzegovina';
+        this.updateCities(userCountry, data.city);
+
+        this.form.patchValue(
+          {
+            username: data.username ?? '',
+            email: data.email ?? '',
+            firstName: data.firstName ?? '',
+            lastName: data.lastName ?? '',
+            country: userCountry,
+            city: data.city ?? '',
+            avatarUrl: data.avatarUrl ?? '',
+          },
+          { emitEvent: false }
+        );
         this.loading.set(false);
         this.loadMyListings(data.id);
       },
@@ -103,7 +131,7 @@ export class Profile implements OnInit {
       next: (data) => {
         this.user.set(data);
         localStorage.setItem('vendra_user', JSON.stringify(data));
-        if(data.token){
+        if (data.token) {
           localStorage.setItem('vendra_token', data.token);
         }
         this.authService.currentUser.set(data);

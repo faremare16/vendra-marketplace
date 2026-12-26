@@ -5,6 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import { CategoryService } from '../../services/category';
 import { ListingService } from '../../services/listing';
 import { CategoryResponse } from '../../models/category.model';
+import { City, Country, ICity, ICountry } from 'country-state-city';
 
 @Component({
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
@@ -22,6 +23,8 @@ export class CreateListing implements OnInit {
   loadingCategories=signal(true);
   submitting=signal(false);
   error=signal<string | null>(null);
+  countries: ICountry[] = Country.getAllCountries();
+  availableCities=signal<ICity[]>([]);
 
   form=this.fb.nonNullable.group({
     title: ['', [Validators.required, Validators.minLength(3)]],
@@ -48,6 +51,25 @@ export class CreateListing implements OnInit {
         this.loadingCategories.set(false);
       }
     });
+
+    this.updateCities('Bosnia and Herzegovina');
+
+    this.form.controls.country.valueChanges.subscribe((selectedCountry) => {
+      this.updateCities(selectedCountry);
+    });
+  }
+
+  private updateCities(countryName: string): void {
+    const match = this.countries.find((c) => c.name === countryName);
+    const cities = match ? City.getCitiesOfCountry(match.isoCode) ?? [] : [];
+    this.availableCities.set(cities);
+
+    const currentCity = this.form.controls.city.value;
+    if (cities.length > 0 && !cities.some((city) => city.name === currentCity)) {
+      this.form.patchValue({ city: cities[0].name });
+    } else if (cities.length === 0) {
+      this.form.patchValue({ city: '' });
+    }
   }
 
   onSubmit(): void{
