@@ -45,6 +45,14 @@ public class ListingController {
         return ResponseEntity.ok(listingService.getListingById(id));
     }
 
+    @GetMapping("/search")
+    public ResponseEntity<Page<ListingSummaryResponse>> searchActiveListings(
+            @RequestParam(required = false) String query,
+            @RequestParam(required = false) Long categoryId,
+            @PageableDefault(size=20) Pageable pageable){
+        return ResponseEntity.ok(listingService.searchActiveListings(query, categoryId, pageable));
+    }
+
     @PostMapping
     public ResponseEntity<ListingDetailResponse> createListing(
             @Valid @RequestBody CreateListingRequest createListingRequest,

@@ -5,6 +5,7 @@ import { ListingService } from '../../services/listing';
 import { ListingSummaryResponse } from '../../models/listing.model';
 import { CategoryService } from '../../services/category';
 import { CategoryResponse } from '../../models/category.model';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   imports: [ListingCard, CommonModule],
@@ -15,22 +16,29 @@ import { CategoryResponse } from '../../models/category.model';
 export class Home implements OnInit{
   private listingService=inject(ListingService);
   private categoryService=inject(CategoryService);
+  private route=inject(ActivatedRoute);
   private cdr=inject(ChangeDetectorRef);
 
   listings=signal<ListingSummaryResponse[]>([]);
   categories=signal<CategoryResponse[]>([]);
+  searchQuery=signal('');
   selectedCategoryId=signal<number | null>(null);
   loading=signal<boolean>(true);
   error=signal<string | null>(null);
 
   ngOnInit(): void{
     this.loadCategories();
-    this.loadListings();
+
+    this.route.queryParamMap.subscribe((params) =>{
+      const q=params.get('q') ?? '';
+      this.searchQuery.set(q);
+      this.loadListings(this.selectedCategoryId(), q);
+    });
   }
 
   selectCategory(categoryId: number | null): void{
     this.selectedCategoryId.set(categoryId);
-    this.loadListings(categoryId);
+    this.loadListings(categoryId,  this.searchQuery());
   }
 
   private loadCategories(categoryId: number | null=null): void{
@@ -55,9 +63,11 @@ export class Home implements OnInit{
     });
   }
 
-  private loadListings(categoryId: number | null=null): void{
+  private loadListings(categoryId: number | null=null, query=''): void{
     this.loading.set(true);
-    this.listingService.getActiveListing(0, 20).subscribe({
+    this.error.set(null);
+
+    this.listingService.searchListings(query, categoryId, 0, 20).subscribe({
       next: (page) => {
         this.listings.set(page.content);
         this.loading.set(false);

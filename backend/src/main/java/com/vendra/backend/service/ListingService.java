@@ -265,8 +265,32 @@ public class ListingService {
             newPrimaryImage.setPrimary(true);
             listingImageRepository.save(newPrimaryImage);
         }
+    }
 
+    @Transactional(readOnly = true)
+    public Page<ListingSummaryResponse> searchActiveListings(
+            String query,
+            Long categoryId,
+            Pageable pageable){
+        String cleanQuery=query==null ? "" : query.trim();
+        boolean hasQuery=!cleanQuery.isEmpty();
+        boolean hasCategory=categoryId!=null;
 
+        Page<Listing> page;
+        if(hasQuery && hasCategory){
+            page=listingRepository.findByTitleContainingIgnoreCaseAndCategoryIdAndStatus(
+                    cleanQuery, categoryId, Listing.ListingStatus.ACTIVE, pageable);
+        } else if(hasQuery){
+            page=listingRepository.findByTitleContainingIgnoreCaseAndStatus(
+                    cleanQuery, Listing.ListingStatus.ACTIVE, pageable);
+        } else if(hasCategory){
+            page=listingRepository.findByCategoryIdAndStatus(
+                    categoryId, Listing.ListingStatus.ACTIVE, pageable);
+        } else {
+            page=listingRepository.findByStatus(Listing.ListingStatus.ACTIVE, pageable);
+        }
+
+        return page.map(this::mapToListingSummaryResponse);
     }
 
     private ListingSummaryResponse mapToListingSummaryResponse(Listing listing) {

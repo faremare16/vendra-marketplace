@@ -12,5 +12,6 @@ public interface ListingRepository extends JpaRepository<Listing, Long> {
     Page<Listing> findByTitleContainingIgnoreCase(String title, Pageable pageable);
     Page<Listing> findByCategoryIdAndStatus(Long categoryId, Listing.ListingStatus status, Pageable pageable);
     Page<Listing> findByTitleContainingIgnoreCaseAndStatus(String title, Listing.ListingStatus status, Pageable pageable);
+    Page<Listing> findByTitleContainingIgnoreCaseAndCategoryIdAndStatus(String title, Long categoryId, Listing.ListingStatus status, Pageable pageable);
     boolean existsByCategoryId(Long categoryId);
 }

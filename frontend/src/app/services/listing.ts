@@ -30,6 +30,23 @@ export class ListingService {
         return this.http.get<ListingDetailResponse>(`${this.apiUrl}/${id}`);
     }
 
+    searchListings(query: string, categoryId: number | null=null, page=0, size=20): Observable<PageResponse<ListingSummaryResponse>> {
+        let params=new HttpParams().set('page', page).set('size', size);
+
+        const trimmed=query.trim();
+        if(trimmed){
+            params=params.set('query', trimmed);
+        }
+        if(categoryId!==null){
+            params=params.set('categoryId', categoryId);
+        }
+
+        return this.http.get<PageResponse<ListingSummaryResponse>>(
+            `${this.apiUrl}/search`,
+            { params }
+        )
+    }
+
     create(request: CreateListingRequest): Observable<ListingDetailResponse> {
         return this.http.post<ListingDetailResponse>(this.apiUrl, request);
     }
