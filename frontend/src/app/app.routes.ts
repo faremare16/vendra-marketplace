@@ -6,6 +6,7 @@ import { ListingDetails } from './pages/listing-details/listing-details';
 import { Profile } from './pages/profile/profile';
 import { CreateListing } from './pages/create-listing/create-listing';
 import { authGuard } from './guards/auth-guard';
+import { EditListing } from './pages/edit-listing/edit-listing';
 
 export const routes: Routes = [
     { path: '', component: Home },
@@ -13,6 +14,7 @@ export const routes: Routes = [
     { path: 'register', component: Register },
     { path: 'listings/new', component: CreateListing, canActivate: [authGuard] },
     { path: 'listings/:id', component: ListingDetails },
-    { path: 'profile', component: Profile }
+    { path: 'listings/:id/edit', component: EditListing, canActivate: [authGuard] },
+    { path: 'profile', component: Profile, canActivate: [authGuard] }
 
 ];

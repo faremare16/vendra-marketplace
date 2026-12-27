@@ -3,6 +3,7 @@ export interface CategoryResponse{
     name: string;
     description: string | null;
     iconUrl: string | null;
-    parentId: string | null;
-    subCategories: CategoryResponse[];
+    slug?: string,
+    parentId?: number | null;
+    subcategories: CategoryResponse[];
 }

@@ -48,7 +48,7 @@ public class UserService {
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: "+id));
 
         if(!user.getUsername().equals(authenticatedUsername)){
-            throw new BadRequestException("Invalid username or password");
+            throw new BadRequestException("You are not authorized to update this profile.");
         }
 
         if(!user.getUsername().equals(userRequest.username())){

@@ -34,8 +34,9 @@ export class Home implements OnInit{
         this.loading.set(false);
         this.cdr.detectChanges();
       },
-      error: (error) => {
-        this.error.set(error);
+      error: (err) => {
+        err?.error?.message || 'Error while loading categories';
+        this.error.set(err?.error?.message || 'Error while loading categories');
         this.loading.set(false);
         this.cdr.detectChanges();
       }
@@ -50,7 +51,7 @@ export class Home implements OnInit{
         this.loading.set(false);
         this.cdr.detectChanges();
       },
-      error: (error) => {
+      error: () => {
         this.error.set('Not possible to load listings');
         this.loading.set(false);
         this.cdr.detectChanges();

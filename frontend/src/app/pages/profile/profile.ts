@@ -64,11 +64,11 @@ export class Profile implements OnInit {
     const cities = match ? City.getCitiesOfCountry(match.isoCode) ?? [] : [];
     this.availableCities.set(cities);
 
-    const currentCity = this.form.controls.city.value;
-    if (cities.length > 0 && !cities.some((city) => city.name === currentCity)) {
-      this.form.patchValue({ city: cities[0].name });
+    const targetCity=keepCity ?? this.form.controls.city.value;
+    if (cities.length > 0 && !cities.some((city) => city.name === targetCity)) {
+      this.form.patchValue({ city: cities[0].name }, { emitEvent: false });
     } else if (cities.length === 0) {
-      this.form.patchValue({ city: '' });
+      this.form.patchValue({ city: '' }, { emitEvent: false });
     }
   }
 

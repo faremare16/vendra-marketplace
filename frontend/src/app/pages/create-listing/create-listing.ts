@@ -29,6 +29,7 @@ export class CreateListing implements OnInit {
   availableCities = signal<ICity[]>([]);
 
   uploadingImage = false;
+  pendingUploads=0;
   uploadingImageUrls: string[] = [];
   uploadError = '';
 
@@ -39,8 +40,7 @@ export class CreateListing implements OnInit {
     condition: ['USED' as 'NEW' | 'USED' | 'REFURBISHED', Validators.required],
     city: ['', Validators.required],
     country: ['Bosnia and Herzegovina', Validators.required],
-    categoryId: [0, [Validators.required, Validators.min(1)]],
-    imageUrl: ['']
+    categoryId: [0, [Validators.required, Validators.min(1)]]
   })
 
   ngOnInit(): void {
@@ -71,22 +71,27 @@ export class CreateListing implements OnInit {
     if (!files || files.length === 0) return;
 
     this.uploadError = '';
+    const fileList=Array.from(files);
+    this.pendingUploads = fileList.length;
     this.uploadingImage = true;
 
-    Array.from(files).forEach((file) => {
+    for(const file of fileList) {
       this.uploadService.uploadImage(file, 'listing').subscribe({
         next: (res) => {
           this.uploadingImageUrls.push(res.url);
-          this.uploadingImage = false;
         },
         error: (err) => {
           this.uploadError = 'Failed to upload image.';
-          this.uploadingImage = false;
           console.error(err);
+        },
+        complete: () => {
+          this.pendingUploads=Math.max(0, this.pendingUploads - 1);
+          if (this.pendingUploads === 0) {
+            this.uploadingImage = false;
+          }
         }
       });
-    });
-
+    }
     input.value='';
   }
 
@@ -116,7 +121,7 @@ export class CreateListing implements OnInit {
     this.submitting.set(true);
     this.error.set(null);
 
-    const { imageUrl, ...payload } = this.form.getRawValue();
+    const payload = this.form.getRawValue();
 
     this.listingService.create({
       ...payload,
@@ -125,15 +130,7 @@ export class CreateListing implements OnInit {
       imageUrls: this.uploadingImageUrls,
     }).subscribe({
       next: (created) => {
-        const trimmedImage = imageUrl.trim();
-        if (trimmedImage) {
-          this.listingService.addImage(created.id, trimmedImage, true).subscribe({
-            next: () => this.router.navigate(['/listings', created.id]),
-            error: () => this.router.navigate(['/listings', created.id]),
-          });
-        } else {
-          this.router.navigate(['/listings', created.id]);
-        }
+        this.router.navigate(['/listings', created.id]);
       },
       error: (err) => {
         this.error.set(err.error?.message || 'Failed to create listing');
