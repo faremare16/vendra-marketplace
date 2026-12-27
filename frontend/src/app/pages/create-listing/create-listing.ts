@@ -7,6 +7,7 @@ import { ListingService } from '../../services/listing';
 import { CategoryResponse } from '../../models/category.model';
 import { City, Country, ICity, ICountry } from 'country-state-city';
 import { UploadService } from '../../services/upload';
+import { finalize } from 'rxjs';
 
 @Component({
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
@@ -28,10 +29,10 @@ export class CreateListing implements OnInit {
   countries: ICountry[] = Country.getAllCountries();
   availableCities = signal<ICity[]>([]);
 
-  uploadingImage = false;
-  pendingUploads=0;
-  uploadingImageUrls: string[] = [];
-  uploadError = '';
+  uploadingImage = signal(false);
+  pendingUploads=signal(0);
+  uploadingImageUrls=signal<string[]>([]);
+  uploadError = signal('');
 
   form = this.fb.nonNullable.group({
     title: ['', [Validators.required, Validators.minLength(3)]],
@@ -70,25 +71,27 @@ export class CreateListing implements OnInit {
     const files = input.files;
     if (!files || files.length === 0) return;
 
-    this.uploadError = '';
+    this.uploadError.set('');
     const fileList=Array.from(files);
-    this.pendingUploads = fileList.length;
-    this.uploadingImage = true;
+    this.pendingUploads.set(fileList.length);
+    this.uploadingImage.set(true);
 
     for(const file of fileList) {
-      this.uploadService.uploadImage(file, 'listing').subscribe({
+      this.uploadService.uploadImage(file, 'listing').pipe(
+        finalize(() => {
+          const remaining = Math.max(0, this.pendingUploads() - 1);
+          this.pendingUploads.set(remaining);
+          if (remaining === 0) {
+            this.uploadingImage.set(false);
+          }
+        })
+      ).subscribe({
         next: (res) => {
-          this.uploadingImageUrls.push(res.url);
+          this.uploadingImageUrls.update((urls) => [...urls, res.url]);
         },
         error: (err) => {
-          this.uploadError = 'Failed to upload image.';
+          this.uploadError.set('Failed to upload image.');
           console.error(err);
-        },
-        complete: () => {
-          this.pendingUploads=Math.max(0, this.pendingUploads - 1);
-          if (this.pendingUploads === 0) {
-            this.uploadingImage = false;
-          }
         }
       });
     }
@@ -96,7 +99,7 @@ export class CreateListing implements OnInit {
   }
 
   removeImage(index: number){
-    this.uploadingImageUrls.splice(index, 1);
+    this.uploadingImageUrls.update((urls) => urls.filter((_, imageIndex) => imageIndex !== index));
   }
 
   private updateCities(countryName: string): void {
@@ -127,7 +130,7 @@ export class CreateListing implements OnInit {
       ...payload,
       categoryId: Number(payload.categoryId),
       price: Number(payload.price),
-      imageUrls: this.uploadingImageUrls,
+      imageUrls: this.uploadingImageUrls(),
     }).subscribe({
       next: (created) => {
         this.router.navigate(['/listings', created.id]);

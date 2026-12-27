@@ -17,6 +17,7 @@ import java.util.Set;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final ImageUploadService imageUploadService;
 
     @Transactional(readOnly = true)
     public UserResponse getUserById(long id){
@@ -63,6 +64,12 @@ public class UserService {
             }
         }
 
+        String oldAvatarUrl = user.getImageUrl();
+        String newAvatarUrl = userRequest.avatarUrl();
+        if(oldAvatarUrl!=null && !oldAvatarUrl.isBlank() && !oldAvatarUrl.equals(newAvatarUrl)){
+            imageUploadService.deleteImage(oldAvatarUrl);
+        }
+
         user.setUsername(userRequest.username());
         user.setEmail(userRequest.email());
         user.setFirstName(userRequest.firstName());
@@ -84,6 +91,9 @@ public class UserService {
         if(!user.getUsername().equals(authenticatedUsername)){
             throw new BadRequestException("You are not authorized to delete this profile.");
         }
+
+        imageUploadService.deleteImage(user.getImageUrl());
+
         userRepository.delete(user);
     }
 

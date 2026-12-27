@@ -26,6 +26,7 @@ public class ListingService {
     private final ListingImageRepository listingImageRepository;
     private final CategoryRepository categoryRepository;
     private final UserRepository userRepository;
+    private final ImageUploadService imageUploadService;
 
     @Transactional(readOnly=true)
     public Page<ListingSummaryResponse> getActiveListings(Pageable pageable) {
@@ -143,17 +144,24 @@ public class ListingService {
 
         Listing updatedListing = listingRepository.save(listing);
 
-        List<ListingImage> oldImages=listingImageRepository.findByListing_IdOrderBySortOrderAsc(id);
-        listingImageRepository.deleteAll(oldImages);
-
-        List<String> imageUrls=request.imageUrls()==null
+        List<String> newImageUrls=request.imageUrls()==null
                 ? List.of()
                 : request.imageUrls();
 
-        for(int i=0; i<imageUrls.size(); i++){
+        List<ListingImage> oldImages=listingImageRepository.findByListing_IdOrderBySortOrderAsc(id);
+
+        for(ListingImage oldImage:oldImages){
+            if(!newImageUrls.contains(oldImage.getImageUrl())){
+                imageUploadService.deleteImage(oldImage.getImageUrl());
+            }
+        }
+
+        listingImageRepository.deleteAll(oldImages);
+
+        for(int i=0; i<newImageUrls.size(); i++){
             ListingImage image=new ListingImage();
             image.setListing(updatedListing);
-            image.setImageUrl(imageUrls.get(i));
+            image.setImageUrl(newImageUrls.get(i));
             image.setPrimary(i==0);
             image.setSortOrder(i);
 
@@ -172,10 +180,13 @@ public class ListingService {
             throw new BadRequestException("You are not authorized to delete this listing.");
         }
 
-        listingImageRepository.deleteAll(
-                listingImageRepository.findByListing_IdOrderBySortOrderAsc(listing.getId())
-        );
+        List<ListingImage> images=listingImageRepository.findByListing_IdOrderBySortOrderAsc(id);
 
+        for(ListingImage image:images){
+            imageUploadService.deleteImage(image.getImageUrl());
+        }
+
+        listingImageRepository.deleteAll(images);
         listingRepository.delete(listing);
     }
 
@@ -240,6 +251,7 @@ public class ListingService {
                 .toList();
 
         listingImageRepository.delete(image);
+        imageUploadService.deleteImage(image.getImageUrl());
 
         if(isPrimary && !remainingImage.isEmpty()){
             ListingImage newPrimaryImage=remainingImage.get(0);

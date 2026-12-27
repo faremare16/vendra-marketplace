@@ -1,1 +1,155 @@
-<p>edit-listing works!</p>
+<main class="min-h-screen bg-zinc-950 pb-16 pt-10">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <div class="mb-6 flex items-center justify-between">
+            <div>
+                <h1 class="text-2xl font-bold text-white">Edit listing</h1>
+                <p class="mt-1 text-sm text-zinc-400">Update your item details, status, or photos.</p>
+            </div>
+            <a [routerLink]="['/listings', listingId]"
+                class="rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-2 text-sm text-zinc-300 transition hover:border-zinc-600 hover:text-white">
+                Cancel
+            </a>
+        </div>
+
+        @if (loading()) {
+        <div class="h-96 animate-pulse rounded-2xl border border-zinc-800 bg-zinc-900"></div>
+        } @else {
+            @if (error()) {
+            <div class="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+                {{ error() }}
+            </div>
+            }
+
+            <form [formGroup]="form" (ngSubmit)="onSubmit()"
+                class="space-y-5 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 sm:p-8">
+                <!-- Title -->
+                <div>
+                    <label for="title" class="mb-1.5 block text-sm font-medium text-zinc-300">Title *</label>
+                    <input id="title" type="text" formControlName="title" placeholder="e.g. iPhone 14 Pro 256GB"
+                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                    @if (form.controls.title.touched && form.controls.title.invalid) {
+                    <p class="mt-1 text-xs text-red-400">Title must be at least 3 characters.</p>
+                    }
+                </div>
+
+                <!-- Category, Condition & Status -->
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    <div>
+                        <label for="categoryId" class="mb-1.5 block text-sm font-medium text-zinc-300">Category *</label>
+                        <select id="categoryId" formControlName="categoryId"
+                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition focus:border-zinc-500">
+                            @for (cat of categories(); track cat.id) {
+                            <option [value]="cat.id">{{ cat.name }}</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="condition" class="mb-1.5 block text-sm font-medium text-zinc-300">Condition *</label>
+                        <select id="condition" formControlName="condition"
+                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition focus:border-zinc-500">
+                            <option value="NEW">New</option>
+                            <option value="USED">Used</option>
+                            <option value="REFURBISHED">Refurbished</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="status" class="mb-1.5 block text-sm font-medium text-zinc-300">Status *</label>
+                        <select id="status" formControlName="status"
+                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition focus:border-zinc-500">
+                            <option value="ACTIVE">Active</option>
+                            <option value="INACTIVE">Inactive</option>
+                            <option value="SOLD">Sold</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Price -->
+                <div>
+                    <label for="price" class="mb-1.5 block text-sm font-medium text-zinc-300">Price (BAM) *</label>
+                    <input id="price" type="number" min="1" step="any" formControlName="price" placeholder="0"
+                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                    @if (form.controls.price.touched && form.controls.price.invalid) {
+                    <p class="mt-1 text-xs text-red-400">Enter a valid price greater than 0.</p>
+                    }
+                </div>
+
+                <!-- Description -->
+                <div>
+                    <label for="description" class="mb-1.5 block text-sm font-medium text-zinc-300">Description</label>
+                    <textarea id="description" rows="4" formControlName="description"
+                        placeholder="Describe condition, accessories, warranty..."
+                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500"></textarea>
+                </div>
+
+                <!-- Location -->
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label for="country" class="mb-1.5 block text-sm font-medium text-zinc-300">Country *</label>
+                        <select id="country" formControlName="country"
+                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition focus:border-zinc-500">
+                            @for (c of countries; track c.isoCode) {
+                            <option [value]="c.name">{{ c.name }}</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="city" class="mb-1.5 block text-sm font-medium text-zinc-300">City *</label>
+                        <select id="city" formControlName="city"
+                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition focus:border-zinc-500">
+                            @for (city of availableCities(); track city.name + city.stateCode) {
+                            <option [value]="city.name">{{ city.name }}</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Photos upload -->
+                <div>
+                    <label class="mb-1.5 block text-sm font-medium text-zinc-300">Photos</label>
+
+                    <label
+                        class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-zinc-700 bg-zinc-950 px-4 py-3 text-sm text-zinc-300 transition hover:border-zinc-500 hover:text-white">
+                        {{ uploadingImage() ? 'Uploading...' : '+ Add photos' }}
+                        <input type="file" accept="image/*" multiple class="hidden"
+                            (change)="onListingImageSelected($event)" [disabled]="uploadingImage()" />
+                    </label>
+
+                    @if (uploadError()) {
+                    <p class="mt-2 text-sm text-red-400">{{ uploadError() }}</p>
+                    }
+
+                    @if (imageUrls().length > 0) {
+                    <div class="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4">
+                        @for (url of imageUrls(); track url; let i = $index) {
+                        <div class="group relative overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
+                            <img [src]="url" alt="Listing photo" class="aspect-square w-full object-cover" />
+                            @if (i === 0) {
+                            <span
+                                class="absolute left-1.5 top-1.5 rounded bg-zinc-950/80 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                                Main
+                            </span>
+                            }
+                            <button type="button" (click)="removeImage(i)"
+                                class="absolute right-1.5 top-1.5 rounded-full bg-zinc-950/80 px-1.5 py-0.5 text-xs text-white transition hover:bg-red-600">
+                                ✕
+                            </button>
+                        </div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                <!-- Submit -->
+                <div class="pt-2">
+                    <button type="submit" [disabled]="submitting() || uploadingImage()"
+                        class="w-full cursor-pointer rounded-xl bg-white px-6 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50">
+                        {{ submitting() ? 'Saving changes...' : 'Save changes' }}
+                    </button>
+                </div>
+            </form>
+        }
+    </div>
+</main>

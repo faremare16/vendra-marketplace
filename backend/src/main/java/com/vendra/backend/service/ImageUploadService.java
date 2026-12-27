@@ -60,4 +60,37 @@ public class ImageUploadService {
             throw new RuntimeException("Failed to upload image", e);
         }
     }
+
+    public void deleteImage(String imageUrl){
+        if(imageUrl==null || imageUrl.isEmpty()){
+            return;
+        }
+
+        String publicPrefix=supabaseUrl+"/storage/v1/object/public/"+bucket+"/";
+        String directPrefix=supabaseUrl+"/storage/v1/object/"+bucket+"/";
+
+        String objectPath;
+        if(imageUrl.startsWith(publicPrefix)){
+            objectPath=imageUrl.substring(publicPrefix.length());
+        }else if(imageUrl.startsWith(directPrefix)){
+            objectPath=imageUrl.substring(directPrefix.length());
+        }else{
+            // if its something else cant delete it just return
+            return;
+        }
+
+        String deleteUrl=supabaseUrl+"/storage/v1/object/"+bucket+"/"+objectPath;
+
+        try{
+            restClient.delete()
+                    .uri(deleteUrl)
+                    .header("Authorization", "Bearer " + serviceRoleKey)
+                    .header("apikey", serviceRoleKey)
+                    .retrieve()
+                    .toBodilessEntity();
+        }catch(Exception e){
+            // we dont want to throw an exception here because it might be a non-critical operation, just log it
+            System.out.println("Warning: failed to delete image at "+imageUrl+" due to: "+e.getMessage());
+        }
+    }
 }
