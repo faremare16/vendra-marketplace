@@ -16,6 +16,11 @@ export class ListingService {
         return this.http.get<PageResponse<ListingSummaryResponse>>(this.apiUrl, { params });
     }
 
+    getByCategory(categoryId: number, page=0, size=20): Observable<PageResponse<ListingSummaryResponse>> {
+        const params=new HttpParams().set('page', page).set('size', size);
+        return this.http.get<PageResponse<ListingSummaryResponse>>(`${this.apiUrl}/category/${categoryId}`, { params });
+    }
+
     getByUser(userId: number, page=0, size=20): Observable<PageResponse<ListingSummaryResponse>> {
         const params=new HttpParams().set('page', page).set('size', size);
         return this.http.get<PageResponse<ListingSummaryResponse>>(`${this.apiUrl}/user/${userId}`, { params });

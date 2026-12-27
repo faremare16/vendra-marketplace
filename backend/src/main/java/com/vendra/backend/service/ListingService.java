@@ -34,6 +34,13 @@ public class ListingService {
                 .map(this::mapToListingSummaryResponse);
     }
 
+    @Transactional
+    public Page<ListingSummaryResponse> getActiveListingsByCategory(Long categoryId, Pageable pageable) {
+        return listingRepository
+                .findByCategoryIdAndStatus(categoryId, Listing.ListingStatus.ACTIVE, pageable)
+                .map(this::mapToListingSummaryResponse);
+    }
+
     @Transactional(readOnly=true)
     public Page<ListingSummaryResponse> getListingsByUser(Long userId, Pageable pageable) {
         return listingRepository.findByUserId(userId, pageable)

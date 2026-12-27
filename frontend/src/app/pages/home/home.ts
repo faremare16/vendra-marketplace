@@ -19,6 +19,7 @@ export class Home implements OnInit{
 
   listings=signal<ListingSummaryResponse[]>([]);
   categories=signal<CategoryResponse[]>([]);
+  selectedCategoryId=signal<number | null>(null);
   loading=signal<boolean>(true);
   error=signal<string | null>(null);
 
@@ -27,8 +28,19 @@ export class Home implements OnInit{
     this.loadListings();
   }
 
-  private loadCategories(): void{
-    this.categoryService.getAll().subscribe({
+  selectCategory(categoryId: number | null): void{
+    this.selectedCategoryId.set(categoryId);
+    this.loadListings(categoryId);
+  }
+
+  private loadCategories(categoryId: number | null=null): void{
+
+    this.loading.set(true);
+    this.error.set(null);
+    
+    const request$=categoryId===null ? this.categoryService.getAll() : this.categoryService.getByParentId(categoryId);
+
+    request$.subscribe({
       next: (categories) => {
         this.categories.set(categories);
         this.loading.set(false);
@@ -43,7 +55,7 @@ export class Home implements OnInit{
     });
   }
 
-  private loadListings(): void{
+  private loadListings(categoryId: number | null=null): void{
     this.loading.set(true);
     this.listingService.getActiveListing(0, 20).subscribe({
       next: (page) => {

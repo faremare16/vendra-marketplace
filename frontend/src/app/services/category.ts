@@ -19,6 +19,10 @@ export class CategoryService {
         return this.http.get<CategoryResponse>(`${this.apiUrl}/${id}`);
     }
 
+    getByParentId(parentId: number): Observable<CategoryResponse[]>{
+        return this.http.get<CategoryResponse[]>(`${this.apiUrl}/parent/${parentId}`);
+    }
+
     getBySlug(slug: string): Observable<CategoryResponse>{
         return this.http.get<CategoryResponse>(`${this.apiUrl}/slug/${slug}`);
     }
