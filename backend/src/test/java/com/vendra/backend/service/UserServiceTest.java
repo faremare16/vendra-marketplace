@@ -66,12 +66,12 @@ public class UserServiceTest {
     void deleteUser_shouldThrowBadRequest_whenUserIsNeitherOwnerNorAdmin() {
         User owner = User.builder().id(1L).username("faruk").build();
         Role userRole = Role.builder().id(2L).name("USER").build();
-        User otherUser = User.builder().id(2L).username("nekiDrugi").role(userRole).build();
+        User otherUser = User.builder().id(2L).username("someUser").role(userRole).build();
 
         when(userRepository.findById(1L)).thenReturn(Optional.of(owner));
-        when(userRepository.findByUsername("nekiDrugi")).thenReturn(Optional.of(otherUser));
+        when(userRepository.findByUsername("someUser")).thenReturn(Optional.of(otherUser));
 
-        assertThrows(BadRequestException.class, () -> userService.deleteUser(1L, "nekiDrugi"));
+        assertThrows(BadRequestException.class, () -> userService.deleteUser(1L, "someUser"));
         verify(userRepository, never()).delete(any());
         verify(imageUploadService, never()).deleteImage(any());
     }
