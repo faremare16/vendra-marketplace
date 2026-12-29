@@ -42,7 +42,7 @@
                 <label for="password" class="mb-1.5 block text-sm font-medium text-zinc-300">Password *</label>
                 <input id="password" type="password" formControlName="password" placeholder="Minimum 6 characters"
                     class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
-                @if (form.controls.password.touched && form.controls.email.hasError('required')) {
+                @if (form.controls.password.touched && form.controls.password.hasError('required')) {
                         <p class="mt-1 text-sm text-red-400">You must have an password</p>
                 }
             </div>
