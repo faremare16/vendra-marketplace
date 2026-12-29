@@ -48,7 +48,13 @@ public class UserService {
         User user=userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: "+id));
 
-        if(!user.getUsername().equals(authenticatedUsername)){
+        User currentUser=userRepository.findByUsername(authenticatedUsername)
+                .orElseThrow(() -> new ResourceNotFoundException("Authenticated user not found with username: "+authenticatedUsername));
+
+        boolean isOwner=user.getUsername().equals(authenticatedUsername);
+        boolean isAdmin=currentUser.getRole()!=null && currentUser.getRole().getName().equals("ADMIN");
+
+        if(!isOwner && !isAdmin){
             throw new BadRequestException("You are not authorized to update this profile.");
         }
 
@@ -85,16 +91,22 @@ public class UserService {
 
     @Transactional
     public void deleteUser(Long id, String authenticatedUsername){
-        User user=userRepository.findById(id)
+        User targetUser=userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: "+id));
 
-        if(!user.getUsername().equals(authenticatedUsername)){
+        User currentUser=userRepository.findByUsername(authenticatedUsername)
+                .orElseThrow(() -> new ResourceNotFoundException("Authenticated user not found with username: "+authenticatedUsername));
+
+        boolean isOwner=targetUser.getUsername().equals(authenticatedUsername);
+        boolean isAdmin=currentUser.getRole()!=null && currentUser.getRole().getName().equals("ADMIN");
+
+        if(!isOwner && !isAdmin){
             throw new BadRequestException("You are not authorized to delete this profile.");
         }
 
-        imageUploadService.deleteImage(user.getImageUrl());
+        imageUploadService.deleteImage(targetUser.getImageUrl());
 
-        userRepository.delete(user);
+        userRepository.delete(targetUser);
     }
 
 
