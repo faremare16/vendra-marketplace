@@ -7,6 +7,7 @@ import com.vendra.backend.exception.BadRequestException;
 import com.vendra.backend.exception.ResourceNotFoundException;
 import com.vendra.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -55,7 +56,7 @@ public class UserService {
         boolean isAdmin=currentUser.getRole()!=null && currentUser.getRole().getName().equals("ADMIN");
 
         if(!isOwner && !isAdmin){
-            throw new BadRequestException("You are not authorized to update this profile.");
+            throw new AccessDeniedException("You are not authorized to update this profile.");
         }
 
         if(!user.getUsername().equals(userRequest.username())){
@@ -90,7 +91,7 @@ public class UserService {
     }
 
     @Transactional
-    public void deleteUser(Long id, String authenticatedUsername){
+    public void deleteUser(Long id, String authenticatedUsername) {
         User targetUser=userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: "+id));
 
@@ -101,14 +102,13 @@ public class UserService {
         boolean isAdmin=currentUser.getRole()!=null && currentUser.getRole().getName().equals("ADMIN");
 
         if(!isOwner && !isAdmin){
-            throw new BadRequestException("You are not authorized to delete this profile.");
+            throw new AccessDeniedException("You are not authorized to delete this profile.");
         }
 
         imageUploadService.deleteImage(targetUser.getImageUrl());
 
         userRepository.delete(targetUser);
     }
-
 
     private UserResponse mapToUserResponse(User user){
         return new UserResponse(

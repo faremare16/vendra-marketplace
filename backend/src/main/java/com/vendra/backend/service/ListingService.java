@@ -14,6 +14,7 @@ import com.vendra.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -134,7 +135,7 @@ public class ListingService {
                 .orElseThrow(() -> new ResourceNotFoundException("Listing not found with id: " + id));
 
         if(!listing.getUser().getUsername().equals(username)) {
-            throw new BadRequestException("You are not authorized to update this listing.");
+            throw new AccessDeniedException("You are not authorized to update this listing.");
         }
 
         Category category=categoryRepository.findById(request.categoryId())
@@ -184,7 +185,7 @@ public class ListingService {
                 .orElseThrow(() -> new ResourceNotFoundException("Listing not found with id: " + id));
 
         if(!listing.getUser().getUsername().equals(username)) {
-            throw new BadRequestException("You are not authorized to delete this listing.");
+            throw new AccessDeniedException("You are not authorized to delete this listing.");
         }
 
         List<ListingImage> images=listingImageRepository.findByListing_IdOrderBySortOrderAsc(id);
@@ -203,7 +204,7 @@ public class ListingService {
                 .orElseThrow(() -> new ResourceNotFoundException("Listing not found with id: " + listingId));
 
         if (!listing.getUser().getUsername().equals(username)) {
-            throw new BadRequestException("You are not authorized to add images to this listing.");
+            throw new AccessDeniedException("You are not authorized to add images to this listing.");
         }
 
         List<ListingImage> existingImages = listingImageRepository.findByListing_IdOrderBySortOrderAsc(listingId);
@@ -239,7 +240,7 @@ public class ListingService {
                 .orElseThrow(() -> new ResourceNotFoundException("Listing not found with id: " + listingId));
 
         if (!listing.getUser().getUsername().equals(username)) {
-            throw new BadRequestException("You are not authorized to delete images from this listing.");
+            throw new AccessDeniedException("You are not authorized to delete images from this listing.");
         }
 
         ListingImage image = listingImageRepository.findById(imageId)

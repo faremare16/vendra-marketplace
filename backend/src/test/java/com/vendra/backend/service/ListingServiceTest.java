@@ -3,7 +3,6 @@ package com.vendra.backend.service;
 import com.vendra.backend.dto.listing.UpdateListingRequest;
 import com.vendra.backend.entity.Listing;
 import com.vendra.backend.entity.User;
-import com.vendra.backend.exception.BadRequestException;
 import com.vendra.backend.exception.ResourceNotFoundException;
 import com.vendra.backend.repository.CategoryRepository;
 import com.vendra.backend.repository.ListingImageRepository;
@@ -14,6 +13,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.access.AccessDeniedException;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -56,14 +56,15 @@ public class ListingServiceTest {
     }
 
     @Test
-    void deleteListing_shouldThrowBadRequestException_whenUserIsNotOwner() {
+    void deleteListing_shouldThrowAccessDeniedException_whenUserIsNotOwner() {
         User owner=User.builder().id(1L).username("faruk").build();
         Listing listing=Listing.builder().id(10L).user(owner).build();
 
         when(listingRepository.findById(10L)).thenReturn(Optional.of(listing));
 
-        BadRequestException ex = assertThrows(
-                BadRequestException.class, () -> listingService.deleteListing(10L, "john")
+
+        AccessDeniedException ex = assertThrows(
+                AccessDeniedException.class, () -> listingService.deleteListing(10L, "john")
         );
         assertEquals("You are not authorized to delete this listing.", ex.getMessage());
 
@@ -72,7 +73,7 @@ public class ListingServiceTest {
     }
 
     @Test
-    void updateListing_shouldThrowBadRequestException_whenUserIsNotOwner() {
+    void updateListing_shouldThrowAccessDeniedException_whenUserIsNotOwner() {
         User owner=User.builder().id(1L).username("faruk").build();
         Listing listing=Listing.builder().id(10L).user(owner).build();
 
@@ -90,8 +91,9 @@ public class ListingServiceTest {
 
         when(listingRepository.findById(10L)).thenReturn(Optional.of(listing));
 
-        BadRequestException ex= assertThrows(
-                BadRequestException.class, () -> listingService.updateListing(10L, request, "john")
+
+        AccessDeniedException ex= assertThrows(
+                AccessDeniedException.class, () -> listingService.updateListing(10L, request, "john")
         );
         assertEquals("You are not authorized to update this listing.", ex.getMessage());
 

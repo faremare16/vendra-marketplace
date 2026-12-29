@@ -2,7 +2,6 @@ package com.vendra.backend.service;
 
 import com.vendra.backend.entity.Role;
 import com.vendra.backend.entity.User;
-import com.vendra.backend.exception.BadRequestException;
 import com.vendra.backend.exception.ResourceNotFoundException;
 import com.vendra.backend.repository.UserRepository;
 import org.junit.jupiter.api.Test;
@@ -10,6 +9,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.access.AccessDeniedException;
 
 import java.util.Optional;
 
@@ -71,7 +71,7 @@ public class UserServiceTest {
         when(userRepository.findById(1L)).thenReturn(Optional.of(owner));
         when(userRepository.findByUsername("someUser")).thenReturn(Optional.of(otherUser));
 
-        assertThrows(BadRequestException.class, () -> userService.deleteUser(1L, "someUser"));
+        assertThrows(AccessDeniedException.class, () -> userService.deleteUser(1L, "someUser"));
         verify(userRepository, never()).delete(any());
         verify(imageUploadService, never()).deleteImage(any());
     }
