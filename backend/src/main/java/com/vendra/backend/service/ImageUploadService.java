@@ -7,6 +7,7 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.Set;
 import java.util.UUID;
 
 @Service
@@ -16,6 +17,8 @@ public class ImageUploadService {
     private final String supabaseUrl;
     private final String serviceRoleKey;
     private final String bucket;
+
+    private static final Set<String> ALLOWED_FOLDERS=Set.of("listings", "listing", "avatars", "avatar", "users");
 
     public ImageUploadService(
             @Value("${supabase.url}") String supabaseUrl,
@@ -28,8 +31,8 @@ public class ImageUploadService {
     }
 
     public String uploadImage(MultipartFile file, String folder){
-        if(file==null || file.isEmpty()){
-            throw new IllegalArgumentException("Image file must not be null or empty");
+        if (folder == null || !ALLOWED_FOLDERS.contains(folder.toLowerCase())) {
+            throw new IllegalArgumentException("Invalid upload folder.");
         }
 
         String originalName=file.getOriginalFilename() != null ? file.getOriginalFilename() : "image.jpg";
