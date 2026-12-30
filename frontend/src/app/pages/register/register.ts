@@ -3,7 +3,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth';
-import { City, Country, ICity, ICountry } from 'country-state-city';
+import { LocationService, Country, City } from '../../services/location';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
@@ -14,13 +14,14 @@ import { City, Country, ICity, ICountry } from 'country-state-city';
 export class Register implements OnInit {
   private fb=inject(FormBuilder);
   private authService=inject(AuthService);
+  private locationService=inject(LocationService);
   private router=inject(Router);
 
   loading=signal(false);
   error=signal<string | null>(null);
 
-  countries: ICountry[] = Country.getAllCountries();
-  availableCities=signal<ICity[]>([]);
+  countries = signal<Country[]>([]);
+  availableCities = signal<City[]>([]);
 
   form=this.fb.nonNullable.group({
     username: ['', [Validators.required, Validators.minLength(3)]],
@@ -41,16 +42,25 @@ export class Register implements OnInit {
   }
 
   private updateCities(countryName: string): void {
-    const match = this.countries.find((c) => c.name === countryName);
-    const cities = match ? City.getCitiesOfCountry(match.isoCode) ?? [] : [];
-    this.availableCities.set(cities);
-
-    const currentCity = this.form.controls.city.value;
-    if (cities.length > 0 && !cities.some((city) => city.name === currentCity)) {
-      this.form.patchValue({ city: cities[0].name });
-    } else if (cities.length === 0) {
+    const match = this.countries().find((c) => c.name === countryName);
+    if (!match) {
+      this.availableCities.set([]);
       this.form.patchValue({ city: '' });
+      return;
     }
+
+    this.locationService.getCitiesByCountry(match.id).subscribe({
+      next: (cities) => {
+        this.availableCities.set(cities);
+        const currentCity = this.form.controls.city.value;
+        if (cities.length > 0 && !cities.some((city) => city.name === currentCity)) {
+          this.form.patchValue({ city: cities[0].name });
+        } else if (cities.length === 0) {
+          this.form.patchValue({ city: '' });
+        }
+      },
+      error: (err) => console.error('Failed to load cities', err)
+    });
   }
 
   onSubmit(): void{

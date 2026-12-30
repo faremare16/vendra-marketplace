@@ -7,7 +7,7 @@ import { ListingSummaryResponse } from '../../models/listing.model';
 import { AuthService } from '../../services/auth';
 import { UserService } from '../../services/user';
 import { ListingService } from '../../services/listing';
-import { City, Country, ICity, ICountry } from 'country-state-city';
+import { LocationService, City, Country } from '../../services/location';
 import { UploadService } from '../../services/upload';
 
 @Component({
@@ -22,6 +22,7 @@ export class Profile implements OnInit {
   private userService = inject(UserService);
   private listingService = inject(ListingService);
   private uploadService=inject(UploadService);
+  private locationService=inject(LocationService);
   private router = inject(Router);
 
   user = signal<UserResponse | null>(null);
@@ -32,8 +33,8 @@ export class Profile implements OnInit {
   listings = signal<ListingSummaryResponse[]>([]);
   loadingListings = signal(true);
 
-  countries: ICountry[] = Country.getAllCountries();
-  availableCities = signal<ICity[]>([]);
+  countries = signal<Country[]>([]);
+  availableCities = signal<City[]>([]);
 
   uploadingAvatar=false;
   avatarPreview: string | null=null;
@@ -60,16 +61,25 @@ export class Profile implements OnInit {
   }
 
   private updateCities(countryName: string, keepCity?: string | null): void {
-    const match = this.countries.find((c) => c.name === countryName);
-    const cities = match ? City.getCitiesOfCountry(match.isoCode) ?? [] : [];
-    this.availableCities.set(cities);
-
-    const targetCity=keepCity ?? this.form.controls.city.value;
-    if (cities.length > 0 && !cities.some((city) => city.name === targetCity)) {
-      this.form.patchValue({ city: cities[0].name }, { emitEvent: false });
-    } else if (cities.length === 0) {
-      this.form.patchValue({ city: '' }, { emitEvent: false });
+    const match = this.countries().find((c) => c.name === countryName);
+    if(!match){
+      this.availableCities.set([]);
+      this.form.patchValue({ city: ''});
+      return;
     }
+
+    this.locationService.getCitiesByCountry(match.id).subscribe({
+      next: (cities) => {
+        this.availableCities.set(cities);
+        const currentCity = this.form.controls.city.value;
+        if (cities.length > 0 && !cities.some((city) => city.name === currentCity)) {
+          this.form.patchValue({ city: cities[0].name });
+        } else if (cities.length === 0) {
+          this.form.patchValue({ city: '' });
+        }
+      },
+      error: (err) => console.error('Failed to load cities', err)
+    });
   }
 
   private loadProfile(): void {

@@ -5,7 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import { CategoryService } from '../../services/category';
 import { ListingService } from '../../services/listing';
 import { CategoryResponse } from '../../models/category.model';
-import { City, Country, ICity, ICountry } from 'country-state-city';
+import { LocationService, Country, City } from '../../services/location';
 import { UploadService } from '../../services/upload';
 import { finalize } from 'rxjs';
 
@@ -19,6 +19,7 @@ export class CreateListing implements OnInit {
   private fb = inject(FormBuilder);
   private categoryService = inject(CategoryService);
   private listingService = inject(ListingService);
+  private locationService=inject(LocationService);
   private uploadService = inject(UploadService);
   private router = inject(Router);
 
@@ -26,8 +27,8 @@ export class CreateListing implements OnInit {
   loadingCategories = signal(true);
   submitting = signal(false);
   error = signal<string | null>(null);
-  countries: ICountry[] = Country.getAllCountries();
-  availableCities = signal<ICity[]>([]);
+  countries=signal<Country[]>([]);
+  availableCities = signal<City[]>([]);
 
   uploadingImage = signal(false);
   pendingUploads=signal(0);
@@ -103,16 +104,25 @@ export class CreateListing implements OnInit {
   }
 
   private updateCities(countryName: string): void {
-    const match = this.countries.find((c) => c.name === countryName);
-    const cities = match ? City.getCitiesOfCountry(match.isoCode) ?? [] : [];
-    this.availableCities.set(cities);
-
-    const currentCity = this.form.controls.city.value;
-    if (cities.length > 0 && !cities.some((city) => city.name === currentCity)) {
-      this.form.patchValue({ city: cities[0].name });
-    } else if (cities.length === 0) {
-      this.form.patchValue({ city: '' });
+    const match = this.countries().find((c) => c.name === countryName);
+    if(!match){
+      this.availableCities.set([]);
+      this.form.patchValue({ city: ''});
+      return;
     }
+
+    this.locationService.getCitiesByCountry(match.id).subscribe({
+      next: (cities) => {
+        this.availableCities.set(cities);
+        const currentCity = this.form.controls.city.value;
+        if (cities.length > 0 && !cities.some((city) => city.name === currentCity)) {
+          this.form.patchValue({ city: cities[0].name });
+        } else if (cities.length === 0) {
+          this.form.patchValue({ city: '' });
+        }
+      },
+      error: (err) => console.error('Failed to load cities', err)
+    });
   }
 
   onSubmit(): void {
