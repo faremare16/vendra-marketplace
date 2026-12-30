@@ -2,6 +2,7 @@ package com.vendra.backend.service;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.multipart.MultipartFile;
@@ -9,6 +10,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.util.Set;
 import java.util.UUID;
+
 
 @Service
 public class ImageUploadService {
@@ -30,7 +32,7 @@ public class ImageUploadService {
         this.bucket=bucket;
     }
 
-    public String uploadImage(MultipartFile file, String folder){
+    public String uploadImage(MultipartFile file, String folder, Long userId){
         if (folder == null || !ALLOWED_FOLDERS.contains(folder.toLowerCase())) {
             throw new IllegalArgumentException("Invalid upload folder.");
         }
@@ -40,7 +42,7 @@ public class ImageUploadService {
                 ? originalName.substring(originalName.lastIndexOf("."))
                 : ".jpg";
 
-        String objectPath=folder+"/"+ UUID.randomUUID()+extension;
+        String objectPath = folder + "/" + userId + "/"+ UUID.randomUUID() + extension;
         String uploadUrl=supabaseUrl+"/storage/v1/object/"+bucket+"/"+objectPath;
 
         String contentType=file.getContentType() != null
@@ -64,7 +66,7 @@ public class ImageUploadService {
         }
     }
 
-    public void deleteImage(String imageUrl){
+    public void deleteImage(String imageUrl, Long currentUserId, boolean isAdmin) throws AccessDeniedException {
         if(imageUrl==null || imageUrl.isEmpty()){
             return;
         }
@@ -80,6 +82,15 @@ public class ImageUploadService {
         }else{
             // if its something else cant delete it just return
             return;
+        }
+
+        if(objectPath.startsWith("..")){
+            throw new AccessDeniedException("Invalid image path");
+        }
+
+        String expectedUserSegment="/"+currentUserId+"/";
+        if(!isAdmin && !objectPath.contains(expectedUserSegment)){
+            throw new AccessDeniedException("You do not have permission to delete this image");
         }
 
         String deleteUrl=supabaseUrl+"/storage/v1/object/"+bucket+"/"+objectPath;

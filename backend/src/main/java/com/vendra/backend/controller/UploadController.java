@@ -20,8 +20,9 @@ public class UploadController {
     @PostMapping("/image")
     public ResponseEntity<Map<String, String>> uploadImage(
             @RequestParam("file") MultipartFile file,
-            @RequestParam(value = "folder", defaultValue = "listings") String folder) {
-        String imageUrl = imageUploadService.uploadImage(file, folder);
+            @RequestParam(value = "folder", defaultValue = "listings") String folder,
+            @RequestParam("userId") Long userId) {
+        String imageUrl = imageUploadService.uploadImage(file, folder, userId);
         return ResponseEntity.ok(Map.of("url", imageUrl));
     }
 }

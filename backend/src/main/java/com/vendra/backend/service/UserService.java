@@ -74,7 +74,7 @@ public class UserService {
         String oldAvatarUrl = user.getImageUrl();
         String newAvatarUrl = userRequest.avatarUrl();
         if(oldAvatarUrl!=null && !oldAvatarUrl.isBlank() && !oldAvatarUrl.equals(newAvatarUrl)){
-            imageUploadService.deleteImage(oldAvatarUrl);
+            imageUploadService.deleteImage(oldAvatarUrl, user.getId(), isAdmin);
         }
 
         user.setUsername(userRequest.username());
@@ -105,7 +105,7 @@ public class UserService {
             throw new AccessDeniedException("You are not authorized to delete this profile.");
         }
 
-        imageUploadService.deleteImage(targetUser.getImageUrl());
+        imageUploadService.deleteImage(targetUser.getImageUrl(), targetUser.getId(), isAdmin);
 
         userRepository.delete(targetUser);
     }

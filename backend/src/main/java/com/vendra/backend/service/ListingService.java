@@ -158,9 +158,11 @@ public class ListingService {
 
         List<ListingImage> oldImages=listingImageRepository.findByListing_IdOrderBySortOrderAsc(id);
 
+        boolean isAdmin=listing.getUser().getRole()!=null && "ADMIN".equals(listing.getUser().getRole().getName());
+
         for(ListingImage oldImage:oldImages){
             if(!newImageUrls.contains(oldImage.getImageUrl())){
-                imageUploadService.deleteImage(oldImage.getImageUrl());
+                imageUploadService.deleteImage(oldImage.getImageUrl(), listing.getUser().getId(), isAdmin);
             }
         }
 
@@ -190,8 +192,10 @@ public class ListingService {
 
         List<ListingImage> images=listingImageRepository.findByListing_IdOrderBySortOrderAsc(id);
 
+        boolean isAdmin=listing.getUser().getRole()!=null && "ADMIN".equals(listing.getUser().getRole().getName());
+
         for(ListingImage image:images){
-            imageUploadService.deleteImage(image.getImageUrl());
+            imageUploadService.deleteImage(image.getImageUrl(), listing.getUser().getId(), isAdmin);
         }
 
         listingImageRepository.deleteAll(images);
@@ -258,8 +262,10 @@ public class ListingService {
                 .filter(img -> !img.getId().equals(imageId))
                 .toList();
 
+        boolean isAdmin=listing.getUser().getRole()!=null && "ADMIN".equals(listing.getUser().getRole().getName());
+
         listingImageRepository.delete(image);
-        imageUploadService.deleteImage(image.getImageUrl());
+        imageUploadService.deleteImage(image.getImageUrl(), listing.getUser().getId(), isAdmin);
 
         if(isPrimary && !remainingImage.isEmpty()){
             ListingImage newPrimaryImage=remainingImage.get(0);
