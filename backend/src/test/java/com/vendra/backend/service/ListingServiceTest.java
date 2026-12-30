@@ -2,6 +2,7 @@ package com.vendra.backend.service;
 
 import com.vendra.backend.dto.listing.UpdateListingRequest;
 import com.vendra.backend.entity.Listing;
+import com.vendra.backend.entity.ListingImage;
 import com.vendra.backend.entity.User;
 import com.vendra.backend.exception.ResourceNotFoundException;
 import com.vendra.backend.repository.CategoryRepository;
@@ -69,7 +70,7 @@ public class ListingServiceTest {
         assertEquals("You are not authorized to delete this listing.", ex.getMessage());
 
         verify(listingRepository, never()).delete(any());
-        verify(imageUploadService, never()).deleteImage(any());
+        verify(imageUploadService, never()).deleteImage(anyString(), anyLong(), anyBoolean());
     }
 
     @Test
@@ -98,7 +99,7 @@ public class ListingServiceTest {
         assertEquals("You are not authorized to update this listing.", ex.getMessage());
 
         verify(listingRepository, never()).save(any());
-        verify(imageUploadService, never()).deleteImage(any());
+        verify(imageUploadService, never()).deleteImage(anyString(), anyLong(), anyBoolean());
     }
 
     @Test
@@ -111,6 +112,8 @@ public class ListingServiceTest {
 
         listingService.deleteListing(10L, "faruk");
 
+        ListingImage image = new ListingImage();
+        image.setImageUrl("https://example.com/listings/1/test.jpg");
         verify(listingRepository, times(1)).delete(listing);
     }
 

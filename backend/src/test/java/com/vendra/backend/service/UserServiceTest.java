@@ -73,6 +73,6 @@ public class UserServiceTest {
 
         assertThrows(AccessDeniedException.class, () -> userService.deleteUser(1L, "someUser"));
         verify(userRepository, never()).delete(any());
-        verify(imageUploadService, never()).deleteImage(any());
+        verify(imageUploadService, never()).deleteImage(anyString(), anyLong(), anyBoolean());
     }
 }
