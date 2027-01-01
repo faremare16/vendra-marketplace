@@ -1,5 +1,8 @@
-<main class="flex min-h-[calc(100vh-69px)] items-center justify-center bg-zinc-950 px-4 py-12">
-    <div class="w-full max-w-lg rounded-2xl border border-zinc-800 bg-zinc-900 p-8 shadow-xl">
+<main class="relative flex min-h-[calc(100vh-69px)] items-center justify-center overflow-hidden bg-black px-4 py-12">
+    <!-- Subtle ambient glow -->
+    <div class="pointer-events-none absolute -top-24 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-white/[0.04] blur-3xl"></div>
+
+    <div class="relative w-full max-w-lg rounded-2xl border border-zinc-800/80 bg-zinc-950/90 p-8 shadow-2xl backdrop-blur-sm transition-all duration-300">
         <!-- Header -->
         <div class="mb-8 text-center">
             <h1 class="text-2xl font-bold tracking-tight text-white">Create an account</h1>
@@ -8,8 +11,11 @@
 
         <!-- Error alert -->
         @if (error()) {
-        <div class="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
-            {{ error() }}
+        <div class="mb-5 flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300 transition-all duration-200">
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M18 10A8 8 0 112 10a8 8 0 0116 0zm-8-4a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 6zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+            </svg>
+            <span>{{ error() }}</span>
         </div>
         }
 
@@ -18,22 +24,25 @@
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                     <label for="username" class="mb-1.5 block text-sm font-medium text-zinc-300">Username *</label>
-                    <input id="username" type="text" formControlName="username"
-                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                    <input id="username" type="text" formControlName="username" placeholder="faremare"
+                        class="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 text-sm text-zinc-100 outline-none transition-all duration-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:ring-2 focus:ring-white/10" />
                     @if (form.controls.username.touched && form.controls.username.hasError('required')){
-                    <p class="mt-1 text-sm text-red-400">You must have an username</p>
+                    <p class="mt-1 text-xs text-red-400">Username is required</p>
+                    }
+                    @if (form.controls.username.touched && form.controls.username.hasError('minlength')){
+                    <p class="mt-1 text-xs text-red-400">Minimum 3 characters</p>
                     }
                 </div>
 
                 <div>
                     <label for="email" class="mb-1.5 block text-sm font-medium text-zinc-300">Email *</label>
                     <input id="email" type="email" formControlName="email" placeholder="you@example.com"
-                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
-                    @if(form.controls.email.touched && form.controls.email.hasError('required')){
-                    <p class="mt-1 text-sm text-red-400">You must have an email</p>
+                        class="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 text-sm text-zinc-100 outline-none transition-all duration-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:ring-2 focus:ring-white/10" />
+                    @if (form.controls.email.touched && form.controls.email.hasError('required')){
+                    <p class="mt-1 text-xs text-red-400">Email is required</p>
                     }
                     @if (form.controls.email.touched && form.controls.email.hasError('email')) {
-                    <p class="mt-1 text-sm text-red-400">Enter a valid email address</p>
+                    <p class="mt-1 text-xs text-red-400">Enter a valid email address</p>
                     }
                 </div>
             </div>
@@ -41,9 +50,12 @@
             <div>
                 <label for="password" class="mb-1.5 block text-sm font-medium text-zinc-300">Password *</label>
                 <input id="password" type="password" formControlName="password" placeholder="Minimum 6 characters"
-                    class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                    class="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 text-sm text-zinc-100 outline-none transition-all duration-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:ring-2 focus:ring-white/10" />
                 @if (form.controls.password.touched && form.controls.password.hasError('required')) {
-                <p class="mt-1 text-sm text-red-400">You must have an password</p>
+                <p class="mt-1 text-xs text-red-400">Password is required</p>
+                }
+                @if (form.controls.password.touched && form.controls.password.hasError('minlength')) {
+                <p class="mt-1 text-xs text-red-400">Minimum 6 characters</p>
                 }
             </div>
 
@@ -51,28 +63,28 @@
                 <div>
                     <label for="firstName" class="mb-1.5 block text-sm font-medium text-zinc-300">First name</label>
                     <input id="firstName" type="text" formControlName="firstName" placeholder="Muamer"
-                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                        class="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 text-sm text-zinc-100 outline-none transition-all duration-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:ring-2 focus:ring-white/10" />
                 </div>
 
                 <div>
                     <label for="lastName" class="mb-1.5 block text-sm font-medium text-zinc-300">Last name</label>
                     <input id="lastName" type="text" formControlName="lastName" placeholder="Šuman"
-                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                        class="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 text-sm text-zinc-100 outline-none transition-all duration-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:ring-2 focus:ring-white/10" />
                 </div>
             </div>
 
             <div>
-                <label for="phoneNumber" class="block text-sm font-medium text-zinc-300 mb-1.5">
+                <label for="phoneNumber" class="mb-1.5 block text-sm font-medium text-zinc-300">
                     Phone number
                 </label>
                 <input id="phoneNumber" type="tel" formControlName="phoneNumber" placeholder="+387 61 123 456"
-                    class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-zinc-500 focus:outline-none" />
+                    class="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 text-sm text-zinc-100 outline-none transition-all duration-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:ring-2 focus:ring-white/10" />
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <!-- Country -->
                 <div class="relative">
-                    <label for="country" class="block text-sm font-medium text-zinc-300 mb-1.5">
+                    <label for="country" class="mb-1.5 block text-sm font-medium text-zinc-300">
                         Country *
                     </label>
                     <div class="relative">
@@ -80,19 +92,19 @@
                             (focus)="showCountryDropdown.set(true); countrySearch.set('')"
                             (input)="countrySearch.set($any($event.target).value); showCountryDropdown.set(true)"
                             (blur)="showCountryDropdown.set(false)" placeholder="Search country..." autocomplete="off"
-                            class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 pr-8 text-sm text-white placeholder-zinc-500 focus:border-zinc-500 focus:outline-none" />
-                        <span
-                            class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-zinc-400">
-                            ▼
-                        </span>
+                            class="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 pr-9 text-sm text-zinc-100 outline-none transition-all duration-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:ring-2 focus:ring-white/10" />
+                        <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 transition-transform duration-200"
+                            [class.rotate-180]="showCountryDropdown()" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                        </svg>
                     </div>
 
                     @if (showCountryDropdown() && filteredCountries().length > 0) {
                     <ul
-                        class="absolute z-50 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-zinc-800 bg-zinc-950 py-1 shadow-xl">
+                        class="absolute z-50 mt-1.5 max-h-56 w-full overflow-y-auto rounded-xl border border-zinc-800 bg-zinc-950 py-1 shadow-2xl">
                         @for (c of filteredCountries(); track c.id) {
                         <li (mousedown)="selectCountry(c)"
-                            class="cursor-pointer px-3 py-2 text-sm text-zinc-200 hover:bg-zinc-800 hover:text-white">
+                            class="cursor-pointer px-4 py-2 text-sm text-zinc-200 transition-colors hover:bg-zinc-800 hover:text-white">
                             {{ c.name }}
                         </li>
                         }
@@ -102,26 +114,26 @@
 
                 <!-- City -->
                 <div class="relative">
-                    <label for="city" class="block text-sm font-medium text-zinc-300 mb-1.5">
+                    <label for="city" class="mb-1.5 block text-sm font-medium text-zinc-300">
                         City *
                     </label>
                     <div class="relative">
                         <input id="city" type="text" [value]="citySearch()" (focus)="showCityDropdown.set(true)"
                             (input)="citySearch.set($any($event.target).value); showCityDropdown.set(true)"
                             (blur)="showCityDropdown.set(false)" placeholder="Search city..." autocomplete="off"
-                            class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 pr-8 text-sm text-white placeholder-zinc-500 focus:border-zinc-500 focus:outline-none" />
-                        <span
-                            class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-zinc-400">
-                            ▼
-                        </span>
+                            class="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 pr-9 text-sm text-zinc-100 outline-none transition-all duration-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:ring-2 focus:ring-white/10" />
+                        <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 transition-transform duration-200"
+                            [class.rotate-180]="showCityDropdown()" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                        </svg>
                     </div>
 
                     @if (showCityDropdown() && filteredCities().length > 0) {
                     <ul
-                        class="absolute z-50 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-zinc-800 bg-zinc-950 py-1 shadow-xl">
+                        class="absolute z-50 mt-1.5 max-h-56 w-full overflow-y-auto rounded-xl border border-zinc-800 bg-zinc-950 py-1 shadow-2xl">
                         @for (city of filteredCities(); track city.id) {
                         <li (mousedown)="selectCity(city)"
-                            class="cursor-pointer px-3 py-2 text-sm text-zinc-200 hover:bg-zinc-800 hover:text-white">
+                            class="cursor-pointer px-4 py-2 text-sm text-zinc-200 transition-colors hover:bg-zinc-800 hover:text-white">
                             {{ city.name }}
                         </li>
                         }
@@ -131,15 +143,23 @@
             </div>
 
             <button type="submit" [disabled]="loading()"
-                class="mt-2 w-full cursor-pointer rounded-xl bg-white py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50">
-                {{ loading() ? 'Creating account...' : 'Create account' }}
+                class="mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-white py-2.5 text-sm font-semibold text-black transition-all duration-200 hover:bg-zinc-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60">
+                @if (loading()) {
+                <svg class="h-4 w-4 animate-spin text-black" viewBox="0 0 24 24" fill="none">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                </svg>
+                <span>Creating account...</span>
+                } @else {
+                <span>Create account</span>
+                }
             </button>
         </form>
 
         <!-- Footer link -->
         <p class="mt-6 text-center text-sm text-zinc-400">
             Already have an account?
-            <a routerLink="/login" class="font-medium text-white hover:underline">Sign in</a>
+            <a routerLink="/login" class="font-medium text-white transition hover:text-zinc-300 hover:underline">Sign in</a>
         </p>
     </div>
 </main>
