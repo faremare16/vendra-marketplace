@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { UserResponse } from '../../models/user.model';
@@ -21,9 +21,10 @@ export class Profile implements OnInit {
   private authService = inject(AuthService);
   private userService = inject(UserService);
   private listingService = inject(ListingService);
-  private uploadService=inject(UploadService);
-  private locationService=inject(LocationService);
+  private uploadService = inject(UploadService);
+  private locationService = inject(LocationService);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
 
   user = signal<UserResponse | null>(null);
   loading = signal(true);
@@ -40,54 +41,55 @@ export class Profile implements OnInit {
   showCountryDropdown = signal(false);
   showCityDropdown = signal(false);
 
-  uploadingAvatar=false;
-  avatarPreview: string | null=null;
-  uploadError='';
+  uploadingAvatar = false;
+  avatarPreview: string | null = null;
+  uploadError = '';
 
   form = this.fb.nonNullable.group({
     username: [''],
     email: [''],
     firstName: [''],
     lastName: [''],
+    phoneNumber: [''],
     city: [''],
     country: ['Bosnia and Herzegovina'],
     avatarUrl: [''],
   });
 
   ngOnInit(): void {
-    
+
     this.form.controls.country.valueChanges.subscribe((selectedCountry) => {
       this.updateCities(selectedCountry);
     });
-    
+
     this.locationService.getCountries().subscribe({
-      next: (data)=>{
+      next: (data) => {
         this.countries.set(data);
         this.loadProfile();
         this.countrySearch.set(this.form.controls.country.value);
       },
-      error:(err) =>{
+      error: (err) => {
         console.error('Failed to load countries', err);
         this.loadProfile();
       }
     });
   }
 
-  filteredCountries=computed(()=>{
-    const q=this.countrySearch().trim().toLowerCase();
+  filteredCountries = computed(() => {
+    const q = this.countrySearch().trim().toLowerCase();
     return q
-      ? this.countries().filter(c=>c.name.toLowerCase().includes(q))
+      ? this.countries().filter(c => c.name.toLowerCase().includes(q))
       : this.countries();
   })
 
-  filteredCities=computed(()=>{
-    const q=this.citySearch().trim().toLowerCase();
+  filteredCities = computed(() => {
+    const q = this.citySearch().trim().toLowerCase();
     return q
-      ? this.availableCities().filter(c=>c.name.toLowerCase().includes(q))
+      ? this.availableCities().filter(c => c.name.toLowerCase().includes(q))
       : this.availableCities();
   })
 
-  selectCountry(country: Country): void{
+  selectCountry(country: Country): void {
     this.form.patchValue({ country: country.name, city: '' });
     this.countrySearch.set(country.name);
     this.citySearch.set('');
@@ -95,7 +97,7 @@ export class Profile implements OnInit {
     this.updateCities(country.name);
   }
 
-  selectCity(city: City): void{
+  selectCity(city: City): void {
     this.form.patchValue({ city: city.name });
     this.citySearch.set(city.name);
     this.showCityDropdown.set(false);
@@ -103,9 +105,9 @@ export class Profile implements OnInit {
 
   private updateCities(countryName: string, keepCity?: string | null): void {
     const match = this.countries().find((c) => c.name === countryName);
-    if(!match){
+    if (!match) {
       this.availableCities.set([]);
-      this.form.patchValue({ city: ''});
+      this.form.patchValue({ city: '' });
       return;
     }
 
@@ -139,6 +141,7 @@ export class Profile implements OnInit {
             email: data.email ?? '',
             firstName: data.firstName ?? '',
             lastName: data.lastName ?? '',
+            phoneNumber: data.phoneNumber ?? '',
             country: userCountry,
             city: data.city ?? '',
             avatarUrl: data.avatarUrl ?? '',
@@ -169,30 +172,34 @@ export class Profile implements OnInit {
     });
   }
 
-  onAvatarSelected(event: Event): void{
-    const input=event.target as HTMLInputElement;
-    const file=input.files?.[0];
-    if(!file) return;
-    this.uploadError='';
+  onAvatarSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+    this.uploadError = '';
 
     // fast local preview before upload finishess
-    const reader=new FileReader();
-    reader.onload=()=>{
-      this.avatarPreview=reader.result as string;
+    const reader = new FileReader();
+    reader.onload = () => {
+      this.avatarPreview = reader.result as string;
     };
     reader.readAsDataURL(file);
 
-    this.uploadingAvatar=true;
-    this.uploadError='';
+    this.uploadingAvatar = true;
+    this.uploadError = '';
 
     this.uploadService.uploadImage(file, 'avatar').subscribe({
       next: (res) => {
         this.form.patchValue({ avatarUrl: res.url });
-        this.uploadingAvatar=false;
+        this.form.controls.avatarUrl.setValue(res.url);
+        this.form.controls.avatarUrl.markAsDirty();
+        this.form.markAsDirty();
+        this.uploadingAvatar = false;
+        this.cdr.detectChanges();
       },
       error: (err) => {
-        this.uploadingAvatar=false;
-        this.uploadError='Failed to upload avatar.';
+        this.uploadingAvatar = false;
+        this.uploadError = 'Failed to upload avatar.';
         console.error(err);
       }
     });
