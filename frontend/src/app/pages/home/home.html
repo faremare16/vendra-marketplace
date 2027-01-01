@@ -9,7 +9,8 @@
                         <button type="button" (click)="toggleFilters()"
                             class="flex w-full cursor-pointer items-center justify-between px-4 py-3 text-sm font-semibold text-white transition hover:bg-zinc-900">
                             <span class="flex items-center gap-2.5">
-                                <svg class="h-4 w-4 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <svg class="h-4 w-4 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <line x1="4" y1="6" x2="20" y2="6" />
                                     <line x1="7" y1="12" x2="17" y2="12" />
                                     <line x1="10" y1="18" x2="14" y2="18" />
@@ -18,7 +19,9 @@
                             </span>
                             <svg class="h-4 w-4 text-zinc-400 transition-transform duration-300"
                                 [class.rotate-180]="showFilters()" viewBox="0 0 20 20" fill="currentColor">
-                                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                                <path fill-rule="evenodd"
+                                    d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                    clip-rule="evenodd" />
                             </svg>
                         </button>
 
@@ -40,7 +43,8 @@
 
                                     <!-- Price range -->
                                     <div>
-                                        <label class="mb-1.5 block text-xs font-medium text-zinc-400">Price range</label>
+                                        <label class="mb-1.5 block text-xs font-medium text-zinc-400">Price
+                                            range</label>
                                         <div class="grid grid-cols-2 gap-2">
                                             <input type="number" placeholder="Min"
                                                 class="w-full rounded-xl border border-zinc-800 bg-black px-3 py-2 text-xs text-zinc-200 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
@@ -78,32 +82,70 @@
                         </div>
                     </div>
 
-                    <!-- Categories list -->
+                    <!-- Categories list with smooth accordion subcategories -->
                     <nav class="rounded-2xl border border-zinc-800/80 bg-zinc-950 p-3">
                         <p class="mb-2 px-2.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
                             Categories
                         </p>
 
                         <ul class="space-y-1">
+                            <!-- All categories -->
                             <li>
-                                <button type="button" (click)="selectCategory(null)"
+                                <button type="button" (click)="expandedCategoryId.set(null); selectCategory(null)"
                                     class="flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition-all duration-150"
                                     [class]="selectedCategoryId() === null
-                                        ? 'bg-white font-semibold text-black'
-                                        : 'font-medium text-zinc-300 hover:bg-zinc-900 hover:text-white'">
+                    ? 'bg-white font-semibold text-black'
+                    : 'font-medium text-zinc-300 hover:bg-zinc-900 hover:text-white'">
                                     <span>All categories</span>
                                 </button>
                             </li>
 
+                            <!-- Main categories + animated subcategories -->
                             @for (cat of categories(); track cat.id) {
                             <li>
-                                <button type="button" (click)="selectCategory(cat.id)"
+                                <button type="button" (click)="toggleCategory(cat)"
                                     class="flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition-all duration-150"
-                                    [class]="selectedCategoryId() === cat.id
-                                        ? 'bg-white font-semibold text-black'
-                                        : 'font-medium text-zinc-300 hover:bg-zinc-900 hover:text-white'">
+                                    [class]="selectedCategoryId() === cat.id || expandedCategoryId() === cat.id
+                    ? 'bg-white font-semibold text-black'
+                    : 'font-medium text-zinc-300 hover:bg-zinc-900 hover:text-white'">
                                     <span class="truncate">{{ cat.name }}</span>
+                                    <svg class="h-4 w-4 shrink-0 transition-transform duration-300"
+                                        [class.rotate-180]="expandedCategoryId() === cat.id"
+                                        [class]="selectedCategoryId() === cat.id || expandedCategoryId() === cat.id ? 'text-black/70' : 'text-zinc-500'"
+                                        viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd"
+                                            d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                            clip-rule="evenodd" />
+                                    </svg>
                                 </button>
+
+                                <!-- Smooth accordion panel for subcategories -->
+                                <div class="grid transition-all duration-300 ease-in-out"
+                                    [class]="expandedCategoryId() === cat.id ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'">
+                                    <div class="overflow-hidden">
+                                        <ul class="ml-3 mt-1 space-y-0.5 border-l border-zinc-800 pl-3 pb-1">
+                                            @if (subcategoriesMap()[cat.id]; as subs) {
+                                            @if (subs.length > 0) {
+                                            @for (sub of subs; track sub.id) {
+                                            <li>
+                                                <button type="button" (click)="selectSubcategory(sub.id, $event)"
+                                                    class="flex w-full cursor-pointer items-center rounded-lg px-2.5 py-1.5 text-left text-xs transition-all duration-150"
+                                                    [class]="selectedCategoryId() === sub.id
+                                            ? 'bg-zinc-800 font-semibold text-white'
+                                            : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100'">
+                                                    <span class="truncate">{{ sub.name }}</span>
+                                                </button>
+                                            </li>
+                                            }
+                                            } @else {
+                                            <li class="px-2.5 py-1.5 text-xs text-zinc-600">No subcategories</li>
+                                            }
+                                            } @else {
+                                            <li class="px-2.5 py-1.5 text-xs text-zinc-500">Loading...</li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
                             </li>
                             }
                         </ul>
@@ -117,16 +159,17 @@
                     <div>
                         <h1 class="text-2xl font-bold tracking-tight text-white">
                             @if (searchQuery()) {
-                                Results for "{{ searchQuery() }}"
+                            Results for "{{ searchQuery() }}"
                             } @else {
-                                Latest listings
+                            Latest listings
                             }
                         </h1>
                         <p class="mt-0.5 text-xs text-zinc-500">
                             Browse items posted by the Vendra community
                         </p>
                     </div>
-                    <span class="rounded-full border border-zinc-800 bg-zinc-950 px-3 py-1 text-xs font-medium text-zinc-400">
+                    <span
+                        class="rounded-full border border-zinc-800 bg-zinc-950 px-3 py-1 text-xs font-medium text-zinc-400">
                         {{ listings().length }} results
                     </span>
                 </div>
@@ -147,7 +190,8 @@
                 </div>
                 } @else if (error()) {
                 <!-- Error state -->
-                <div class="rounded-2xl border border-red-500/30 bg-red-500/10 p-6 text-center text-sm font-medium text-red-300">
+                <div
+                    class="rounded-2xl border border-red-500/30 bg-red-500/10 p-6 text-center text-sm font-medium text-red-300">
                     {{ error() }}
                 </div>
                 } @else if (listings().length === 0) {

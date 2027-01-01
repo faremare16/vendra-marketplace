@@ -33,6 +33,11 @@ public class CategoryController {
         return ResponseEntity.ok(categoryService.getCategoryBySlug(slug));
     }
 
+    @GetMapping("/parent/{parentId}")
+    public ResponseEntity<List<CategoryResponse>> getSubcategories(@PathVariable Long parentId){
+        return ResponseEntity.ok(categoryService.getSubcategories(parentId));
+    }
+
     @PostMapping
     public ResponseEntity<CategoryResponse> createCategory(@Valid @RequestBody CategoryRequest categoryRequest){
         CategoryResponse createdCategory=categoryService.createCategory(categoryRequest);

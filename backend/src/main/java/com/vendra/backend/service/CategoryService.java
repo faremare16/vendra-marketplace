@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
@@ -22,9 +23,15 @@ public class CategoryService {
 
     @Transactional(readOnly = true)
     public List<CategoryResponse> getAllCategories() {
-        List<Category> categories = categoryRepository.findByParentIsNull();
-        return categories.stream()
-                .map(this::mapToCategoryResponse)
+        List<Category> allCategories = categoryRepository.findAll();
+        
+        Map<Long, List<Category>> childrenByParentId = allCategories.stream()
+                .filter(category -> category.getParent() != null)
+                .collect(Collectors.groupingBy(category -> category.getParent().getId()));
+
+        return allCategories.stream()
+                .filter(category -> category.getParent() == null)
+                .map(category -> mapToCategoryResponse(category, childrenByParentId))
                 .collect(Collectors.toList());
     }
 
@@ -40,6 +47,22 @@ public class CategoryService {
     public CategoryResponse getCategoryBySlug(String slug) {
         Category category = categoryRepository.findBySlug(slug)
                 .orElseThrow(() -> new ResourceNotFoundException("Category not found with slug: " + slug));
+        return mapToCategoryResponse(category);
+    }
+
+    @Transactional(readOnly = true)
+    public List<CategoryResponse> getSubcategories(Long parentId) {
+        List<Category> subcategories = categoryRepository.findByParentId(parentId);
+        return subcategories.stream()
+                .map(this::mapToCategoryResponse)
+                .collect(Collectors.toList());
+    }
+
+    @Transactional(readOnly = true)
+    public CategoryResponse getSubcategoryById(Long id) {
+        Category category = categoryRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Category not found with id: " + id));
+
         return mapToCategoryResponse(category);
     }
 
@@ -125,6 +148,26 @@ public class CategoryService {
                 ? List.of()
                 : category.getSubcategories().stream()
                 .map(this::mapToCategoryResponse)
+                .collect(Collectors.toList());
+
+        return new CategoryResponse(
+                category.getId(),
+                category.getName(),
+                category.getSlug(),
+                category.getDescription(),
+                category.getIconUrl(),
+                category.getParent() != null ? category.getParent().getId() : null,
+                subcategories
+        );
+    }
+
+    private CategoryResponse mapToCategoryResponse(
+            Category category,
+            Map<Long, List<Category>> childrenByParentId) {
+        List<CategoryResponse> subcategories = childrenByParentId
+                .getOrDefault(category.getId(), List.of())
+                .stream()
+                .map(child -> mapToCategoryResponse(child, childrenByParentId))
                 .collect(Collectors.toList());
 
         return new CategoryResponse(

@@ -26,6 +26,8 @@ export class Home implements OnInit{
   loading=signal<boolean>(true);
   error=signal<string | null>(null);
   showFilters=signal<boolean>(false);
+  expandedCategoryId=signal<number | null>(null);
+  subcategoriesMap=signal<Record<number, CategoryResponse[]>>({});
 
   ngOnInit(): void{
     this.loadCategories();
@@ -44,6 +46,33 @@ export class Home implements OnInit{
 
   toggleFilters(): void{
     this.showFilters.update(v=>!v);
+  }
+
+  toggleCategory(category: CategoryResponse): void{
+    const isExpanding=this.expandedCategoryId() !== category.id;
+
+    // if u click already expanded category, collapse it
+    this.expandedCategoryId.set(isExpanding ? category.id : null);
+
+    this.selectCategory(category.id);
+
+    if (isExpanding && !this.subcategoriesMap()[category.id]) {
+      this.categoryService.getByParentId(category.id).subscribe({
+        next: (subcategories) => {
+          this.subcategoriesMap.update(map => ({...map, [category.id]: subcategories}));
+          this.cdr.detectChanges();
+        },
+        error: () => {
+          this.error.set('Error while loading subcategories');
+          this.cdr.detectChanges();
+        }
+      });
+    }
+  }
+
+  selectSubcategory(subId: number, event: Event): void{
+    event.stopPropagation();
+    this.selectCategory(subId);
   }
 
   private loadCategories(categoryId: number | null=null): void{
