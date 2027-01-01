@@ -1,4 +1,4 @@
 export const environment = {
     production: true,
-    apiUrl: 'https://vendra-marketplace-production.up.railway.app/api'
+    apiUrl: 'https://api.vendra-ap.me/api'
 };
