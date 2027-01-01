@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { CategoryService } from '../../services/category';
@@ -27,8 +27,13 @@ export class CreateListing implements OnInit {
   loadingCategories = signal(true);
   submitting = signal(false);
   error = signal<string | null>(null);
+
   countries=signal<Country[]>([]);
   availableCities = signal<City[]>([]);
+  countrySearch = signal('');
+  citySearch = signal('');
+  showCountryDropdown = signal(false);
+  showCityDropdown = signal(false);
 
   uploadingImage = signal(false);
   pendingUploads=signal(0);
@@ -53,6 +58,7 @@ export class CreateListing implements OnInit {
           this.form.patchValue({ categoryId: data[0].id });
         }
         this.loadingCategories.set(false);
+        this.countrySearch.set(this.form.controls.country.value);
       },
       error: (err) => {
         this.error.set(err.error?.message || 'Failed to load categories');
@@ -129,6 +135,34 @@ export class CreateListing implements OnInit {
       },
       error: (err) => console.error('Failed to load cities', err)
     });
+  }
+
+  filteredCountries=computed(()=>{
+    const q=this.countrySearch().trim().toLowerCase();
+    return q
+      ? this.countries().filter(c=>c.name.toLowerCase().includes(q))
+      : this.countries();
+  })
+
+  filteredCities=computed(()=>{
+    const q=this.citySearch().trim().toLowerCase();
+    return q
+      ? this.availableCities().filter(c=>c.name.toLowerCase().includes(q))
+      : this.availableCities();
+  })
+
+  selectCountry(country: Country): void{
+    this.form.patchValue({ country: country.name, city: '' });
+    this.countrySearch.set(country.name);
+    this.citySearch.set('');
+    this.showCountryDropdown.set(false);
+    this.updateCities(country.name);
+  }
+
+  selectCity(city: City): void{
+    this.form.patchValue({ city: city.name });
+    this.citySearch.set(city.name);
+    this.showCityDropdown.set(false);
   }
 
   onSubmit(): void {

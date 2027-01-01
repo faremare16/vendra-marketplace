@@ -85,26 +85,65 @@
                     </div>
                 </div>
 
-                <!-- Location -->
-                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                        <label for="country" class="mb-1.5 block text-sm font-medium text-zinc-300">Country *</label>
-                        <select id="country" formControlName="country"
-                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition focus:border-zinc-500">
-                            @for (c of countries(); track c.id) {
-                            <option [value]="c.name">{{ c.name }}</option>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Country -->
+                    <div class="relative">
+                        <label for="country" class="block text-sm font-medium text-zinc-300 mb-1.5">
+                            Country *
+                        </label>
+                        <div class="relative">
+                            <input id="country" type="text" [value]="countrySearch()"
+                                (focus)="showCountryDropdown.set(true); countrySearch.set('')"
+                                (input)="countrySearch.set($any($event.target).value); showCountryDropdown.set(true)"
+                                (blur)="showCountryDropdown.set(false)" placeholder="Search country..."
+                                autocomplete="off"
+                                class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 pr-8 text-sm text-white placeholder-zinc-500 focus:border-zinc-500 focus:outline-none" />
+                            <span
+                                class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-zinc-400">
+                                ▼
+                            </span>
+                        </div>
+
+                        @if (showCountryDropdown() && filteredCountries().length > 0) {
+                        <ul
+                            class="absolute z-50 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-zinc-800 bg-zinc-950 py-1 shadow-xl">
+                            @for (c of filteredCountries(); track c.id) {
+                            <li (mousedown)="selectCountry(c)"
+                                class="cursor-pointer px-3 py-2 text-sm text-zinc-200 hover:bg-zinc-800 hover:text-white">
+                                {{ c.name }}
+                            </li>
                             }
-                        </select>
+                        </ul>
+                        }
                     </div>
 
-                    <div>
-                        <label for="city" class="mb-1.5 block text-sm font-medium text-zinc-300">City *</label>
-                        <select id="city" formControlName="city"
-                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition focus:border-zinc-500">
-                            @for (city of availableCities(); track city.id) {
-                            <option [value]="city.name">{{ city.name }}</option>
+                    <!-- City -->
+                    <div class="relative">
+                        <label for="city" class="block text-sm font-medium text-zinc-300 mb-1.5">
+                            City *
+                        </label>
+                        <div class="relative">
+                            <input id="city" type="text" [value]="citySearch()" (focus)="showCityDropdown.set(true)"
+                                (input)="citySearch.set($any($event.target).value); showCityDropdown.set(true)"
+                                (blur)="showCityDropdown.set(false)" placeholder="Search city..." autocomplete="off"
+                                class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 pr-8 text-sm text-white placeholder-zinc-500 focus:border-zinc-500 focus:outline-none" />
+                            <span
+                                class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-zinc-400">
+                                ▼
+                            </span>
+                        </div>
+
+                        @if (showCityDropdown() && filteredCities().length > 0) {
+                        <ul
+                            class="absolute z-50 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-zinc-800 bg-zinc-950 py-1 shadow-xl">
+                            @for (city of filteredCities(); track city.id) {
+                            <li (mousedown)="selectCity(city)"
+                                class="cursor-pointer px-3 py-2 text-sm text-zinc-200 hover:bg-zinc-800 hover:text-white">
+                                {{ city.name }}
+                            </li>
                             }
-                        </select>
+                        </ul>
+                        }
                     </div>
                 </div>
 

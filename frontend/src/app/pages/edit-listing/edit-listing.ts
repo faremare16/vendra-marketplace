@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { UploadService } from '../../services/upload';
@@ -33,6 +33,10 @@ export class EditListing implements OnInit {
 
   countries = signal<Country[]>([]);
   availableCities = signal<City[]>([]);
+  countrySearch = signal('');
+  citySearch = signal('');
+  showCountryDropdown = signal(false);
+  showCityDropdown = signal(false);
 
   uploadingImage = signal(false);
   pendingUploads = signal(0);
@@ -72,12 +76,41 @@ export class EditListing implements OnInit {
       next: (data)=>{
         this.countries.set(data);
         this.loadListing(id);
+        this.countrySearch.set(this.form.controls.country.value);
       },
       error:(err) =>{
         console.error('Failed to load countries', err);
         this.loadListing(id);
       }
     });
+  }
+
+  filteredCountries=computed(()=>{
+    const q=this.countrySearch().trim().toLowerCase();
+    return q
+      ? this.countries().filter(c=>c.name.toLowerCase().includes(q))
+      : this.countries();
+  })
+
+  filteredCities=computed(()=>{
+    const q=this.citySearch().trim().toLowerCase();
+    return q
+      ? this.availableCities().filter(c=>c.name.toLowerCase().includes(q))
+      : this.availableCities();
+  })
+
+  selectCountry(country: Country): void{
+    this.form.patchValue({ country: country.name, city: '' });
+    this.countrySearch.set(country.name);
+    this.citySearch.set('');
+    this.showCountryDropdown.set(false);
+    this.updateCities(country.name);
+  }
+
+  selectCity(city: City): void{
+    this.form.patchValue({ city: city.name });
+    this.citySearch.set(city.name);
+    this.showCityDropdown.set(false);
   }
 
   private loadCategories(): void{

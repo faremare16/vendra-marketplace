@@ -36,7 +36,7 @@ public class UserServiceTest {
     }
 
     @Test
-    void deleteUser_shouldThrowBadRequest_whenUserIsAdmin(){
+    void deleteUser_shouldDelete_whenUserIsAdmin(){
         User owner=User.builder().id(1L).username("faruk").build();
 
         Role adminRole=Role.builder().id(1L).name("ADMIN").build();
