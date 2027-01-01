@@ -34,8 +34,13 @@ export class Register implements OnInit {
   })
 
   ngOnInit(): void {
-    this.updateCities('Bosnia and Herzegovina');
-
+    this.locationService.getCountries().subscribe({
+      next: (data)=>{
+        this.countries.set(data);
+        this.updateCities(this.form.controls.country.value);
+      },
+      error:(err) => console.error('Failed to load countries', err),
+    });
     this.form.controls.country.valueChanges.subscribe((selectedCountry) => {
       this.updateCities(selectedCountry);
     });

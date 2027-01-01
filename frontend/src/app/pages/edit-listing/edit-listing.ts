@@ -67,7 +67,17 @@ export class EditListing implements OnInit {
     });
 
     this.loadCategories();
-    this.loadListing(id);
+    
+    this.locationService.getCountries().subscribe({
+      next: (data)=>{
+        this.countries.set(data);
+        this.loadListing(id);
+      },
+      error:(err) =>{
+        console.error('Failed to load countries', err);
+        this.loadListing(id);
+      }
+    });
   }
 
   private loadCategories(): void{

@@ -51,12 +51,20 @@ export class Profile implements OnInit {
   });
 
   ngOnInit(): void {
-    this.loadProfile();
-
-    this.updateCities('Bosnia and Herzegovina');
-
+    
     this.form.controls.country.valueChanges.subscribe((selectedCountry) => {
       this.updateCities(selectedCountry);
+    });
+    
+    this.locationService.getCountries().subscribe({
+      next: (data)=>{
+        this.countries.set(data);
+        this.loadProfile();
+      },
+      error:(err) =>{
+        console.error('Failed to load countries', err);
+        this.loadProfile();
+      }
     });
   }
 
