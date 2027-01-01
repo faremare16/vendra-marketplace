@@ -1,40 +1,53 @@
-<main class="min-h-screen bg-zinc-950 pb-16 pt-10">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+<main class="relative min-h-screen overflow-hidden bg-black pb-20 pt-10 text-zinc-100">
+    <!-- Subtle ambient glow -->
+    <div class="pointer-events-none absolute -top-24 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-white/[0.03] blur-3xl"></div>
+
+    <div class="relative mx-auto max-w-4xl px-4 sm:px-6">
         @if (loading()) {
-        <div class="h-64 animate-pulse rounded-2xl border border-zinc-800 bg-zinc-900"></div>
+        <div class="space-y-6">
+            <div class="h-28 animate-pulse rounded-2xl border border-zinc-800/80 bg-zinc-950"></div>
+            <div class="h-96 animate-pulse rounded-2xl border border-zinc-800/80 bg-zinc-950"></div>
+        </div>
         } @else if (user(); as profile) {
         <!-- Top profile header card -->
         <div
-            class="flex flex-col gap-6 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 sm:flex-row sm:items-center sm:justify-between">
+            class="flex flex-col gap-6 rounded-2xl border border-zinc-800/80 bg-zinc-950/90 p-6 shadow-2xl backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between">
             <div class="flex items-center gap-4">
-                @if (profile.avatarUrl) {
-                <img [src]="profile.avatarUrl" [alt]="profile.username"
-                    class="h-16 w-16 rounded-full border border-zinc-700 object-cover" />
-                } @else {
-                <div
-                    class="flex h-16 w-16 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 text-2xl font-bold text-white">
-                    {{ profile.username.charAt(0).toUpperCase() }}
+                <div class="relative shrink-0">
+                    @if (avatarPreview || profile.avatarUrl) {
+                    <img [src]="avatarPreview || profile.avatarUrl" [alt]="profile.username"
+                        class="h-16 w-16 rounded-full border border-zinc-700 object-cover ring-2 ring-white/5 sm:h-20 sm:w-20" />
+                    } @else {
+                    <div
+                        class="flex h-16 w-16 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900 text-2xl font-bold text-white ring-2 ring-white/5 sm:h-20 sm:w-20">
+                        {{ profile.username.charAt(0).toUpperCase() }}
+                    </div>
+                    }
                 </div>
-                }
 
-                <div>
-                    <h1 class="text-xl font-bold text-white">{{ profile.username }}</h1>
-                    <p class="text-sm text-zinc-400">{{ profile.email }}</p>
+                <div class="min-w-0">
+                    <h1 class="truncate text-xl font-bold tracking-tight text-white sm:text-2xl">{{ profile.username }}</h1>
+                    <p class="truncate text-sm text-zinc-400">{{ profile.email }}</p>
                     @if (profile.city || profile.country) {
-                    <p class="mt-0.5 text-xs text-zinc-500">
-                        {{ profile.city }}{{ profile.city && profile.country ? ', ' : '' }}{{ profile.country }}
+                    <p class="mt-1 flex items-center gap-1 text-xs text-zinc-500">
+                        <svg class="h-3.5 w-3.5 shrink-0 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                        </svg>
+                        <span>{{ profile.city }}{{ profile.city && profile.country ? ', ' : '' }}{{ profile.country }}</span>
                     </p>
                     }
                 </div>
             </div>
 
-            <div class="flex flex-wrap gap-3">
+            <div class="flex flex-wrap gap-2.5">
                 <a routerLink="/listings/new"
-                    class="rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200">
-                    + Post Listing
+                    class="inline-flex items-center gap-1.5 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-zinc-200 active:scale-[0.98]">
+                    <span class="text-base leading-none">+</span>
+                    <span>Post Listing</span>
                 </a>
                 <button type="button" (click)="logout()"
-                    class="cursor-pointer rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm font-medium text-zinc-300 transition hover:border-zinc-500 hover:text-white">
+                    class="cursor-pointer rounded-xl border border-zinc-800 bg-black px-4 py-2.5 text-sm font-medium text-zinc-300 transition hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-300">
                     Log out
                 </button>
             </div>
@@ -42,61 +55,117 @@
 
         <!-- Alerts -->
         @if (success()) {
-        <div class="mt-5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">
-            {{ success() }}
+        <div class="mt-5 flex items-start gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300 transition-all duration-200">
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+            </svg>
+            <span>{{ success() }}</span>
         </div>
         }
         @if (error()) {
-        <div class="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
-            {{ error() }}
+        <div class="mt-5 flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300 transition-all duration-200">
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M18 10A8 8 0 112 10a8 8 0 0116 0zm-8-4a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 6zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+            </svg>
+            <span>{{ error() }}</span>
         </div>
         }
 
         <!-- Edit profile form -->
-        <div class="mt-6 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 sm:p-8">
-            <h2 class="mb-5 text-lg font-semibold text-white">Profile settings</h2>
+        <div class="mt-6 rounded-2xl border border-zinc-800/80 bg-zinc-950/90 p-6 shadow-2xl backdrop-blur-sm sm:p-8">
+            <div class="mb-6 border-b border-zinc-800/80 pb-4">
+                <h2 class="text-lg font-semibold text-white">Profile settings</h2>
+                <p class="mt-0.5 text-xs text-zinc-500">Update your personal details, location, and profile photo.</p>
+            </div>
 
-            <form [formGroup]="form" (ngSubmit)="onSave()" class="space-y-4">
+            <form [formGroup]="form" (ngSubmit)="onSave()" class="space-y-5">
+                <!-- Profile photo upload -->
+                <div class="flex flex-col gap-4 rounded-2xl border border-zinc-800/80 bg-black/60 p-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div class="flex items-center gap-4">
+                        @if (avatarPreview || form.get('avatarUrl')?.value) {
+                        <img [src]="avatarPreview || form.get('avatarUrl')?.value" alt="Avatar preview"
+                            class="h-16 w-16 shrink-0 rounded-full border border-zinc-700 object-cover" />
+                        } @else {
+                        <div
+                            class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900 text-xl font-bold text-white">
+                            {{ profile.username.charAt(0).toUpperCase() }}
+                        </div>
+                        }
+
+                        <div>
+                            <p class="text-sm font-medium text-zinc-200">Profile photo</p>
+                            @if (avatarPreview) {
+                            <p class="mt-0.5 text-xs text-amber-400">Preview ready — click "Save changes" to apply.</p>
+                            } @else {
+                            <p class="mt-0.5 text-xs text-zinc-500">JPG, PNG or WEBP. Square photos look best.</p>
+                            }
+                        </div>
+                    </div>
+
+                    <label
+                        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2 text-xs font-semibold text-zinc-200 transition hover:border-zinc-500 hover:bg-zinc-900 hover:text-white">
+                        @if (uploadingAvatar) {
+                        <svg class="h-3.5 w-3.5 animate-spin text-white" viewBox="0 0 24 24" fill="none">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                            <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
+                        </svg>
+                        <span>Uploading...</span>
+                        } @else {
+                        <span>Change photo</span>
+                        }
+                        <input type="file" accept="image/*" class="hidden" (change)="onAvatarSelected($event)"
+                            [disabled]="uploadingAvatar" />
+                    </label>
+                </div>
+
+                @if (uploadError) {
+                <p class="text-xs text-red-400">{{ uploadError }}</p>
+                }
+
+                <!-- Username & Email -->
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                         <label for="username" class="mb-1.5 block text-sm font-medium text-zinc-300">Username</label>
                         <input id="username" type="text" formControlName="username" placeholder="john_doe"
-                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                            class="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 text-sm text-zinc-100 outline-none transition-all duration-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:ring-2 focus:ring-white/10" />
                     </div>
 
                     <div>
                         <label for="email" class="mb-1.5 block text-sm font-medium text-zinc-300">Email</label>
                         <input id="email" type="email" formControlName="email" placeholder="john@example.com"
-                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                            class="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 text-sm text-zinc-100 outline-none transition-all duration-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:ring-2 focus:ring-white/10" />
                     </div>
                 </div>
 
+                <!-- First name & Last name -->
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                         <label for="firstName" class="mb-1.5 block text-sm font-medium text-zinc-300">First name</label>
                         <input id="firstName" type="text" formControlName="firstName" placeholder="John"
-                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                            class="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 text-sm text-zinc-100 outline-none transition-all duration-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:ring-2 focus:ring-white/10" />
                     </div>
 
                     <div>
                         <label for="lastName" class="mb-1.5 block text-sm font-medium text-zinc-300">Last name</label>
                         <input id="lastName" type="text" formControlName="lastName" placeholder="Doe"
-                            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                            class="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 text-sm text-zinc-100 outline-none transition-all duration-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:ring-2 focus:ring-white/10" />
                     </div>
                 </div>
 
+                <!-- Phone number -->
                 <div>
-                    <label for="phoneNumber" class="block text-sm font-medium text-zinc-300 mb-1.5">
+                    <label for="phoneNumber" class="mb-1.5 block text-sm font-medium text-zinc-300">
                         Phone number
                     </label>
                     <input id="phoneNumber" type="tel" formControlName="phoneNumber" placeholder="+387 61 123 456"
-                        class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-zinc-500 focus:outline-none" />
+                        class="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 text-sm text-zinc-100 outline-none transition-all duration-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:ring-2 focus:ring-white/10" />
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Country & City -->
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <!-- Country -->
                     <div class="relative">
-                        <label for="country" class="block text-sm font-medium text-zinc-300 mb-1.5">
+                        <label for="country" class="mb-1.5 block text-sm font-medium text-zinc-300">
                             Country *
                         </label>
                         <div class="relative">
@@ -105,19 +174,18 @@
                                 (input)="countrySearch.set($any($event.target).value); showCountryDropdown.set(true)"
                                 (blur)="showCountryDropdown.set(false)" placeholder="Search country..."
                                 autocomplete="off"
-                                class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 pr-8 text-sm text-white placeholder-zinc-500 focus:border-zinc-500 focus:outline-none" />
-                            <span
-                                class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-zinc-400">
-                                ▼
-                            </span>
+                                class="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 pr-9 text-sm text-zinc-100 outline-none transition-all duration-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:ring-2 focus:ring-white/10" />
+                            <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 transition-transform duration-200"
+                                [class.rotate-180]="showCountryDropdown()" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                            </svg>
                         </div>
 
                         @if (showCountryDropdown() && filteredCountries().length > 0) {
-                        <ul
-                            class="absolute z-50 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-zinc-800 bg-zinc-950 py-1 shadow-xl">
+                        <ul class="absolute z-50 mt-1.5 max-h-56 w-full overflow-y-auto rounded-xl border border-zinc-800 bg-zinc-950 py-1 shadow-2xl">
                             @for (c of filteredCountries(); track c.id) {
                             <li (mousedown)="selectCountry(c)"
-                                class="cursor-pointer px-3 py-2 text-sm text-zinc-200 hover:bg-zinc-800 hover:text-white">
+                                class="cursor-pointer px-4 py-2 text-sm text-zinc-200 transition-colors hover:bg-zinc-800 hover:text-white">
                                 {{ c.name }}
                             </li>
                             }
@@ -127,26 +195,25 @@
 
                     <!-- City -->
                     <div class="relative">
-                        <label for="city" class="block text-sm font-medium text-zinc-300 mb-1.5">
+                        <label for="city" class="mb-1.5 block text-sm font-medium text-zinc-300">
                             City *
                         </label>
                         <div class="relative">
                             <input id="city" type="text" [value]="citySearch()" (focus)="showCityDropdown.set(true)"
                                 (input)="citySearch.set($any($event.target).value); showCityDropdown.set(true)"
                                 (blur)="showCityDropdown.set(false)" placeholder="Search city..." autocomplete="off"
-                                class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 pr-8 text-sm text-white placeholder-zinc-500 focus:border-zinc-500 focus:outline-none" />
-                            <span
-                                class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-zinc-400">
-                                ▼
-                            </span>
+                                class="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 pr-9 text-sm text-zinc-100 outline-none transition-all duration-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:ring-2 focus:ring-white/10" />
+                            <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 transition-transform duration-200"
+                                [class.rotate-180]="showCityDropdown()" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                            </svg>
                         </div>
 
                         @if (showCityDropdown() && filteredCities().length > 0) {
-                        <ul
-                            class="absolute z-50 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-zinc-800 bg-zinc-950 py-1 shadow-xl">
+                        <ul class="absolute z-50 mt-1.5 max-h-56 w-full overflow-y-auto rounded-xl border border-zinc-800 bg-zinc-950 py-1 shadow-2xl">
                             @for (city of filteredCities(); track city.id) {
                             <li (mousedown)="selectCity(city)"
-                                class="cursor-pointer px-3 py-2 text-sm text-zinc-200 hover:bg-zinc-800 hover:text-white">
+                                class="cursor-pointer px-4 py-2 text-sm text-zinc-200 transition-colors hover:bg-zinc-800 hover:text-white">
                                 {{ city.name }}
                             </li>
                             }
@@ -155,53 +222,35 @@
                     </div>
                 </div>
 
-                <div>
-                    <label class="mb-1.5 block text-sm font-medium text-zinc-300">Profile photo</label>
-
-                    <div class="flex items-center gap-4">
-                        @if (avatarPreview || form.get('avatarUrl')?.value) {
-                        <img [src]="avatarPreview || form.get('avatarUrl')?.value" alt="Avatar preview"
-                            class="h-16 w-16 rounded-full border border-zinc-700 object-cover" />
-                        } @else {
-                        <div
-                            class="flex h-16 w-16 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 text-xl font-bold text-white">
-                            {{ profile.username.charAt(0).toUpperCase() }}
-                        </div>
-                        }
-
-                        <label
-                            class="cursor-pointer rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-zinc-500 hover:text-white">
-                            {{ uploadingAvatar ? 'Uploading...' : 'Change photo' }}
-                            <input type="file" accept="image/*" class="hidden" (change)="onAvatarSelected($event)"
-                                [disabled]="uploadingAvatar" />
-                        </label>
-                    </div>
-
-                    @if (uploadError) {
-                    <p class="mt-2 text-sm text-red-400">{{ uploadError }}</p>
-                    }
-                </div>
-
+                <!-- Submit -->
                 <div class="pt-2">
-                    <button type="submit" [disabled]="saving()"
-                        class="cursor-pointer rounded-xl bg-white px-6 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50">
-                        {{ saving() ? 'Saving...' : 'Save changes' }}
+                    <button type="submit" [disabled]="saving() || uploadingAvatar"
+                        class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-black transition-all duration-200 hover:bg-zinc-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
+                        @if (saving()) {
+                        <svg class="h-4 w-4 animate-spin text-black" viewBox="0 0 24 24" fill="none">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                        </svg>
+                        <span>Saving...</span>
+                        } @else {
+                        <span>Save changes</span>
+                        }
                     </button>
                 </div>
             </form>
         </div>
 
-        <!-- My Listings section (OLX style) -->
+        <!-- My Listings section -->
         <section class="mt-8">
-            <div class="mb-4 flex items-center justify-between">
+            <div class="mb-4 flex items-center justify-between border-b border-zinc-800/80 pb-3">
                 <div>
                     <h2 class="text-lg font-semibold text-white">My listings</h2>
-                    <p class="text-xs text-zinc-400">
+                    <p class="text-xs text-zinc-500">
                         {{ listings().length }} {{ listings().length === 1 ? 'listing' : 'listings' }} published
                     </p>
                 </div>
                 <a routerLink="/listings/new"
-                    class="rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2 text-xs font-medium text-zinc-200 transition hover:border-zinc-500 hover:text-white">
+                    class="rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2 text-xs font-medium text-zinc-200 transition hover:border-zinc-600 hover:bg-zinc-900 hover:text-white">
                     + New listing
                 </a>
             </div>
@@ -209,48 +258,72 @@
             @if (loadingListings()) {
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @for (i of [1, 2, 3]; track i) {
-                <div class="h-64 animate-pulse rounded-2xl border border-zinc-800 bg-zinc-900"></div>
+                <div class="overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-950">
+                    <div class="h-44 animate-pulse bg-zinc-900"></div>
+                    <div class="space-y-2.5 p-4">
+                        <div class="h-4 w-3/4 animate-pulse rounded bg-zinc-900"></div>
+                        <div class="h-3 w-1/2 animate-pulse rounded bg-zinc-900"></div>
+                        <div class="h-5 w-1/3 animate-pulse rounded bg-zinc-900"></div>
+                    </div>
+                </div>
                 }
             </div>
             } @else if (listings().length === 0) {
-            <div class="rounded-2xl border border-dashed border-zinc-800 bg-zinc-900/50 p-10 text-center">
-                <p class="text-sm text-zinc-400">You haven't posted any listings yet.</p>
+            <div class="rounded-2xl border border-dashed border-zinc-800 bg-zinc-950/60 p-12 text-center">
+                <p class="text-sm font-medium text-zinc-300">You haven't posted any listings yet.</p>
+                <p class="mt-1 text-xs text-zinc-500">Publish your first item and reach buyers on Vendra.</p>
                 <a routerLink="/listings/new"
-                    class="mt-4 inline-block rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200">
-                    + Post your first listing
+                    class="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-zinc-200 active:scale-[0.98]">
+                    <span>+ Post your first listing</span>
                 </a>
             </div>
             } @else {
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @for (item of listings(); track item.id) {
                 <a [routerLink]="['/listings', item.id]"
-                    class="group flex flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 transition hover:-translate-y-0.5 hover:border-zinc-600">
-                    <div class="relative aspect-[4/3] w-full overflow-hidden bg-zinc-800">
+                    class="group flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-950 transition-all duration-300 hover:-translate-y-1 hover:border-zinc-600 hover:shadow-xl hover:shadow-black/50">
+                    <div class="relative aspect-[4/3] w-full overflow-hidden bg-zinc-900">
                         @if (item.primaryImageUrl) {
                         <img [src]="item.primaryImageUrl" [alt]="item.title"
-                            class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                            class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
                         } @else {
-                        <div
-                            class="flex h-full w-full items-center justify-center text-xs font-medium uppercase tracking-wider text-zinc-500">
-                            No image
+                        <div class="flex h-full w-full flex-col items-center justify-center gap-1.5 text-zinc-600">
+                            <svg class="h-7 w-7 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375 0 1 1-.75 0 .375 0 0 1 .75 0Z" />
+                            </svg>
+                            <span class="text-[11px] font-medium uppercase tracking-wider">No image</span>
                         </div>
                         }
                         <span
-                            class="absolute left-3 top-3 rounded-md border border-white/10 bg-zinc-950/80 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-zinc-200 backdrop-blur">
+                            class="absolute left-3 top-3 rounded-lg border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider backdrop-blur-md"
+                            [class]="item.condition === 'NEW'
+                                ? 'border-emerald-500/30 bg-emerald-500/20 text-emerald-200'
+                                : 'border-white/10 bg-black/75 text-zinc-200'">
                             {{ item.condition }}
                         </span>
                     </div>
 
                     <div class="flex flex-1 flex-col p-4">
-                        <p class="text-xs font-medium text-zinc-500">{{ item.categoryName }}</p>
-                        <h3 class="mt-1 line-clamp-2 text-sm font-semibold text-zinc-100 group-hover:text-white">
+                        <p class="truncate text-[11px] font-medium uppercase tracking-wide text-zinc-500">
+                            {{ item.categoryName }}
+                        </p>
+                        <h3 class="mt-1.5 line-clamp-2 text-sm font-semibold leading-snug text-zinc-100 transition-colors group-hover:text-white">
                             {{ item.title }}
                         </h3>
-                        <div class="mt-auto flex items-end justify-between pt-3">
+                        <div class="mt-auto flex items-end justify-between gap-2 border-t border-zinc-800/70 pt-3 mt-4">
                             <span class="text-base font-bold tracking-tight text-white">
                                 {{ item.price | currency:'BAM':'symbol':'1.0-2' }}
                             </span>
-                            <span class="text-xs text-zinc-400">{{ item.city }}</span>
+                            @if (item.city) {
+                            <span class="flex items-center gap-1 truncate text-xs text-zinc-400">
+                                <svg class="h-3.5 w-3.5 shrink-0 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                                </svg>
+                                <span class="truncate">{{ item.city }}</span>
+                            </span>
+                            }
                         </div>
                     </div>
                 </a>
@@ -259,7 +332,7 @@
             }
         </section>
         } @else {
-        <div class="rounded-2xl border border-zinc-800 bg-zinc-900 p-8 text-center">
+        <div class="rounded-2xl border border-zinc-800/80 bg-zinc-950 p-8 text-center">
             <p class="text-sm text-zinc-300">{{ error() || 'Could not load profile.' }}</p>
         </div>
         }
