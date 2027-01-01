@@ -1,42 +1,53 @@
-<main class="min-h-screen bg-zinc-950 pb-16 pt-10">
-    <div class="mx-auto max-w-3xl px-4 sm:px-6">
-        <div class="mb-6 flex items-center justify-between">
+<main class="relative min-h-screen overflow-hidden bg-black pb-20 pt-10 text-zinc-100">
+    <!-- Subtle ambient glow -->
+    <div class="pointer-events-none absolute -top-24 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-white/[0.03] blur-3xl"></div>
+
+    <div class="relative mx-auto max-w-3xl px-4 sm:px-6">
+        <!-- Header -->
+        <div class="mb-6 flex items-center justify-between gap-4">
             <div>
-                <h1 class="text-2xl font-bold text-white">Post a new listing</h1>
+                <h1 class="text-2xl font-bold tracking-tight text-white">Post a new listing</h1>
                 <p class="mt-1 text-sm text-zinc-400">Fill in the details below to publish your item.</p>
             </div>
             <a routerLink="/"
-                class="rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-2 text-sm text-zinc-300 transition hover:border-zinc-600 hover:text-white">
+                class="rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2 text-sm font-medium text-zinc-300 transition hover:border-zinc-600 hover:bg-zinc-900 hover:text-white">
                 Cancel
             </a>
         </div>
 
+        <!-- Error alert -->
         @if (error()) {
-        <div class="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
-            {{ error() }}
+        <div class="mb-5 flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300 transition-all duration-200">
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M18 10A8 8 0 112 10a8 8 0 0116 0zm-8-4a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 6zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+            </svg>
+            <span>{{ error() }}</span>
         </div>
         }
 
         <form [formGroup]="form" (ngSubmit)="onSubmit()"
-            class="space-y-5 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 sm:p-8">
+            class="space-y-6 rounded-2xl border border-zinc-800/80 bg-zinc-950/90 p-6 shadow-2xl backdrop-blur-sm sm:p-8">
+
             <!-- Title -->
             <div>
                 <label for="title" class="mb-1.5 block text-sm font-medium text-zinc-300">Title *</label>
                 <input id="title" type="text" formControlName="title" placeholder="e.g. iPhone 14 Pro 256GB"
-                    class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                    class="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 text-sm text-zinc-100 outline-none transition-all duration-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:ring-2 focus:ring-white/10" />
                 @if (form.controls.title.touched && form.controls.title.invalid) {
-                <p class="mt-1 text-xs text-red-400">Title must be at least 3 characters.</p>
+                <p class="mt-1.5 text-xs text-red-400">Title must be at least 3 characters.</p>
                 }
             </div>
 
             <!-- Category & Condition -->
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                    <label for="categoryId" class="mb-1.5 block text-sm font-medium text-zinc-300">Category *</label>
-                    <select id="categoryId" formControlName="categoryId"
-                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition focus:border-zinc-500">
+                    <label for="parentCategory" class="mb-1.5 block text-sm font-medium text-zinc-300">Category *</label>
+                    <select id="parentCategory"
+                        [value]="selectedParentCategoryId() ?? ''"
+                        (change)="onParentCategoryChange($event)"
+                        class="w-full cursor-pointer rounded-xl border border-zinc-800 bg-black px-4 py-2.5 text-sm text-zinc-100 outline-none transition-all duration-200 focus:border-zinc-500 focus:ring-2 focus:ring-white/10">
                         @if (loadingCategories()) {
-                        <option [value]="0">Loading categories...</option>
+                        <option value="">Loading categories...</option>
                         } @else {
                         @for (cat of categories(); track cat.id) {
                         <option [value]="cat.id">{{ cat.name }}</option>
@@ -48,7 +59,7 @@
                 <div>
                     <label for="condition" class="mb-1.5 block text-sm font-medium text-zinc-300">Condition *</label>
                     <select id="condition" formControlName="condition"
-                        class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition focus:border-zinc-500">
+                        class="w-full cursor-pointer rounded-xl border border-zinc-800 bg-black px-4 py-2.5 text-sm text-zinc-100 outline-none transition-all duration-200 focus:border-zinc-500 focus:ring-2 focus:ring-white/10">
                         <option value="NEW">New</option>
                         <option value="USED">Used</option>
                         <option value="REFURBISHED">Refurbished</option>
@@ -56,13 +67,50 @@
                 </div>
             </div>
 
+            <!-- Animated Subcategories panel -->
+            <div class="grid transition-all duration-300 ease-in-out"
+                [class]="availableSubcategories().length > 0 ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'">
+                <div class="overflow-hidden">
+                    <div class="rounded-2xl border border-zinc-800/80 bg-black/70 p-4">
+                        <div class="mb-2.5 flex items-center justify-between">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                                Subcategory for {{ selectedParentCategory()?.name }}
+                            </span>
+                            @if (selectedSubcategoryId()) {
+                            <button type="button" (click)="selectedParentCategory() && selectParentCategory(selectedParentCategory()!)"
+                                class="cursor-pointer text-xs text-zinc-500 transition hover:text-white">
+                                Clear
+                            </button>
+                            }
+                        </div>
+
+                        <div class="flex flex-wrap gap-2">
+                            @for (sub of availableSubcategories(); track sub.id) {
+                            <button type="button" (click)="selectSubcategory(sub)"
+                                class="cursor-pointer rounded-xl border px-3 py-1.5 text-xs font-medium transition-all duration-150 active:scale-[0.97]"
+                                [class]="selectedSubcategoryId() === sub.id
+                                    ? 'border-white bg-white font-semibold text-black shadow-sm'
+                                    : 'border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-zinc-600 hover:bg-zinc-900 hover:text-white'">
+                                {{ sub.name }}
+                            </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Price -->
             <div>
                 <label for="price" class="mb-1.5 block text-sm font-medium text-zinc-300">Price (BAM) *</label>
-                <input id="price" type="number" min="1" step="any" formControlName="price" placeholder="0"
-                    class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500" />
+                <div class="relative">
+                    <input id="price" type="number" min="1" step="any" formControlName="price" placeholder="0"
+                        class="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 pr-14 text-sm text-zinc-100 outline-none transition-all duration-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:ring-2 focus:ring-white/10" />
+                    <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-zinc-500">
+                        BAM
+                    </span>
+                </div>
                 @if (form.controls.price.touched && form.controls.price.invalid) {
-                <p class="mt-1 text-xs text-red-400">Enter a valid price greater than 0.</p>
+                <p class="mt-1.5 text-xs text-red-400">Enter a valid price greater than 0.</p>
                 }
             </div>
 
@@ -71,13 +119,14 @@
                 <label for="description" class="mb-1.5 block text-sm font-medium text-zinc-300">Description</label>
                 <textarea id="description" rows="4" formControlName="description"
                     placeholder="Describe condition, accessories, warranty..."
-                    class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-zinc-500"></textarea>
+                    class="w-full resize-none rounded-xl border border-zinc-800 bg-black px-4 py-2.5 text-sm text-zinc-100 outline-none transition-all duration-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:ring-2 focus:ring-white/10"></textarea>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Country & City -->
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <!-- Country -->
                 <div class="relative">
-                    <label for="country" class="block text-sm font-medium text-zinc-300 mb-1.5">
+                    <label for="country" class="mb-1.5 block text-sm font-medium text-zinc-300">
                         Country *
                     </label>
                     <div class="relative">
@@ -85,19 +134,18 @@
                             (focus)="showCountryDropdown.set(true); countrySearch.set('')"
                             (input)="countrySearch.set($any($event.target).value); showCountryDropdown.set(true)"
                             (blur)="showCountryDropdown.set(false)" placeholder="Search country..." autocomplete="off"
-                            class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 pr-8 text-sm text-white placeholder-zinc-500 focus:border-zinc-500 focus:outline-none" />
-                        <span
-                            class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-zinc-400">
-                            ▼
-                        </span>
+                            class="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 pr-9 text-sm text-zinc-100 outline-none transition-all duration-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:ring-2 focus:ring-white/10" />
+                        <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 transition-transform duration-200"
+                            [class.rotate-180]="showCountryDropdown()" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                        </svg>
                     </div>
 
                     @if (showCountryDropdown() && filteredCountries().length > 0) {
-                    <ul
-                        class="absolute z-50 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-zinc-800 bg-zinc-950 py-1 shadow-xl">
+                    <ul class="absolute z-50 mt-1.5 max-h-56 w-full overflow-y-auto rounded-xl border border-zinc-800 bg-zinc-950 py-1 shadow-2xl">
                         @for (c of filteredCountries(); track c.id) {
                         <li (mousedown)="selectCountry(c)"
-                            class="cursor-pointer px-3 py-2 text-sm text-zinc-200 hover:bg-zinc-800 hover:text-white">
+                            class="cursor-pointer px-4 py-2 text-sm text-zinc-200 transition-colors hover:bg-zinc-800 hover:text-white">
                             {{ c.name }}
                         </li>
                         }
@@ -107,26 +155,25 @@
 
                 <!-- City -->
                 <div class="relative">
-                    <label for="city" class="block text-sm font-medium text-zinc-300 mb-1.5">
+                    <label for="city" class="mb-1.5 block text-sm font-medium text-zinc-300">
                         City *
                     </label>
                     <div class="relative">
                         <input id="city" type="text" [value]="citySearch()" (focus)="showCityDropdown.set(true)"
                             (input)="citySearch.set($any($event.target).value); showCityDropdown.set(true)"
                             (blur)="showCityDropdown.set(false)" placeholder="Search city..." autocomplete="off"
-                            class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 pr-8 text-sm text-white placeholder-zinc-500 focus:border-zinc-500 focus:outline-none" />
-                        <span
-                            class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-zinc-400">
-                            ▼
-                        </span>
+                            class="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 pr-9 text-sm text-zinc-100 outline-none transition-all duration-200 placeholder:text-zinc-600 focus:border-zinc-500 focus:ring-2 focus:ring-white/10" />
+                        <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 transition-transform duration-200"
+                            [class.rotate-180]="showCityDropdown()" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                        </svg>
                     </div>
 
                     @if (showCityDropdown() && filteredCities().length > 0) {
-                    <ul
-                        class="absolute z-50 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-zinc-800 bg-zinc-950 py-1 shadow-xl">
+                    <ul class="absolute z-50 mt-1.5 max-h-56 w-full overflow-y-auto rounded-xl border border-zinc-800 bg-zinc-950 py-1 shadow-2xl">
                         @for (city of filteredCities(); track city.id) {
                         <li (mousedown)="selectCity(city)"
-                            class="cursor-pointer px-3 py-2 text-sm text-zinc-200 hover:bg-zinc-800 hover:text-white">
+                            class="cursor-pointer px-4 py-2 text-sm text-zinc-200 transition-colors hover:bg-zinc-800 hover:text-white">
                             {{ city.name }}
                         </li>
                         }
@@ -137,32 +184,52 @@
 
             <!-- Photos upload -->
             <div>
-                <label class="mb-1.5 block text-sm font-medium text-zinc-300">Photos</label>
+                <div class="mb-1.5 flex items-center justify-between">
+                    <label class="block text-sm font-medium text-zinc-300">Photos</label>
+                    <span class="text-xs text-zinc-500">{{ uploadingImageUrls().length }} uploaded</span>
+                </div>
 
                 <label
-                    class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-zinc-700 bg-zinc-950 px-4 py-3 text-sm text-zinc-300 transition hover:border-zinc-500 hover:text-white">
-                    {{ uploadingImage() ? 'Uploading...' : '+ Add photos' }}
+                    class="flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-zinc-700 bg-black/60 px-6 py-8 text-center transition-all duration-200 hover:border-zinc-500 hover:bg-zinc-900/50"
+                    [class.opacity-60]="uploadingImage()">
+                    @if (uploadingImage()) {
+                    <svg class="h-6 w-6 animate-spin text-white" viewBox="0 0 24 24" fill="none">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                        <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
+                    </svg>
+                    <span class="text-sm font-medium text-zinc-200">Uploading {{ pendingUploads() }} photo(s)...</span>
+                    } @else {
+                    <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-300">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 16.5V9.75m0 0 3 3m-3-3-3 3M6.75 19.5a4.5 4.5 0 0 1-1.41-8.775 5.25 5.25 0 0 1 10.233-2.33 3 3 0 0 1 3.758 3.848A3.752 3.752 0 0 1 18 19.5H6.75Z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-zinc-200">Click to upload photos</p>
+                        <p class="mt-0.5 text-xs text-zinc-500">PNG, JPG, WEBP — first photo will be the cover image</p>
+                    </div>
+                    }
                     <input type="file" accept="image/*" multiple class="hidden"
                         (change)="onListingImageSelected($event)" [disabled]="uploadingImage()" />
                 </label>
 
                 @if (uploadError()) {
-                <p class="mt-2 text-sm text-red-400">{{ uploadError() }}</p>
+                <p class="mt-2 text-xs text-red-400">{{ uploadError() }}</p>
                 }
 
                 @if (uploadingImageUrls().length > 0) {
-                <div class="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4">
+                <div class="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4">
                     @for (url of uploadingImageUrls(); track url; let i = $index) {
                     <div class="group relative overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
-                        <img [src]="url" alt="Listing photo" class="aspect-square w-full object-cover" />
+                        <img [src]="url" alt="Listing photo" class="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-105" />
                         @if (i === 0) {
-                        <span
-                            class="absolute left-1.5 top-1.5 rounded bg-zinc-950/80 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                        <span class="absolute left-2 top-2 rounded-md border border-white/10 bg-black/80 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
                             Main
                         </span>
                         }
-                        <button type="button" (click)="removeImage(i)"
-                            class="absolute right-1.5 top-1.5 rounded-full bg-zinc-950/80 px-1.5 py-0.5 text-xs text-white transition hover:bg-red-600">
+                        <button type="button" (click)="removeImage(i)" aria-label="Remove photo"
+                            class="absolute right-2 top-2 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full bg-black/80 text-xs text-white opacity-90 backdrop-blur-sm transition hover:bg-red-600 sm:opacity-0 sm:group-hover:opacity-100">
                             ✕
                         </button>
                     </div>
@@ -174,8 +241,16 @@
             <!-- Submit -->
             <div class="pt-2">
                 <button type="submit" [disabled]="submitting() || uploadingImage()"
-                    class="w-full cursor-pointer rounded-xl bg-white px-6 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50">
-                    {{ submitting() ? 'Publishing...' : 'Publish listing' }}
+                    class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-black transition-all duration-200 hover:bg-zinc-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60">
+                    @if (submitting()) {
+                    <svg class="h-4 w-4 animate-spin text-black" viewBox="0 0 24 24" fill="none">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                    </svg>
+                    <span>Publishing...</span>
+                    } @else {
+                    <span>Publish listing</span>
+                    }
                 </button>
             </div>
         </form>

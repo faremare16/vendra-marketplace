@@ -40,6 +40,24 @@ export class CreateListing implements OnInit {
   uploadingImageUrls=signal<string[]>([]);
   uploadError = signal('');
 
+  selectedParentCategoryId=signal<number | null>(null);
+  selectedSubcategoryId=signal<number | null>(null);
+
+  selectedParentCategory=computed(()=>{
+    const parentId=this.selectedParentCategoryId();
+    return this.categories().find(c=>c.id===parentId) || null;
+  })
+
+  selectedSubCategory=computed(()=>{
+    const subId=this.selectedSubcategoryId();
+    return this.selectedParentCategory()?.subcategories.find(sc=>sc.id===subId) || null;
+  })
+
+  availableSubcategories=computed(()=>{
+    const parent=this.selectedParentCategory();
+    return parent ? parent.subcategories : [];
+  })
+
   form = this.fb.nonNullable.group({
     title: ['', [Validators.required, Validators.minLength(3)]],
     description: [''],
@@ -55,7 +73,7 @@ export class CreateListing implements OnInit {
       next: (data) => {
         this.categories.set(data);
         if (data.length > 0) {
-          this.form.patchValue({ categoryId: data[0].id });
+          this.selectParentCategory(data[0]);
         }
         this.loadingCategories.set(false);
         this.countrySearch.set(this.form.controls.country.value);
@@ -163,6 +181,25 @@ export class CreateListing implements OnInit {
     this.form.patchValue({ city: city.name });
     this.citySearch.set(city.name);
     this.showCityDropdown.set(false);
+  }
+
+  onParentCategoryChange(event: Event): void {
+    const id=Number((event.target as HTMLSelectElement).value);
+    const parent=this.categories().find((c) => c.id === id);
+    if(parent){
+      this.selectedParentCategoryId.set(parent.id);
+    }
+  }
+
+  selectParentCategory(category: CategoryResponse): void {
+    this.selectedParentCategoryId.set(category.id);
+    this.selectedSubcategoryId.set(null);
+    this.form.patchValue({ categoryId: category.id });
+  }
+
+  selectSubcategory(subcategory: CategoryResponse): void {
+    this.selectedSubcategoryId.set(subcategory.id);
+    this.form.patchValue({ categoryId: subcategory.id });
   }
 
   onSubmit(): void {

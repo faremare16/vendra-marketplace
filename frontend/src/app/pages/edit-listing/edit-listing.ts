@@ -43,6 +43,17 @@ export class EditListing implements OnInit {
   imageUrls=signal<string[]>([]);
   uploadError = signal<string | null>(null);
 
+  selectedParentCategoryId = signal<number | null>(null);
+  selectedSubcategoryId = signal<number | null>(null);
+
+  selectedParentCategory = computed(() =>
+    this.categories().find((c) => c.id === this.selectedParentCategoryId()) ?? null
+  );
+
+  availableSubcategories = computed(() =>
+    this.selectedParentCategory()?.subcategories ?? []
+  );
+
   form=this.fb.nonNullable.group({
     title: ['', [Validators.required, Validators.minLength(3)]],
     description: [''],
@@ -83,6 +94,70 @@ export class EditListing implements OnInit {
         this.loadListing(id);
       }
     });
+  }
+
+  onParentCategoryChange(event: Event): void {
+    const id = Number((event.target as HTMLSelectElement).value);
+    const parent = this.categories().find((c) => c.id === id);
+    if (parent) {
+      this.selectParentCategory(parent);
+    }
+  }
+
+  selectParentCategory(category: CategoryResponse): void {
+    this.selectedParentCategoryId.set(category.id);
+    this.selectedSubcategoryId.set(null);
+    this.form.patchValue({ categoryId: category.id });
+  }
+
+  selectSubcategory(sub: CategoryResponse): void {
+    this.selectedSubcategoryId.set(sub.id);
+    this.form.patchValue({ categoryId: sub.id });
+  }
+
+  private syncSelectedCategoryFromForm(): void{
+    const cats=this.categories();
+    if(cats.length===0) return;
+
+    const currentId=Number(this.form.controls.categoryId.value);
+    if(currentId){
+      const directParent=cats.find(c=>c.id===currentId);
+      if(directParent){
+        this.selectedParentCategoryId.set(directParent.id);
+        this.selectedSubcategoryId.set(null);
+        return;
+      }
+
+      for(const parent of cats){
+        const subMatch = parent.subcategories?.find((s) => s.id === currentId);
+        if(subMatch){
+          this.selectedParentCategoryId.set(parent.id);
+          this.selectedSubcategoryId.set(subMatch.id);
+          return;
+        }
+      }
+
+      if(this.selectedParentCategoryId()===null && this.selectedSubcategoryId()===null){
+        this.selectedParentCategoryId.set(cats[0].id);
+        this.selectedSubcategoryId.set(null);
+      }
+    }
+
+    const directParent=cats.find(c=>c.id===currentId);
+    if(directParent){
+      this.selectedParentCategoryId.set(directParent.id);
+      this.selectedSubcategoryId.set(null);
+      return;
+    }
+
+    for(const parent of cats){
+      const subMatch = parent.subcategories?.find((s) => s.id === currentId);
+      if(subMatch){
+        this.selectedParentCategoryId.set(parent.id);
+        this.selectedSubcategoryId.set(subMatch.id);
+        return;
+      }
+    }
   }
 
   filteredCountries=computed(()=>{
