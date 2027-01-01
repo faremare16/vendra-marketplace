@@ -25,6 +25,7 @@ export class Home implements OnInit{
   selectedCategoryId=signal<number | null>(null);
   loading=signal<boolean>(true);
   error=signal<string | null>(null);
+  showFilters=signal<boolean>(false);
 
   ngOnInit(): void{
     this.loadCategories();
@@ -39,6 +40,10 @@ export class Home implements OnInit{
   selectCategory(categoryId: number | null): void{
     this.selectedCategoryId.set(categoryId);
     this.loadListings(categoryId,  this.searchQuery());
+  }
+
+  toggleFilters(): void{
+    this.showFilters.update(v=>!v);
   }
 
   private loadCategories(categoryId: number | null=null): void{
