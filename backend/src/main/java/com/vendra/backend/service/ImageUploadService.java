@@ -37,12 +37,18 @@ public class ImageUploadService {
             throw new IllegalArgumentException("Invalid upload folder.");
         }
 
+        String normalizedFolder = folder.toLowerCase();
         String originalName=file.getOriginalFilename() != null ? file.getOriginalFilename() : "image.jpg";
         String extension=originalName.contains(".")
                 ? originalName.substring(originalName.lastIndexOf("."))
                 : ".jpg";
 
-        String objectPath = folder + "/" + userId + "/"+ UUID.randomUUID() + extension;
+        boolean isAvatar = normalizedFolder.equals("avatars") || normalizedFolder.equals("avatar");
+
+        String objectPath=isAvatar
+                ? normalizedFolder+"/"+userId+"-"+UUID.randomUUID()+extension
+                : normalizedFolder+"/"+userId+"/"+UUID.randomUUID()+extension;
+
         String uploadUrl=supabaseUrl+"/storage/v1/object/"+bucket+"/"+objectPath;
 
         String contentType=file.getContentType() != null
@@ -88,8 +94,10 @@ public class ImageUploadService {
             throw new AccessDeniedException("Invalid image path");
         }
 
-        String expectedUserSegment="/"+currentUserId+"/";
-        if(!isAdmin && !objectPath.contains(expectedUserSegment)){
+        boolean isOwnerLegacyPath=objectPath.contains("/"+currentUserId+"/");
+        boolean isOwnerAvatarPath=objectPath.startsWith("avatars/"+currentUserId+"-") || objectPath.startsWith("avatar/"+currentUserId+"-");
+
+        if(!isAdmin && !isOwnerLegacyPath && !isOwnerAvatarPath){
             throw new AccessDeniedException("You do not have permission to delete this image");
         }
 

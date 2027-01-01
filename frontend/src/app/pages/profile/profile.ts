@@ -9,6 +9,7 @@ import { UserService } from '../../services/user';
 import { ListingService } from '../../services/listing';
 import { LocationService, City, Country } from '../../services/location';
 import { UploadService } from '../../services/upload';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
@@ -44,6 +45,8 @@ export class Profile implements OnInit {
   uploadingAvatar = false;
   avatarPreview: string | null = null;
   uploadError = '';
+  selectedAvatarFile: File | null = null;
+  avatarPreviewUrl: string | null = null;
 
   form = this.fb.nonNullable.group({
     username: [''],
@@ -185,27 +188,14 @@ export class Profile implements OnInit {
     };
     reader.readAsDataURL(file);
 
-    this.uploadingAvatar = true;
     this.uploadError = '';
-
-    this.uploadService.uploadImage(file, 'avatar').subscribe({
-      next: (res) => {
-        this.form.patchValue({ avatarUrl: res.url });
-        this.form.controls.avatarUrl.setValue(res.url);
-        this.form.controls.avatarUrl.markAsDirty();
-        this.form.markAsDirty();
-        this.uploadingAvatar = false;
-        this.cdr.detectChanges();
-      },
-      error: (err) => {
-        this.uploadingAvatar = false;
-        this.uploadError = 'Failed to upload avatar.';
-        console.error(err);
-      }
-    });
+    this.selectedAvatarFile = file;
+    this.avatarPreviewUrl = URL.createObjectURL(file);
+    this.form.markAsDirty();
+    this.cdr.detectChanges();
   }
 
-  onSave(): void {
+  async onSave(): Promise<void> {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -220,23 +210,44 @@ export class Profile implements OnInit {
     this.saving.set(true);
     this.error.set(null);
     this.success.set(null);
+    this.uploadError = '';
 
-    this.userService.update(current.id, this.form.getRawValue()).subscribe({
-      next: (data) => {
-        this.user.set(data);
-        localStorage.setItem('vendra_user', JSON.stringify(data));
-        if (data.token) {
-          localStorage.setItem('vendra_token', data.token);
-        }
-        this.authService.currentUser.set(data);
-        this.success.set('Profile updated successfully.');
-        this.saving.set(false);
-      },
-      error: (err) => {
-        this.error.set(err.error?.message ?? 'An error occurred while updating the profile.');
-        this.saving.set(false);
-      },
-    });
+    try{
+      if(this.selectedAvatarFile){
+        this.uploadingAvatar = true;
+        const uploadRes=await firstValueFrom(
+          this.uploadService.uploadImage(this.selectedAvatarFile, 'avatar')
+        );
+        this.form.patchValue({ avatarUrl: uploadRes.url });
+        this.selectedAvatarFile = null;
+        this.uploadingAvatar = false;
+      }
+    
+
+    const data=await firstValueFrom(
+      this.userService.update(current.id, this.form.getRawValue())
+    );
+
+    this.user.set(data);
+    localStorage.setItem('vendraUser', JSON.stringify(data));
+    if(data.token){
+      localStorage.setItem('vendraToken', data.token);
+    }
+    this.authService.currentUser.set(data);
+
+    // clean local preview and reset form state
+    this.avatarPreview=null;
+    this.avatarPreviewUrl=null;
+    this.form.markAsPristine();
+
+    this.success.set('Profile updated successfully.');
+  }catch(err: any){
+    this.uploadingAvatar=false;
+    this.error.set(err.error?.message ?? 'An error occurred while saving the profile.');
+  }finally{
+    this.saving.set(false);
+    this.cdr.detectChanges();
+  }
   }
 
 
