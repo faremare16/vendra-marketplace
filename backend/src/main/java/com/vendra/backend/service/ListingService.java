@@ -103,7 +103,6 @@ public class ListingService {
                 listing.getListingCreatedAt(),
                 listing.getListingUpdatedAt()
         );
-
     }
 
     @Transactional

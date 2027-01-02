@@ -1,16 +1,19 @@
 package com.vendra.backend.service;
 
+import com.vendra.backend.exception.BadRequestException;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.MediaType;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.imageio.ImageIO;
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.Set;
 import java.util.UUID;
-
 
 @Service
 public class ImageUploadService {
@@ -21,6 +24,10 @@ public class ImageUploadService {
     private final String bucket;
 
     private static final Set<String> ALLOWED_FOLDERS=Set.of("listings", "listing", "avatars", "avatar", "users");
+    private static final long MAX_FILE_SIZE=5*1024*1024; // 5MB
+    private static final int AVATAR_SIZE=256; // 256x256 pixels
+    private static final int LISTING_IMAGE_SIZE=1024;
+    private static final int LISTING_MAX_HEIGHT=900;
 
     public ImageUploadService(
             @Value("${supabase.url}") String supabaseUrl,
@@ -37,39 +44,48 @@ public class ImageUploadService {
             throw new IllegalArgumentException("Invalid upload folder.");
         }
 
+        if(file==null || file.isEmpty()){
+            throw new BadRequestException("File is empty or null");
+        }
+
+        if(file.getSize()>MAX_FILE_SIZE){
+            throw new BadRequestException("File size exceeds the maximum allowed size of 5MB.");
+        }
+
+        BufferedImage originalImage;
+        try{
+            originalImage = javax.imageio.ImageIO.read(file.getInputStream());
+            if(originalImage==null){
+                throw new BadRequestException("Uploaded file is not a valid image.");
+            }
+        }catch(IOException e){
+            throw new BadRequestException("Failed to read the uploaded image file.");
+        }
+
         String normalizedFolder = folder.toLowerCase();
-        String originalName=file.getOriginalFilename() != null ? file.getOriginalFilename() : "image.jpg";
-        String extension=originalName.contains(".")
-                ? originalName.substring(originalName.lastIndexOf("."))
-                : ".jpg";
+        boolean isAvatarFolder = normalizedFolder.equals("avatars") || normalizedFolder.equals("avatar");
 
-        boolean isAvatar = normalizedFolder.equals("avatars") || normalizedFolder.equals("avatar");
+        BufferedImage processedImage = isAvatarFolder ? cropToSquare(originalImage) : resizeToFit(originalImage, LISTING_IMAGE_SIZE, LISTING_MAX_HEIGHT);
 
-        String objectPath=isAvatar
-                ? normalizedFolder+"/"+userId+"-"+UUID.randomUUID()+extension
-                : normalizedFolder+"/"+userId+"/"+UUID.randomUUID()+extension;
+        byte[] imageBytes = toJpegBytes(processedImage);
+
+        String objectPath=isAvatarFolder
+                ? "avatars/"+userId+"-"+UUID.randomUUID().toString()+".jpg"
+                : normalizedFolder+"/"+userId+"/"+UUID.randomUUID().toString()+".jpg";
 
         String uploadUrl=supabaseUrl+"/storage/v1/object/"+bucket+"/"+objectPath;
 
-        String contentType=file.getContentType() != null
-                ? file.getContentType()
-                : MediaType.APPLICATION_OCTET_STREAM_VALUE;
+        restClient.post()
+                .uri(uploadUrl)
+                .header("Authorization", "Bearer " + serviceRoleKey)
+                .header("apikey", serviceRoleKey)
+                .header("Content-Type", "image/jpeg")
+                .header("X-upsert", "true")
+                .body(imageBytes)
+                .retrieve()
+                .toBodilessEntity();
 
-        try{
-            restClient.post()
-                    .uri(uploadUrl)
-                    .header("Authorization", "Bearer " + serviceRoleKey)
-                    .header("apikey", serviceRoleKey)
-                    .header("Content-Type", contentType)
-                    .header("x-upsert", "true")
-                    .body(file.getBytes())
-                    .retrieve()
-                    .toBodilessEntity();
-
-            return supabaseUrl+"/storage/v1/object/"+bucket+"/"+objectPath;
-        }catch(IOException e){
-            throw new RuntimeException("Failed to upload image", e);
-        }
+        return supabaseUrl + "/storage/v1/object/" + bucket + "/" + objectPath;
     }
 
     public void deleteImage(String imageUrl, Long currentUserId, boolean isAdmin) throws AccessDeniedException {
@@ -113,6 +129,58 @@ public class ImageUploadService {
         }catch(Exception e){
             // we dont want to throw an exception here because it might be a non-critical operation, just log it
             System.out.println("Warning: failed to delete image at "+imageUrl+" due to: "+e.getMessage());
+        }
+    }
+
+    private BufferedImage cropToSquare(BufferedImage originalImage){
+        int width=originalImage.getWidth();
+        int height=originalImage.getHeight();
+        int squareSize=Math.min(width, height);
+
+        int x=(width-squareSize)/2;
+        int y=(height-squareSize)/2;
+
+        BufferedImage croppedImage=originalImage.getSubimage(x, y, squareSize, squareSize);
+        return drawToRgbCanvas(croppedImage, AVATAR_SIZE, AVATAR_SIZE);
+    }
+
+    private BufferedImage resizeToFit(BufferedImage source, int maxWidth, int maxHeight){
+        int width=source.getWidth();
+        int height=source.getHeight();
+
+        if(width<=maxWidth && height<=maxHeight){
+            return drawToRgbCanvas(source, width, height);
+        }
+
+        double ratio=Math.min((double)maxWidth/width, (double)maxHeight/height);
+        int newWidth=(int)(width*ratio);
+        int newHeight=(int)(height*ratio);
+
+        return drawToRgbCanvas(source, newWidth, newHeight);
+    }
+
+    private BufferedImage drawToRgbCanvas(BufferedImage source, int width, int height){
+        BufferedImage rgbImage=new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g2d=rgbImage.createGraphics();
+        g2d.setColor(Color.WHITE);
+        g2d.fillRect(0, 0, width, height);
+        g2d.setRenderingHint((RenderingHints.KEY_INTERPOLATION), RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+        g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2d.drawImage(source, 0, 0, width, height, null);
+        g2d.dispose();
+        return rgbImage;
+    }
+
+    private byte[] toJpegBytes(BufferedImage image){
+        try(ByteArrayOutputStream os = new ByteArrayOutputStream()){
+            boolean written= ImageIO.write(image, "jpg", os);
+            if(!written){
+                throw new IOException("Failed to write image as JPEG");
+            }
+            return os.toByteArray();
+        }catch(IOException e){
+            throw new RuntimeException("Failed to convert image to JPEG bytes", e);
         }
     }
 }
