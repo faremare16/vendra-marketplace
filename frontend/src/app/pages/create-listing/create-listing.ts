@@ -61,7 +61,7 @@ export class CreateListing implements OnInit {
   form = this.fb.nonNullable.group({
     title: ['', [Validators.required, Validators.minLength(3)]],
     description: [''],
-    price: [0, [Validators.required, Validators.min(1)]],
+    price: [0, [Validators.required, Validators.max(99999999.99), Validators.min(1)]],
     condition: ['USED' as 'NEW' | 'USED' | 'REFURBISHED', Validators.required],
     city: ['', Validators.required],
     country: ['Bosnia and Herzegovina', Validators.required],

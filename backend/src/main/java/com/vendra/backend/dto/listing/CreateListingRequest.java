@@ -16,6 +16,7 @@ public record CreateListingRequest(
 
         @NotNull(message = "Price is required")
         @DecimalMin(value = "0.0", inclusive = false, message = "Price must be greater than 0")
+        @DecimalMax(value="99999999.99", inclusive = true, message = "Price must not exceed 99,999,999.99")
         BigDecimal price,
 
         @NotNull(message = "Condition is required")

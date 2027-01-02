@@ -57,7 +57,7 @@ export class EditListing implements OnInit {
   form=this.fb.nonNullable.group({
     title: ['', [Validators.required, Validators.minLength(3)]],
     description: [''],
-    price: [0, [Validators.required, Validators.min(1)]],
+    price: [0, [Validators.required, Validators.max(99999999.99), Validators.min(1)]],
     condition: ['USED' as ListingCondition, Validators.required],
     status: ['ACTIVE' as ListingStatus, Validators.required],
     city: ['', Validators.required],
