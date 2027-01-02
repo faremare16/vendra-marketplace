@@ -36,13 +36,18 @@ public class ListingController {
     @GetMapping("/user/{userId}")
     public ResponseEntity<Page<ListingSummaryResponse>> getListingsByUser(
             @PathVariable Long userId,
-            @PageableDefault(size=20) Pageable pageable) {
-        return ResponseEntity.ok(listingService.getListingsByUser(userId, pageable));
+            @PageableDefault(size=20) Pageable pageable,
+            @AuthenticationPrincipal UserDetails userDetails) {
+        String viewerUsername = userDetails != null ? userDetails.getUsername() : null;
+        return ResponseEntity.ok(listingService.getListingsByUser(userId, pageable, viewerUsername));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ListingDetailResponse> getListingById(@PathVariable Long id){
-        return ResponseEntity.ok(listingService.getListingById(id));
+    public ResponseEntity<ListingDetailResponse> getListingById(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserDetails userDetails) {
+        String viewerUsername = userDetails != null ? userDetails.getUsername() : null;
+        return ResponseEntity.ok(listingService.getListingById(id, viewerUsername));
     }
 
     @GetMapping("/search")

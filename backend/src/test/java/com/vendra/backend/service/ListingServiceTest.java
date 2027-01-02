@@ -51,7 +51,7 @@ public class ListingServiceTest {
         when(listingRepository.findById(999L)).thenReturn(Optional.empty());
 
         ResourceNotFoundException ex = assertThrows(
-                ResourceNotFoundException.class, () -> listingService.getListingById(999L)
+                ResourceNotFoundException.class, () -> listingService.getListingById(999L, null)
         );
         assertEquals("Listing not found with id: 999", ex.getMessage());
     }

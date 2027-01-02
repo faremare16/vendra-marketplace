@@ -20,6 +20,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+import static org.hibernate.internal.util.PropertiesHelper.map;
+
 @Service
 @RequiredArgsConstructor
 public class ListingService {
@@ -43,15 +45,28 @@ public class ListingService {
     }
 
     @Transactional(readOnly=true)
-    public Page<ListingSummaryResponse> getListingsByUser(Long userId, Pageable pageable) {
-        return listingRepository.findByUserId(userId, pageable)
+    public Page<ListingSummaryResponse> getListingsByUser(Long userId, Pageable pageable, String viewerUsername) {
+        boolean isOwner=viewerUsername!=null && userRepository.findByUsername(viewerUsername)
+                .map(u->u.getId().equals(userId))
+                .orElse(false);
+
+        if(isOwner){
+            return listingRepository.findByUserId(userId, pageable).map(this::mapToListingSummaryResponse);
+        }
+
+        return listingRepository.findByUserIdAndStatus(userId, Listing.ListingStatus.ACTIVE, pageable)
                 .map(this::mapToListingSummaryResponse);
     }
 
     @Transactional(readOnly=true)
-    public ListingDetailResponse getListingById(Long id) {
+    public ListingDetailResponse getListingById(Long id, String viewerUsername) {
         Listing listing = listingRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Listing not found with id: " + id));
+
+        boolean isOwner = viewerUsername != null && listing.getUser().getUsername().equals(viewerUsername);
+        if(listing.getStatus() != Listing.ListingStatus.ACTIVE && !isOwner) {
+            throw new ResourceNotFoundException("Listing not found with id: " + id);
+        }
 
         List<ListingImageResponse> images = listingImageRepository
                 .findByListing_IdOrderBySortOrderAsc(listing.getId())
@@ -126,7 +141,7 @@ public class ListingService {
             listingImageRepository.save(image);
         }
 
-        return getListingById(listing.getId());
+        return getListingById(listing.getId(), username);
     }
 
     @Transactional
@@ -178,7 +193,7 @@ public class ListingService {
             listingImageRepository.save(image);
         }
 
-        return getListingById(updatedListing.getId());
+        return getListingById(updatedListing.getId(), username);
     }
 
     @Transactional
